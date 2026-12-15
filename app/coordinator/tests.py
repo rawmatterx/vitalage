@@ -109,3 +109,20 @@ class ExportTests(CoordinatorTestCase):
         self.client.post(reverse("withdraw"))
         self.client.force_login(self.coordinator)
         self.assertEqual(self.download(), [])
+
+
+class CustomerResearchChoiceTests(TestCase):
+    """Customers are in the export only if they ticked the research box."""
+
+    def test_only_people_who_agreed_to_research_are_exported(self):
+        from django.urls import reverse
+        from core.tests import form_data, make_participant
+        from identity.models import PersonLink
+        from .export import build_export
+        yes = make_participant("yes@example.com")
+        no = make_participant("no@example.com", purposes=("terms",))
+        for who in (yes, no):
+            self.client.force_login(who)
+            self.client.post(reverse("save_report"), form_data())
+        ids = {r["participant_id"] for r in build_export()}
+        self.assertEqual(ids, {str(PersonLink.objects.get(account=yes).participant_id)})

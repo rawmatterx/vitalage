@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Terms and privacy" %} · VitalAge{% endblock %}
+{% block content %}
+  <h1 style="margin-top:16px">{% translate "Terms of use and privacy" %}</h1>
+  <p class="warn"><strong>{% translate "Beta draft." %}</strong> {% translate "This wording is for testing and is still being reviewed." %}</p>
+  <section class="card">
+    <h2>{% translate "In short" %}</h2>
+    <ul class="plain">
+      <li>{% translate "VitalAge estimates your internal age from a routine blood test. It is not a diagnostic tool and does not replace your doctor." %}</li>
+      <li>{% translate "Your email and date of birth are kept encrypted, apart from your health data." %}</li>
+      <li>{% translate "Your lab PDF is read on your phone and is never uploaded. Only the values you confirm are saved." %}</li>
+      <li>{% translate "For band data we keep only 30-day medians, not daily values or the file." %}</li>
+      <li>{% translate "You can download all your data or delete your account at any time from Account." %}</li>
+      <li>{% translate "Research use is optional. If you allow it, your results are shared for research without your name, email or birth date." %}</li>
+    </ul>
+  </section>
+  {% if version %}
+  <details class="card">
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">{% translate "Read the full research information" %}</summary>
+    <div class="prose small">{% for para in version.paragraphs %}<p>{{ para }}</p>{% endfor %}</div>
+    <p class="small muted">{% blocktranslate with v=version.version %}Version {{ v }}{% endblocktranslate %}</p>
+  </details>
+  {% endif %}
+{% endblock %}

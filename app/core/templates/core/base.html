@@ -3,43 +3,59 @@
 <html lang="{{ LANG }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EF">
 <title>{% block title %}VitalAge{% endblock %}</title>
+<link rel="preload" href="{% static 'core/fonts/sora-latin-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'core/fonts/figtree-latin-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'core/app.css' %}">
 {% block head %}{% endblock %}
 </head>
-<body>
-<main>
-  <div class="topbar">
-    {% block brand %}<a class="brand" href="{% url 'home' %}">Vital<span>Age</span></a>{% endblock %}
-    <form action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Language' %}">{% csrf_token %}
+{% with customer=user.link %}
+<body class="{% if customer and user.role == 'participant' %}has-nav{% endif %}">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="{% if customer %}{% url 'my_dashboard' %}{% else %}{% url 'home' %}{% endif %}">Vital<span>Age</span></a>
+    <form class="lang" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Language' %}">{% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button class="linkish" name="language" value="en" lang="en"{% if LANG == "en" %} aria-current="true"{% endif %}>English</button>
-      <button class="linkish" name="language" value="bn" lang="bn"{% if LANG == "bn" %} aria-current="true"{% endif %}>বাংলা</button>
+      <button name="language" value="en" lang="en"{% if LANG == "en" %} aria-current="true"{% endif %}>EN</button>
+      <span aria-hidden="true">·</span>
+      <button name="language" value="bn" lang="bn"{% if LANG == "bn" %} aria-current="true"{% endif %}>বাংলা</button>
     </form>
-  </div>
+  </header>
+
   {% if user.is_authenticated and user.is_active and user.role != "participant" %}
-    <nav class="tabs" aria-label="{% translate 'Main' %}">
-      <a href="{% url 'dashboard' %}">{% translate "Dashboard" %}</a>
-      <a href="{% url 'export' %}">{% translate "Export" %}</a>
-    </nav>
-  {% elif user.is_authenticated and user.is_active %}
-    <nav class="tabs" aria-label="{% translate 'Main' %}">
-      <a href="{% url 'history' %}">{% translate "History" %}</a>
-      <a href="{% url 'add_report' %}">{% translate "Add report" %}</a>
-      <a href="{% url 'band' %}">{% translate "Band" %}</a>
-      <a href="{% url 'dna' %}">{% translate "DNA" %}</a>
-      <a href="{% url 'my_data' %}">{% translate "My data" %}</a>
-    </nav>
+  <nav class="tabbar" aria-label="{% translate 'Main' %}" style="position:static;border-top:0;border-bottom:1px solid var(--line)">
+    <ul style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <li><a href="{% url 'dashboard' %}">{% translate "Overview" %}</a></li>
+      <li><a href="{% url 'export' %}">{% translate "Export" %}</a></li>
+      <li><form action="{% url 'signout' %}" method="post">{% csrf_token %}<button class="linkish" type="submit">{% translate "Sign out" %}</button></form></li>
+    </ul>
+  </nav>
   {% endif %}
-  {% if messages %}{% for m in messages %}<p class="ok" role="status">{{ m }}</p>{% endfor %}{% endif %}
-  {% block content %}{% endblock %}
-  {% if user.is_authenticated %}
-    <form action="{% url 'signout' %}" method="post" class="note">{% csrf_token %}
-      <button class="linkish" type="submit">{% translate "Sign out" %}</button>
-    </form>
+
+  <main id="main">
+    {% if messages %}{% for m in messages %}<p class="ok" role="status">{{ m }}</p>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if customer and user.role == "participant" %}
+  <nav class="tabbar" aria-label="{% translate 'Main' %}">
+    <ul>
+      <li><a href="{% url 'my_dashboard' %}"{% if request.resolver_match.url_name == "my_dashboard" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>{% translate "Home" %}</a></li>
+      <li><a href="{% url 'history' %}"{% if request.resolver_match.url_name == "history" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>{% translate "Trends" %}</a></li>
+      <li><a href="{% url 'add_report' %}"{% if request.resolver_match.url_name in "add_report review save_report result" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>{% translate "Add test" %}</a></li>
+      <li><a href="{% url 'band' %}"{% if request.resolver_match.url_name == "band" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/><path d="M12 9.5V12l1.5 1.5"/></svg>{% translate "Band" %}</a></li>
+      <li><a href="{% url 'my_data' %}"{% if request.resolver_match.url_name in "my_data dna withdraw delete_account" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>{% translate "Account" %}</a></li>
+    </ul>
+  </nav>
   {% endif %}
-  <p class="note">{% translate "Not a diagnostic tool. Built on US data; not yet validated in Indian adults." %}</p>
-</main>
+</div>
 </body>
+{% endwith %}
 </html>

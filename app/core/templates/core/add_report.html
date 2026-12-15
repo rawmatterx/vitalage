@@ -1,35 +1,33 @@
 {% extends "core/base.html" %}
 {% load static %}
-{% block title %}Add blood report · VitalAge{% endblock %}
+{% block title %}Add a blood report · VitalAge{% endblock %}
 {% block head %}<script src="{% static 'core/report-reader.js' %}" defer
   data-pdfjs="{% static 'core/vendor/pdfjs-3.11.174/pdf.min.js' %}"
   data-pdfjs-worker="{% static 'core/vendor/pdfjs-3.11.174/pdf.worker.min.js' %}"></script>{% endblock %}
 {% block content %}
-  <p class="steps">Step 1 of 3</p>
+  <p class="steps" style="margin-top:8px">Step 1 of 3</p>
   <h1>Add a blood report</h1>
-  <p class="lead">Pick your lab report to fill the boxes, or type the values in. You will check them on the next screen.</p>
+  <p class="lead">Pick your lab report to fill the boxes, or type the values in.</p>
 
-  <section class="card" aria-labelledby="h-file">
-    <h2 id="h-file">Read from a file</h2>
-    <label class="picker" for="report-file">
-      <input id="report-file" type="file" accept=".pdf,.csv,.txt,application/pdf,text/csv">
-      <strong>Choose a PDF or CSV</strong>
-      <span>Your file is read on this device and never uploaded.</span>
-    </label>
-    <div id="import-result" hidden aria-live="polite">
-      <p id="import-summary"></p>
-      <ul id="import-list"></ul>
-    </div>
-  </section>
+  <label class="picker" for="report-file">
+    <input id="report-file" type="file" accept=".pdf,.csv,.txt,application/pdf,text/csv">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <strong>Choose your lab PDF</strong>
+    <span>Read on this phone. Never uploaded.</span>
+  </label>
+  <div id="import-result" hidden aria-live="polite">
+    <p id="import-summary"></p>
+    <ul id="import-list"></ul>
+  </div>
 
-  <form method="post" action="{% url 'review' %}" novalidate>
+  <form method="post" action="{% url 'review' %}" novalidate style="display:flex;flex-direction:column;gap:16px">
     {% csrf_token %}
     {% if form.non_field_errors %}<div class="warn" role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
     <section class="card" aria-labelledby="h-test">
       <h2 id="h-test">About the test</h2>
       {{ form.source }}
-      <div class="row2" style="margin-top:12px">
+      <div class="row2">
         <div class="field">
           <label for="{{ form.test_date.id_for_label }}">{{ form.test_date.label }}</label>
           {{ form.test_date }}{{ form.test_date.errors }}
@@ -42,25 +40,21 @@
     </section>
 
     <section class="card" aria-labelledby="h-markers">
-      <h2 id="h-markers">The 9 blood markers</h2>
-      <p>Enter them as printed on your report. Up to 3 can be left empty.</p>
+      <h2 id="h-markers">Markers</h2>
+      <p class="small">Enter them as printed on your report. Up to 3 can be left empty.</p>
       {% for value, unit in form.marker_fields %}
-      <div class="marker">
-        <div>
-          <label for="{{ value.id_for_label }}">{{ value.label }}</label>
+      <div class="field">
+        <label for="{{ value.id_for_label }}">{{ value.label }}</label>
+        <div class="unit-wrap">
           {{ value }}
-        </div>
-        <div>
-          <label for="{{ unit.id_for_label }}" class="sr-unit" style="font-weight:400;color:var(--muted);font-size:13px">Unit</label>
-          {{ unit }}
+          <span><label for="{{ unit.id_for_label }}" class="visually-hidden">{{ value.label }} unit</label>{{ unit }}</span>
         </div>
         {{ value.errors }}
       </div>
       {% endfor %}
+      <p class="small muted">Missing a marker? Leave it empty and you will get a range instead of one number.</p>
     </section>
 
-    <div class="actions">
-      <button class="btn" type="submit">Review values</button>
-    </div>
+    <button class="btn" type="submit">Check values</button>
   </form>
 {% endblock %}

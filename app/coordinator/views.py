@@ -17,7 +17,8 @@ from django.utils import timezone
 from core import records
 from identity.decorators import coordinator_required
 from identity.emails import invite_person
-from identity.models import AuditLog, ConsentRecord, Invite, PersonLink
+from identity.models import Account, AuditLog, ConsentRecord, Invite, PersonLink
+from research.models import BandMonth, BloodTest
 
 from .export import build_export
 
@@ -47,8 +48,17 @@ def counts():
     withdrawn = (ConsentRecord.objects.filter(purpose="pilot_research")
                  .values("account").annotate(active=Count("id", filter=Q(withdrawn_at__isnull=True)))
                  .filter(active=0).count())
-    return {"invited": invited, "enrolled": PersonLink.objects.count(), "withdrawn": withdrawn,
-            "waiting": Invite.objects.filter(used_at__isnull=True, expires_at__gt=timezone.now()).count()}
+    enrolled = PersonLink.objects.count()
+    research = (ConsentRecord.objects.filter(purpose__in=ConsentRecord.RESEARCH,
+                                             withdrawn_at__isnull=True)
+                .values("account").distinct().count())
+    return {"invited": invited, "enrolled": enrolled, "withdrawn": withdrawn,
+            "waiting": Invite.objects.filter(used_at__isnull=True, expires_at__gt=timezone.now()).count(),
+            "accounts": Account.objects.filter(role="participant", is_active=True).count(),
+            "reports": BloodTest.objects.count(),
+            "band_people": BandMonth.objects.values("participant_id").distinct().count(),
+            "research": research,
+            "research_pct": round(100 * research / enrolled) if enrolled else 0}
 
 
 @coordinator_required

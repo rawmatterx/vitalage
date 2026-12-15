@@ -1,11 +1,19 @@
 {% extends "core/base.html" %}
-{% block title %}Dashboard · VitalAge{% endblock %}
+{% block title %}Admin · VitalAge{% endblock %}
 {% block content %}
-  <h1>Coordinator dashboard</h1>
-  <p class="lead">Study codes and which steps are done. Health values and participants' emails are not shown here.</p>
+  <p class="eyebrow" style="margin-top:8px">Admin</p>
+  <h1>Overview</h1>
+  <p class="lead">Counts and study codes only. Health values and people's emails are not shown here.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Accounts</div><div class="v">{{ c.accounts }}</div><div class="s">{{ c.enrolled }} finished setup</div></div>
+    <div class="metric"><div class="k">Reports</div><div class="v">{{ c.reports }}</div><div class="s">blood tests saved</div></div>
+    <div class="metric"><div class="k">Band data</div><div class="v">{{ c.band_people }}</div><div class="s">people</div></div>
+    <div class="metric"><div class="k">Research</div><div class="v">{{ c.research_pct }}%</div><div class="s">{{ c.research }} opted in</div></div>
+  </div>
 
   <section class="card" aria-labelledby="h-counts">
-    <h2 id="h-counts">The pilot so far</h2>
+    <h2 id="h-counts">Pilot study</h2>
     <div class="metrics metrics3">
       <div class="metric"><div class="k">Invited</div><div class="v">{{ c.invited }}</div><div class="s">{{ c.waiting }} link{{ c.waiting|pluralize }} not used yet</div></div>
       <div class="metric"><div class="k">Enrolled</div><div class="v">{{ c.enrolled }}</div></div>
@@ -26,7 +34,7 @@
   </form>
 
   <section class="card" aria-labelledby="h-people">
-    <h2 id="h-people" style="margin-bottom:12px">Participants</h2>
+    <h2 id="h-people">People</h2>
     {% if rows %}
     <table class="review coord">
       <thead><tr><th>Code</th><th>First visit</th><th>12-month repeat</th></tr></thead>

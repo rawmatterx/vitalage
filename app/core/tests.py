@@ -31,11 +31,14 @@ def form_data(report=EXAMPLE_REPORT, test_date="2026-11-01", **extra):
 BORN = date(1968, 11, 1)
 
 
-def make_participant(email="p@example.com", born=BORN, sex="male"):
-    """An account that has given consent and filled in About you."""
+def make_participant(email="p@example.com", born=BORN, sex="male", purposes=("terms", "research")):
+    """An account that finished Setup: agreed to the terms (and by default to
+    research use) and filled in About you. purposes=("pilot_research",) makes
+    someone from the invite pilot instead."""
     account = Account.objects.create_user(email)
-    ConsentRecord.objects.create(account=account, purpose="pilot_research",
-                                 consent_version=ConsentVersion.current("en"))
+    for purpose in purposes:
+        ConsentRecord.objects.create(account=account, purpose=purpose,
+                                     consent_version=ConsentVersion.current("en"))
     link = PersonLink.objects.create(account=account, birth_date_encrypted=encrypt(born.isoformat()))
     Participant.objects.create(participant_id=link.participant_id, birth_year=born.year,
                                sex=sex, smoking="never")
@@ -53,8 +56,13 @@ class HomePageTests(TestCase):
     def test_home_page_loads(self):
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Sign in")
-        self.assertContains(response, "invite email")
+        self.assertContains(response, "Start free")
+        self.assertContains(response, reverse("signin"))
+        self.assertNotContains(response, "invite email")
+
+    def test_signed_in_people_see_their_dashboard_link(self):
+        self.client.force_login(make_participant())
+        self.assertContains(self.client.get(reverse("home")), reverse("my_dashboard"))
 
     def test_home_page_shows_the_science_result(self):
         # The README example: age 58 gives internal age 61.8 (+3.8 years).
@@ -77,13 +85,14 @@ class AddReportTests(ParticipantTestCase):
         self.assertEqual(response.status_code, 200)
         for marker in EXAMPLE_REPORT:
             self.assertContains(response, 'name="v_%s"' % marker)
-        self.assertContains(response, "never uploaded")
+        self.assertContains(response, "Never uploaded")
 
     def test_age_comes_from_the_birth_date(self):
         response = self.client.get(reverse("add_report"))
         self.assertNotContains(response, 'name="age"')
         response = self.client.post(reverse("review"), form_data())
-        self.assertContains(response, "at age 58.0")
+        self.assertContains(response, "Your age on that day")
+        self.assertContains(response, "58.0")
 
     def test_edit_values_puts_them_back_in_the_form(self):
         response = self.client.post(reverse("add_report"), form_data())
@@ -95,7 +104,7 @@ class ReviewTests(ParticipantTestCase):
         response = self.client.post(reverse("review"), form_data())
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Check your values")
-        self.assertContains(response, "112 mg/dL")     # glucose above the usual 70-100
+        self.assertContains(response, '112<span class="unit">mg/dL</span>')     # glucose above the usual 70-100
         self.assertContains(response, '<span class="flag">high</span>', html=False)
 
     def test_wrong_unit_goes_back_to_the_form(self):
@@ -169,7 +178,8 @@ class SaveAndResultTests(ParticipantTestCase):
         _r, test = self.save(report=report)
         self.assertFalse(test.complete)
         response = self.client.get(reverse("result", args=[test.pk]))
-        self.assertContains(response, "Internal age, as a range")
+        self.assertContains(response, " to ")
+        self.assertContains(response, "was not entered")
         self.assertContains(response, "CRP (hs-CRP)")
         self.assertNotContains(response, "What moves your internal age")
 
@@ -212,7 +222,7 @@ class HistoryTests(ParticipantTestCase):
         self.add("2025-01-10")
         self.add("2025-07-10")
         response = self.client.get(reverse("history"))
-        self.assertContains(response, "1 more full test to unlock it")
+        self.assertContains(response, "Add 1 more full test")
         self.add("2026-02-10")
         response = self.client.get(reverse("history"))
         self.assertContains(response, "from 3 full tests over 1.1 years")
@@ -264,9 +274,10 @@ class ReportPagesNeedSignInTests(TestCase):
             response = self.client.post(reverse(name), form_data())
             self.assertRedirects(response, reverse("signin"))
 
-    def test_without_consent_people_go_to_consent(self):
+    def test_without_setup_people_go_to_setup(self):
         self.client.force_login(Account.objects.create_user("new@example.com"))
-        self.assertRedirects(self.client.get(reverse("add_report")), reverse("consent"))
+        for name in ("add_report", "my_dashboard", "history", "band", "dna"):
+            self.assertRedirects(self.client.get(reverse(name)), reverse("setup"))
 
 
 class DnaAndChecklistTests(ParticipantTestCase):
@@ -307,18 +318,23 @@ class DnaAndChecklistTests(ParticipantTestCase):
         self.assertRedirects(self.dna(clock="GrimAge", value=61.2), reverse("dna"))
 
     def test_checklist_follows_the_protocol(self):
+        """The pilot checklist now only feeds the admin overview, so check it directly."""
+        from identity.models import PersonLink
+        from .records import pilot_status
+        link = lambda: PersonLink.objects.get(account=self.account)
         self.client.post(reverse("save_report"), form_data())          # 1 Nov 2026
-        response = self.client.get(reverse("history"))
-        self.assertContains(response, "Band data: 0 of 30 days")
-        self.assertContains(response, "The 12-month repeat is due around 1 Nov 2027")
+        status = pilot_status(link())
+        self.assertEqual(status["baseline"]["band_days"], 0)
+        self.assertEqual(status["followup_due"], date(2027, 11, 1))
         self.band(self.band_days(date(2026, 10, 15), 35))
         self.dna(day="2026-12-20")                                      # 49 days later: too late
-        response = self.client.get(reverse("history"))
-        self.assertContains(response, "Band data: enough")
-        self.assertContains(response, "A DNA-age test within 30 days")
+        status = pilot_status(link())
+        self.assertTrue(status["baseline"]["band_ok"])
+        self.assertIsNone(status["baseline"]["dna"])
         self.dna(day="2026-11-20")
-        response = self.client.get(reverse("history"))
-        self.assertContains(response, "DNA test: DunedinPACE 0.92")
+        status = pilot_status(link())
+        self.assertEqual(status["baseline"]["dna"].clock, "DunedinPACE")
+        self.assertTrue(status["baseline"]["done"])
 
     def test_other_people_cannot_delete_a_result(self):
         from research.models import DnaTest
@@ -351,3 +367,40 @@ class PdfSummaryTests(ParticipantTestCase):
         test = BloodTest.objects.get()
         self.client.force_login(make_participant("other@example.com"))
         self.assertEqual(self.client.get(reverse("result_pdf", args=[test.pk])).status_code, 404)
+
+
+class DashboardTests(ParticipantTestCase):
+    """The customer's home screen after Setup."""
+
+    def test_empty_dashboard_asks_for_the_first_report(self):
+        response = self.client.get(reverse("my_dashboard"))
+        self.assertContains(response, "Add my first blood report")
+        self.assertContains(response, 'aria-current="page"')     # the bottom tab bar
+
+    def test_shows_latest_result_trend_and_next_step(self):
+        self.client.post(reverse("save_report"), form_data(test_date="2026-05-14"))
+        self.client.post(reverse("save_report"), form_data())        # 1 Nov 2026
+        response = self.client.get(reverse("my_dashboard"))
+        self.assertContains(response, "61.8")
+        self.assertContains(response, "since last test")
+        self.assertContains(response, "<polyline", count=2)
+        self.assertContains(response, "unlock your pace of aging")
+        self.assertContains(response, "15 May 2027")
+
+    def test_signing_in_lands_on_the_dashboard(self):
+        from identity.decorators import next_step
+        self.assertEqual(next_step(self.account), "my_dashboard")
+
+
+class TrendChartTests(TestCase):
+    def test_points_stay_inside_the_chart(self):
+        from datetime import date
+        from types import SimpleNamespace
+        from . import charts
+        rows = [{"date": date(2026, 1, 1), "age": 57.2, "result": SimpleNamespace(internal_age=62.6)},
+                {"date": date(2026, 11, 1), "age": 58.0, "result": SimpleNamespace(internal_age=61.8)}]
+        c = charts.trend(rows)
+        for x, y in c["inner"]:
+            self.assertTrue(0 <= x <= c["width"] and 0 <= y <= c["height"])
+        self.assertIsNone(charts.trend([]))
+        self.assertTrue(charts.trend(rows[:1])["single"])

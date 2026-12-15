@@ -1,36 +1,29 @@
 {% extends "core/base.html" %}
 {% load vitalage %}
-{% block title %}Review values · VitalAge{% endblock %}
+{% block title %}Check your values · VitalAge{% endblock %}
 {% block content %}
-  <p class="steps">Step 2 of 3</p>
+  <p class="steps" style="margin-top:8px">Step 2 of 3</p>
   <h1>Check your values</h1>
   <p class="lead">Compare each number and unit with your report. A wrong unit is the most common mistake.</p>
 
-  <section class="card" aria-labelledby="h-about">
-    <h2 id="h-about">About the test</h2>
-    <p>Tested {{ test_date|date:"j M Y" }}, at age {{ age|one }} · {% if fasting == "yes" %}fasting{% elif fasting == "no" %}not fasting{% else %}fasting not known{% endif %}</p>
+  <section class="card" aria-label="About the test" style="gap:6px">
+    <div class="card-head"><span class="small muted">Test date</span><span class="value">{{ test_date|date:"j M Y" }} · {% if fasting == "yes" %}fasting{% elif fasting == "no" %}not fasting{% else %}fasting not known{% endif %}</span></div>
+    <div class="card-head"><span class="small muted">Your age on that day</span><span class="value">{{ age|one }}</span></div>
   </section>
   {% if fasting != "yes" %}<p class="warn">Glucose from a non-fasting test reads higher, which makes internal age look older. A fasting test gives a fairer result.</p>{% endif %}
 
-  <section class="card" aria-labelledby="h-values">
-    <h2 id="h-values" style="margin-bottom:12px">Values as entered</h2>
-    <table class="review">
-      <thead><tr><th>Marker</th><th>Value</th></tr></thead>
-      <tbody>
+  <section class="card" aria-label="Values as entered" style="padding:8px 0">
+    <ul class="list">
       {% for row in rows %}
-        <tr>
-          <td>{{ row.label }}{% if not row.missing %}<span class="range">usual {{ row.range }}</span>{% endif %}</td>
-          {% if row.missing %}
-          <td class="missing">not entered</td>
-          {% else %}
-          <td class="num">{{ row.value }} {{ row.unit }}{% if row.flag %}<span class="flag">{{ row.flag }}</span>{% endif %}</td>
-          {% endif %}
-        </tr>
+      <li>
+        <span>{{ row.label }}{% if not row.missing %}<span class="sub">usual {{ row.range }}</span>{% endif %}</span>
+        {% if row.missing %}<span class="missing">not entered</span>
+        {% else %}<span class="value{% if row.flag %} flagged{% endif %}">{{ row.value }}<span class="unit">{{ row.unit }}</span>{% if row.flag %}<span class="flag">{{ row.flag }}</span>{% endif %}</span>{% endif %}
+      </li>
       {% endfor %}
-      </tbody>
-    </table>
+    </ul>
   </section>
-  <p class="note">"High" or "low" only means outside the usual lab range. It is not a diagnosis; ask your doctor about any value that worries you.</p>
+  <p class="warn">"High" or "low" only means outside the usual lab range. It is not a diagnosis; ask your doctor about any value that worries you.</p>
 
   <div class="actions">
     <form method="post" action="{% url 'save_report' %}">

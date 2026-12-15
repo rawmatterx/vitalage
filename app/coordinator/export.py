@@ -83,10 +83,22 @@ def record(participant):
     }
 
 
+def research_participant_ids():
+    """Study codes of people who agreed to research use (the pilot consent or
+    the customer opt-in). Only the codes are read from the identity store."""
+    from identity.models import ConsentRecord, PersonLink
+    accounts = (ConsentRecord.objects.filter(purpose__in=ConsentRecord.RESEARCH,
+                                             withdrawn_at__isnull=True)
+                .values_list("account_id", flat=True))
+    return set(PersonLink.objects.filter(account_id__in=accounts)
+               .values_list("participant_id", flat=True))
+
+
 def build_export():
-    """All participants with at least one blood test. Withdrawn people are not
-    here: withdrawing deletes their research rows."""
-    people = Participant.objects.prefetch_related(
+    """Participants with at least one blood test who agreed to research use.
+    Customers who did not tick the research box are left out; withdrawn pilot
+    participants are not here either, because withdrawing deletes their rows."""
+    people = Participant.objects.filter(participant_id__in=research_participant_ids()).prefetch_related(
         Prefetch("blood_tests", BloodTest.objects.select_related("result").prefetch_related(
             Prefetch("markers", BloodMarker.objects.all()))),
         Prefetch("band_months", BandMonth.objects.all()),

@@ -1,12 +1,13 @@
 """Pages of the VitalAge app.
 
-Add report -> Review values -> Results, then History and Fitness band. Only
-signed-in participants who have given consent and filled in About you can
+Dashboard, Add report -> Check values -> Result, then Trends, Fitness band
+and DNA. Only signed-in people who finished Setup (terms and About you) can
 open these pages. A report is saved when the person confirms the values on
 the Review screen; the lab file itself never reaches the server.
 """
 
 import io
+from datetime import timedelta
 
 from django.contrib import messages
 from django.http import Http404, HttpResponse, JsonResponse
@@ -21,7 +22,7 @@ from phenoage.internal import internal_age
 from phenoage.vitalage import VERSION
 from research.models import BloodTest, DnaTest
 
-from . import records
+from . import charts, records
 from .forms import BandForm, DnaForm, ReportForm
 from .pdf import summary_pdf
 from .science import compute, review_rows
@@ -54,7 +55,27 @@ def example_result():
 
 
 def home(request):
+    """The public landing page. Signed-in people get a button to their dashboard."""
     return render(request, "core/home.html", {"example": example_result(), "version": VERSION})
+
+
+@participant_required
+def my_dashboard(request):
+    """Home for a signed-in customer: latest result, trend and the next step."""
+    context = records.history(request.user)
+    rows = context["rows"]
+    latest = rows[-1] if rows else None
+    context.update({
+        "latest": latest,
+        "latest_r": compute(latest["test"].age, latest["test"].report()) if latest else None,
+        "chart": charts.trend(rows),
+        "change": (rows[-1]["result"].internal_age - rows[-2]["result"].internal_age)
+                  if len(rows) >= 2 else None,
+        "first_date": rows[0]["date"] if rows else None,
+        "pace_unlock": (rows[0]["date"] + timedelta(days=366)) if rows else None,
+        "latest_fitness": next((f for f in reversed(context["fitness"]) if f["result"]), None),
+    })
+    return render(request, "core/dashboard.html", context)
 
 
 def report_form(request, data=None, **kwargs):
@@ -148,9 +169,9 @@ def delete_report(request, pk):
 def history(request):
     """Screen 8: every saved test, band months, and pace once it can be trusted."""
     context = records.history(request.user)
-    link = records.link_for(request.user)
-    if link.anchor_date is not None:
-        context["pilot"] = records.pilot_status(link)
+    context["chart"] = charts.trend(context["rows"])
+    rows = context["rows"]
+    context["pace_unlock"] = (rows[0]["date"] + timedelta(days=366)) if rows else None
     return render(request, "core/history.html", context)
 
 
@@ -167,8 +188,7 @@ def dna(request):
         AuditLog.record(request.user, "dna_saved")
         messages.success(request, "Your DNA test result is saved.")
         return redirect("dna")
-    return render(request, "core/dna.html", {"form": form, "tests": records.dna_list(link),
-                                             "pilot": records.pilot_status(link)})
+    return render(request, "core/dna.html", {"form": form, "tests": records.dna_list(link)})
 
 
 @participant_required

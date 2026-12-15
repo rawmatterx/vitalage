@@ -1,25 +1,42 @@
-{% extends "core/base.html" %}{% load i18n %}
-{% block brand %}<span></span>{% endblock %}
+{% extends "core/base.html" %}{% load i18n vitalage %}
+{% block title %}VitalAge · Biological age from your blood test{% endblock %}
 {% block content %}
-  <h1 class="big">Vital<span>Age</span></h1>
-  <p class="lead">{% translate "The VitalAge pilot study app. Taking part is by invitation: use the personal link in your invite email to join." %}</p>
+  <p class="eyebrow accent" style="margin-top:16px">{% translate "Biological age from your blood test" %}</p>
+  <h1 class="hero">{% translate "How old is your body, really?" %}</h1>
+  <p class="lead">{% translate "Add a routine blood report. VitalAge estimates your internal age, how fast it is changing, and which markers move it." %}</p>
 
-  <div class="actions" style="margin-bottom:16px">
+  <div class="actions">
     {% if user.is_authenticated %}
-      <a class="btn" href="{% url 'add_report' %}">{% translate "Add a blood report" %}</a>
+      <a class="btn" href="{% url 'my_dashboard' %}">{% translate "Go to my dashboard" %}</a>
     {% else %}
-      <a class="btn" href="{% url 'signin' %}">{% translate "Sign in" %}</a>
+      <a class="btn" href="{% url 'signin' %}">{% translate "Start free" %}</a>
+      <a class="btn ghost" href="{% url 'signin' %}">{% translate "I already have an account" %}</a>
     {% endif %}
   </div>
 
-  <section class="card" aria-labelledby="h-check">
-    <h2 id="h-check">Science check: example report</h2>
-    <p>A fixed example blood report for a {{ example.age }}-year-old, run through the same code as the calculator.</p>
+  <section class="card" aria-labelledby="h-sample">
+    <p class="eyebrow" id="h-sample">{% translate "Sample result" %}</p>
     <div class="metrics">
-      <div class="metric"><div class="k">Internal age</div><div class="v">{{ example.internal_age }}</div></div>
-      <div class="metric"><div class="k">Vs calendar age</div><div class="v{% if example.gap > 0 %} older{% endif %}">{% if example.gap > 0 %}+{% endif %}{{ example.gap }} yrs</div></div>
-      <div class="metric"><div class="k">PhenoAge</div><div class="v">{{ example.phenoage }}</div></div>
-      <div class="metric"><div class="k">VitalAge version</div><div class="v">{{ version }}</div></div>
+      <div class="metric"><div class="k">{% translate "Internal age" %}</div><div class="v">{{ example.internal_age }}</div><div class="s">{% translate "years" %}</div></div>
+      <div class="metric"><div class="k">{% translate "Calendar age" %}</div><div class="v">{{ example.age }}.0</div><div class="s">{% translate "years" %}</div></div>
     </div>
+    <span class="badge {% if example.gap > 0 %}older{% else %}younger{% endif %}">{% if example.gap > 0 %}+{{ example.gap }} {% translate "yrs older" %}{% else %}{{ example.gap }} {% translate "yrs younger" %}{% endif %}</span>
+    <p class="small">{% translate "From the 9 markers on a standard Indian lab report: albumin, creatinine, glucose, CRP, lymphocytes, MCV, RDW, ALP and WBC." %}</p>
   </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how">{% translate "How it works" %}</h2>
+    <ol class="how" style="list-style:none;margin:0;padding:0">
+      <li><span class="n">1</span><span><strong>{% translate "Add your report" %}</strong><span class="small">{% translate "Pick the lab PDF or type the values." %}</span></span></li>
+      <li><span class="n">2</span><span><strong>{% translate "Check the numbers" %}</strong><span class="small">{% translate "Confirm what we read before saving." %}</span></span></li>
+      <li><span class="n">3</span><span><strong>{% translate "See your internal age" %}</strong><span class="small">{% translate "Plus what moves it and how it changes over time." %}</span></span></li>
+    </ol>
+  </section>
+
+  <section class="card soft" aria-labelledby="h-privacy">
+    <h2 id="h-privacy" style="color:var(--accent)">{% translate "Private by design" %}</h2>
+    <p class="small">{% translate "Your lab file is read on your phone and never uploaded. Download or delete your data any time." %} <a href="{% url 'terms' %}">{% translate "Terms and privacy" %}</a></p>
+  </section>
+
+  <p class="footnote">{% translate "Not a diagnostic tool. Built on US data and not yet validated in Indian adults." %} {% translate "Model" %} {{ version }}.</p>
 {% endblock %}

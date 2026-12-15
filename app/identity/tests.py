@@ -33,10 +33,10 @@ class InviteTests(TestCase):
         path = re.search(r"https?://[^/\s]+(/join/\S+/)", mail.outbox[0].body).group(1)
         self.assertEqual(self.client.get(path).status_code, 200)
 
-    def test_start_signs_the_person_in_and_goes_to_consent(self):
+    def test_start_signs_the_person_in_and_goes_to_setup(self):
         _invite, token = Invite.create("p@example.com")
         response = self.client.post(reverse("welcome", args=[token]))
-        self.assertRedirects(response, reverse("consent"))
+        self.assertRedirects(response, reverse("setup"))
         account = Account.objects.for_email("P@example.com ")
         self.assertIsNotNone(account)
         self.assertEqual(int(self.client.session["_auth_user_id"]), account.pk)
@@ -83,7 +83,7 @@ class SignInTests(TestCase):
     def test_right_code_signs_in(self):
         self.ask_for_code()
         response = self.client.post(reverse("signin_code"), {"code": code_from_last_email()})
-        self.assertRedirects(response, reverse("consent"))
+        self.assertRedirects(response, reverse("setup"))
         self.assertTrue(AuditLog.objects.filter(action="signin", actor=self.account).exists())
 
     def test_wrong_code_does_not(self):
@@ -109,12 +109,30 @@ class SignInTests(TestCase):
         self.assertTrue(SignInCode.verify(self.account, code))
         self.assertFalse(SignInCode.verify(self.account, code))
 
-    def test_unknown_email_looks_the_same(self):
+    def test_new_email_signs_up(self):
+        """Open sign-up: a new email gets an account and a code, then Setup."""
         known = self.ask_for_code("p@example.com")
-        unknown = self.ask_for_code("stranger@example.com")
-        self.assertEqual(known.status_code, unknown.status_code)
-        self.assertEqual(known["Location"], unknown["Location"])
-        self.assertEqual(len(mail.outbox), 1)   # only the real participant gets an email
+        new = self.ask_for_code("New.Person@example.com")
+        self.assertEqual(known["Location"], new["Location"])
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertEqual(mail.outbox[-1].to, ["new.person@example.com"])
+        account = Account.objects.for_email("new.person@example.com")
+        self.assertEqual(account.role, "participant")
+        self.assertFalse(ConsentRecord.has_access(account))
+        response = self.client.post(reverse("signin_code"), {"code": code_from_last_email()})
+        self.assertRedirects(response, reverse("setup"))
+        self.assertEqual(int(self.client.session["_auth_user_id"]), account.pk)
+
+    def test_code_page_names_the_email(self):
+        self.ask_for_code()
+        self.assertContains(self.client.get(reverse("signin_code")), "p@example.com")
+
+    def test_deleted_account_cannot_sign_in_but_can_start_again(self):
+        from .privacy import delete_account
+        delete_account(self.account)
+        self.ask_for_code("p@example.com")
+        fresh = Account.objects.for_email("p@example.com")
+        self.assertNotEqual(fresh.pk, self.account.pk)
 
     def test_too_many_code_requests(self):
         for _ in range(8):
@@ -122,39 +140,51 @@ class SignInTests(TestCase):
         self.assertEqual(len(mail.outbox), 5)
 
 
-class ConsentAndAboutTests(TestCase):
+class SetupTests(TestCase):
+    """The one-screen Setup: agreements plus About you."""
+
     def setUp(self):
         self.account = Account.objects.create_user("p@example.com")
         self.client.force_login(self.account)
 
-    def test_draft_text_is_shown_with_a_warning(self):
-        response = self.client.get(reverse("consent"))
-        self.assertContains(response, "Draft wording")
-        self.assertContains(response, "VitalAge pilot study: information and consent")
+    def post(self, **extra):
+        data = {"birth_date": "1968-03-15", "sex": "female", "smoking": "never", "terms": "on"}
+        data.update(extra)
+        return self.client.post(reverse("setup"), {k: v for k, v in data.items() if v is not None})
 
-    def test_bengali_text_is_shown_in_bengali(self):
-        self.client.cookies["django_language"] = "bn"
-        response = self.client.get(reverse("consent"))
-        self.assertContains(response, ConsentVersion.current("bn").title)
+    def test_old_addresses_go_to_setup(self):
+        self.assertRedirects(self.client.get(reverse("consent")), reverse("setup"))
+        self.assertRedirects(self.client.get(reverse("about")), reverse("setup"))
 
-    def test_must_agree_to_take_part(self):
-        response = self.client.post(reverse("consent"), {})
+    def test_draft_terms_are_shown_with_a_warning(self):
+        response = self.client.get(reverse("setup"))
+        self.assertContains(response, "draft wording")
+        self.assertContains(response, reverse("terms"))
+        self.assertContains(self.client.get(reverse("terms")), "VitalAge estimates your internal age")
+
+    def test_must_agree_to_the_terms(self):
+        response = self.post(terms=None)
         self.assertContains(response, "You need to agree")
         self.assertFalse(ConsentRecord.objects.exists())
+        self.assertFalse(PersonLink.objects.exists())
 
-    def test_two_separate_choices_are_recorded(self):
-        response = self.client.post(reverse("consent"), {"pilot_research": "on"})
-        self.assertRedirects(response, reverse("about"))
-        purposes = list(ConsentRecord.objects.values_list("purpose", flat=True))
-        self.assertEqual(purposes, ["pilot_research"])
+    def test_research_is_optional_and_recorded_separately(self):
+        response = self.post()
+        self.assertRedirects(response, reverse("my_dashboard"), fetch_redirect_response=False)
+        self.assertEqual(list(ConsentRecord.objects.values_list("purpose", flat=True)), ["terms"])
+        self.assertTrue(ConsentRecord.has_access(self.account))
+        self.assertFalse(ConsentRecord.in_research(self.account))
         record = ConsentRecord.objects.get()
         self.assertEqual(record.consent_version.version, "0.1-draft")
 
+    def test_research_box_adds_research_consent(self):
+        self.post(research="on")
+        self.assertEqual(sorted(ConsentRecord.objects.values_list("purpose", flat=True)),
+                         ["research", "terms"])
+        self.assertTrue(ConsentRecord.in_research(self.account))
+
     def test_about_you_splits_the_data(self):
-        self.client.post(reverse("consent"), {"pilot_research": "on", "recontact": "on"})
-        response = self.client.post(reverse("about"), {
-            "birth_date": "1968-03-15", "sex": "female", "smoking": "never"})
-        self.assertRedirects(response, reverse("add_report"))
+        self.post()
         link = PersonLink.objects.get(account=self.account)
         self.assertEqual(link.birth_date.isoformat(), "1968-03-15")
         self.assertNotIn("1968", link.birth_date_encrypted)
@@ -162,9 +192,7 @@ class ConsentAndAboutTests(TestCase):
         self.assertEqual((person.birth_year, person.sex, person.smoking), (1968, "female", "never"))
 
     def test_research_store_holds_no_email_or_dates(self):
-        self.client.post(reverse("consent"), {"pilot_research": "on"})
-        self.client.post(reverse("about"), {"birth_date": "1968-03-15", "sex": "male",
-                                            "smoking": "former"})
+        self.post(sex="male", smoking="former")
         fields = {f.name for f in Participant._meta.get_fields()}
         self.assertFalse(fields & {"email", "email_hash", "birth_date", "account", "name"})
         with connection.cursor() as cursor:
@@ -174,16 +202,34 @@ class ConsentAndAboutTests(TestCase):
         self.assertNotIn("1968-03-15", row)
 
     def test_under_18_is_refused(self):
-        self.client.post(reverse("consent"), {"pilot_research": "on"})
         year = timezone.now().year - 10
-        response = self.client.post(reverse("about"), {"birth_date": "%d-01-01" % year,
-                                                       "sex": "male", "smoking": "never"})
+        response = self.post(birth_date="%d-01-01" % year)
         self.assertContains(response, "18 or older")
         self.assertFalse(Participant.objects.exists())
+        self.assertFalse(ConsentRecord.objects.exists())
+
+    def test_sex_must_be_chosen(self):
+        response = self.post(sex="")
+        self.assertContains(response, "This field is required")
+        self.assertFalse(PersonLink.objects.exists())
+
+    def test_pilot_participant_without_about_only_sees_about(self):
+        version = ConsentVersion.current("en")
+        ConsentRecord.objects.create(account=self.account, consent_version=version,
+                                     purpose="pilot_research")
+        response = self.client.get(reverse("setup"))
+        self.assertNotContains(response, 'name="terms"')
+        self.client.post(reverse("setup"), {"birth_date": "1968-03-15", "sex": "male",
+                                            "smoking": "never"})
+        self.assertTrue(PersonLink.objects.filter(account=self.account).exists())
+
+    def test_finished_setup_goes_to_the_dashboard(self):
+        self.post()
+        self.assertRedirects(self.client.get(reverse("setup")), reverse("my_dashboard"))
 
     def test_missing_consent_text_shows_a_holding_page(self):
         ConsentVersion.objects.all().delete()
-        response = self.client.get(reverse("consent"))
+        response = self.client.get(reverse("setup"))
         self.assertEqual(response.status_code, 503)
 
 
@@ -192,7 +238,7 @@ class TranslationTests(TestCase):
         self.client.cookies["django_language"] = "bn"
         response = self.client.get(reverse("signin"))
         self.assertContains(response, "সাইন ইন")
-        self.assertNotContains(response, "There is no password")
+        self.assertNotContains(response, "No password needed")
 
     def test_bengali_invite_email(self):
         call_command("invite", "p@example.com", "--lang", "bn", stdout=StringIO())
@@ -254,8 +300,9 @@ class MyDataTests(TestCase):
 
     def test_page_shows_counts(self):
         response = self.client.get(reverse("my_data"))
-        self.assertContains(response, "2 blood reports.")
-        self.assertContains(response, "1 month of band data.")
+        self.assertContains(response, "2 blood tests")
+        self.assertContains(response, "1 band month")
+        self.assertContains(response, "1 DNA result")
 
     def test_download_has_real_dates_and_values(self):
         response = self.client.get(reverse("download_my_data"))
@@ -275,7 +322,7 @@ class MyDataTests(TestCase):
 
         self.assertContains(self.client.get(reverse("withdraw")), "cannot be undone")
         response = self.client.post(reverse("withdraw"))
-        self.assertContains(response, "You have left the study")
+        self.assertContains(response, "Your health data is deleted")
 
         self.assertEqual(set(self.research_rows(self.pid).values()), {0})
         self.assertFalse(PersonLink.objects.filter(account=self.account).exists())
@@ -286,10 +333,18 @@ class MyDataTests(TestCase):
         self.assertTrue(AuditLog.objects.filter(action="withdrawn", actor=self.account).exists())
         self.assertNotIn("_auth_user_id", self.client.session)
 
-    def test_after_withdrawing_signing_in_asks_for_consent_again(self):
+    def test_after_withdrawing_signing_in_asks_for_setup_again(self):
         self.client.post(reverse("withdraw"))
         self.client.force_login(self.account)
-        self.assertRedirects(self.client.get(reverse("history")), reverse("consent"))
+        self.assertRedirects(self.client.get(reverse("history")), reverse("setup"))
+
+    def test_research_can_be_turned_off_and_on_without_losing_data(self):
+        self.client.post(reverse("change_research"), {})
+        self.assertFalse(ConsentRecord.in_research(self.account))
+        self.assertTrue(PersonLink.objects.filter(account=self.account).exists())
+        self.assertEqual(self.client.get(reverse("history")).status_code, 200)   # still has access
+        self.client.post(reverse("change_research"), {"research": "on"})
+        self.assertTrue(ConsentRecord.in_research(self.account))
 
     def test_delete_account_removes_the_email(self):
         Invite.create("p@example.com")
@@ -307,17 +362,20 @@ class MyDataTests(TestCase):
                 self.assertNotIn("p@example.com", str(cursor.fetchall()))
 
     def test_recontact_can_be_turned_off_and_on(self):
+        ConsentRecord.objects.create(account=self.account, purpose="recontact",
+                                     consent_version=ConsentVersion.current("en"))
         self.client.post(reverse("change_recontact"), {})
         self.assertFalse(ConsentRecord.has_active(self.account, "recontact"))
         self.client.post(reverse("change_recontact"), {"recontact": "on"})
         self.assertTrue(ConsentRecord.has_active(self.account, "recontact"))
-        self.assertTrue(ConsentRecord.has_active(self.account))   # study consent untouched
+        self.assertTrue(ConsentRecord.has_access(self.account))   # terms untouched
 
 
 class ReminderTests(TestCase):
+    """The 12-month reminder is for pilot participants who asked to be contacted."""
     def setUp(self):
         from core.tests import form_data, make_participant
-        self.account = make_participant()
+        self.account = make_participant(purposes=("pilot_research",))
         ConsentRecord.objects.create(account=self.account, purpose="recontact",
                                      consent_version=ConsentVersion.current("en"))
         self.client.force_login(self.account)

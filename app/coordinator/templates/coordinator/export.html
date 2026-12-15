@@ -1,8 +1,9 @@
 {% extends "core/base.html" %}
 {% block title %}Export · VitalAge{% endblock %}
 {% block content %}
-  <h1>Export for the analyst</h1>
-  <p class="lead">One file with every enrolled participant's research data, in the vitalage-pilot-v1 format that the analysis code reads.</p>
+  <p class="eyebrow" style="margin-top:8px">Admin</p>
+  <h1>Export de-identified data</h1>
+  <p class="lead">One file with the research data of everyone who agreed to research use, in the vitalage-pilot-v1 format that the analysis code reads.</p>
   <section class="card">
     <h2>What is in it</h2>
     <ul class="plain">
@@ -11,7 +12,7 @@
       <li>Monthly band medians and the band model; DNA-age results.</li>
       <li>Every date as days since the person's first blood test.</li>
     </ul>
-    <p class="note">No names, emails, birth dates or calendar dates. People who withdrew are not in it. Every download is logged.</p>
+    <p class="note">No names, emails, birth dates or calendar dates. People who did not tick the research box, or turned it off, are not in it. Every download is logged.</p>
     <form method="post">{% csrf_token %}
       <div class="actions"><button class="btn" type="submit">Download export (JSON)</button></div>
     </form>

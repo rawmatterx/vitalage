@@ -1,0 +1,61 @@
+{% extends "core/base.html" %}{% load vitalage %}
+{% block title %}Home · VitalAge{% endblock %}
+{% block content %}
+  {% if not latest %}
+    <h1 style="margin-top:8px">Welcome to VitalAge</h1>
+    <p class="lead">Add your first blood report to see your internal age. You need a routine report with albumin, creatinine, glucose, CRP, lymphocytes, MCV, RDW, ALP and WBC.</p>
+    <section class="card soft">
+      <h2 style="color:var(--accent)">What you will need</h2>
+      <ul class="plain small">
+        <li>A recent blood report, as a PDF or on paper.</li>
+        <li>Ideally a fasting test. Non-fasting glucose makes internal age look older.</li>
+        <li>About 2 minutes.</li>
+      </ul>
+    </section>
+    <a class="btn" href="{% url 'add_report' %}">Add my first blood report</a>
+  {% else %}
+    <h1 style="margin-top:8px">Your health age</h1>
+    {% with r=latest_r test=latest.test %}
+      <section class="card hero-card" aria-labelledby="h-hero">
+        <p class="k" id="h-hero">Your internal age</p>
+        {% if r.complete %}
+          <p class="big">{{ r.internal_age|one }}</p>
+        {% else %}
+          <p class="big" style="font-size:40px;line-height:48px">{{ r.internal_low|one }} to {{ r.internal_high|one }}</p>
+        {% endif %}
+        <p class="small">Calendar age {{ latest.age|one }} · blood test on {{ latest.date|date:"j M Y" }}</p>
+        <span class="badge {% if latest.gap > 0.05 %}older{% elif latest.gap < -0.05 %}younger{% endif %}">{% if latest.gap > 0.05 %}{{ latest.gap|signed }} yrs older than calendar age{% elif latest.gap < -0.05 %}{{ latest.gap|absval|one }} yrs younger than calendar age{% else %}Same as calendar age{% endif %}</span>
+      </section>
+      <div class="metrics">
+        <div class="metric"><div class="k">VitalAge (beta)</div>
+          {% if latest.vitalage %}<div class="v">{{ latest.vitalage.vitalage|one }}</div><div class="s">blood + fitness band</div>
+          {% else %}<div class="v" style="color:var(--muted)">–</div><div class="s"><a href="{% url 'band' %}">Add band data</a> for this month</div>{% endif %}</div>
+        <div class="metric">
+          {% if pace %}<div class="k">Pace of aging</div><div class="v">{{ pace.pace|two }}</div><div class="s">yrs per year, from {{ pace.n_tests }} tests</div>
+          {% elif r.complete %}<div class="k">Pace estimate</div><div class="v">{{ r.pace|two }}</div><div class="s">typical at {{ r.age|floatformat:0 }}: {{ r.typical_pace|two }}</div>
+          {% else %}<div class="k">Pace estimate</div><div class="v" style="color:var(--muted)">–</div><div class="s">needs all 9 markers</div>{% endif %}</div>
+      </div>
+    {% endwith %}
+
+    <section class="card" aria-labelledby="h-trend">
+      <div class="card-head"><h2 id="h-trend">Your trend</h2>
+        {% if change is not None %}<span class="badge {% if change < -0.05 %}younger{% elif change > 0.05 %}older{% endif %}">{{ change|signed }} since last test</span>{% endif %}</div>
+      {% if chart.single %}<p class="small">One test so far. Your trend line appears after your next test.</p>{% endif %}
+      {% include "core/_chart.html" %}
+    </section>
+
+    <section class="card note-card" aria-labelledby="h-next">
+      <p class="k" id="h-next">Next step</p>
+      {% if pace %}
+        <p style="font-weight:600;color:var(--ink)">Keep adding a test every 6 to 12 months to keep your pace up to date.</p>
+      {% elif tests_needed %}
+        <p style="font-weight:600;color:var(--ink)">Add {{ tests_needed }} more full test{{ tests_needed|pluralize }}, with your last one after {{ pace_unlock|date:"j M Y" }}, to unlock your pace of aging.</p>
+      {% else %}
+        <p style="font-weight:600;color:var(--ink)">Add a test after {{ pace_unlock|date:"j M Y" }} to unlock your pace of aging.</p>
+      {% endif %}
+      {% if not fitness %}<p class="small" style="color:var(--note-ink)">Have a fitness band? <a href="{% url 'band' %}">Add its data</a> to get your Fitness Age and VitalAge.</p>{% endif %}
+    </section>
+    <a class="btn" href="{% url 'add_report' %}">Add a blood report</a>
+  {% endif %}
+  <p class="footnote">Not a diagnostic tool. Built on US data and not yet validated in Indian adults.</p>
+{% endblock %}

@@ -31,3 +31,14 @@ BAND_LABELS = {"resting_hr": "Resting heart rate", "steps": "Daily steps",
 @register.filter
 def metric_label(metric):
     return BAND_LABELS.get(metric, metric)
+
+
+@register.filter
+def double(x):
+    """Lever widths are worked out as % of half a track; the new bars use a full track."""
+    return min(100, round(2 * float(x), 1))
+
+
+@register.filter
+def absval(x):
+    return abs(x)
