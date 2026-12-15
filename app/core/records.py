@@ -20,7 +20,8 @@ from phenoage.internal import MIN_TESTS_FOR_PACE, MIN_YEARS_FOR_PACE, pace_from_
 from phenoage.pilot import BAND_METRICS
 from phenoage.units import to_canonical
 from phenoage.vitalage import VERSION, vitalage
-from research.models import BandMonth, BloodMarker, BloodTest, DnaTest, Participant, Result
+from research.models import (AdvisorNote, BandMonth, BloodMarker, BloodTest, DnaTest,
+                             Participant, Result)
 
 from .science import compute
 
@@ -266,6 +267,9 @@ def export(account):
             "internal_age": round(test.result.internal_age, 2),
             "phenoage": round(test.result.phenoage, 2),
             "model_version": test.result.model_version})
+        note = AdvisorNote.objects.filter(blood_test=test).first()
+        if note is not None:
+            out["blood_tests"][-1]["ai_guide_explanation"] = {"model": note.model, **note.body}
     for d in dna_list(link):
         out["dna_tests"].append({"date": d["date"].isoformat(), "vendor": d["test"].vendor,
                                  "clock": d["test"].clock, "value": d["test"].value})

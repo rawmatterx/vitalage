@@ -39,6 +39,17 @@
     <noscript><button class="btn secondary" type="submit">{% translate "Save my choice" %}</button></noscript>
   </form>
 
+  {% if advisor_on and link %}
+  <form method="post" action="{% url 'advisor_settings' %}" class="card">{% csrf_token %}
+    <div class="card-head">
+      <h2 id="h-advisor">{% blocktranslate with name=advisor_name %}{{ name }}, AI report guide{% endblocktranslate %}</h2>
+      <label class="switch"><input type="checkbox" name="advisor" aria-labelledby="h-advisor"{% if advisor_consent %} checked{% endif %} onchange="this.form.submit()"><span></span></label>
+    </div>
+    <p class="small">{% translate "Explains each report in plain words using Google's Gemini AI. Your values are sent to Google only while this is on. Turning it off deletes the explanations already made." %}</p>
+    <noscript><button class="btn secondary" type="submit">{% translate "Save my choice" %}</button></noscript>
+  </form>
+  {% endif %}
+
   <section class="card">
     <h2 style="color:var(--older)">{% translate "Delete my account" %}</h2>
     <p class="small">{% translate "Removes every test, band month and DNA result, and your email address. This cannot be undone." %}</p>

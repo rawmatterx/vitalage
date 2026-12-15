@@ -29,6 +29,10 @@ urlpatterns = [
     path("report/<int:pk>/", views.result, name="result"),
     path("report/<int:pk>/delete/", views.delete_report, name="delete_report"),
     path("report/<int:pk>/summary.pdf", views.result_pdf, name="result_pdf"),
+    # The AI report guide (off unless ADVISOR_PROVIDER is set; see core/advisor.py)
+    path("report/<int:pk>/explain/", views.advisor_explain, name="advisor_explain"),
+    path("guide/", views.advisor_consent, name="advisor_consent"),
+    path("guide/settings/", views.advisor_settings, name="advisor_settings"),
     # Screens 8-11: history, fitness band, DNA test, my data and privacy
     path("history/", views.history, name="history"),
     path("band/", views.band, name="band"),

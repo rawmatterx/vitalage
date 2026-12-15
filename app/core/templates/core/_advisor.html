@@ -1,4 +1,48 @@
-{% comment %}
-Space for the AI report explanation (a separate piece of work). It shows
-nothing until that feature is switched on.
-{% endcomment %}
+{# The AI report guide's card on the Result page (core/advisor.py). Shows nothing unless the guide is switched on. #}
+{% if advisor_on %}
+<section class="card advisor" aria-labelledby="h-advisor">
+  <div class="advisor-head">
+    <span class="advisor-mark" aria-hidden="true">✦</span>
+    <div>
+      <h2 id="h-advisor">{{ advisor_name }}</h2>
+      <p class="k">Your AI report guide{% if advisor_test_mode %} · test mode{% endif %}</p>
+    </div>
+  </div>
+
+  {% if advisor_note %}{% with n=advisor_note.body %}
+    {% if n.see_doctor_soon %}
+    <div class="advisor-alert" role="alert">
+      <strong>Please see a doctor soon.</strong>
+      {% if n.see_doctor_reason %}<span>{{ n.see_doctor_reason }}</span>{% endif %}
+    </div>
+    {% endif %}
+    <p class="advisor-headline">{{ n.headline }}</p>
+    {% if n.summary %}<p class="small">{{ n.summary }}</p>{% endif %}
+
+    {% if n.going_well %}<div class="advisor-list good"><p class="k">Going well</p><ul>{% for i in n.going_well %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if n.to_watch %}<div class="advisor-list watch"><p class="k">Worth watching</p><ul>{% for i in n.to_watch %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if n.everyday_steps %}<div class="advisor-list"><p class="k">Everyday steps</p><ul>{% for i in n.everyday_steps %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if n.ask_your_doctor %}<div class="advisor-list"><p class="k">Questions for your doctor</p><ul>{% for i in n.ask_your_doctor %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+
+    {% if n.markers %}
+    <details class="more">
+      <summary>What each marker means</summary>
+      <dl class="advisor-markers">{% for m in n.markers %}<dt>{{ m.marker }}</dt><dd>{{ m.explanation }}</dd>{% endfor %}</dl>
+    </details>
+    {% endif %}
+  {% endwith %}
+    <p class="advisor-disclaimer">Written by AI ({{ advisor_note.model }}) for learning only. It can be wrong and is not a diagnosis or medical advice. Talk to your doctor before changing any medicine, diet or exercise. In an emergency, call 112.</p>
+
+  {% elif advisor_consent %}
+    <p class="small">{{ advisor_name }} can explain this report in plain words, with everyday steps and questions to ask your doctor.</p>
+    <form method="post" action="{% url 'advisor_explain' test.pk %}" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Reading your report…'">
+      {% csrf_token %}<button class="btn" type="submit">Explain my report</button>
+    </form>
+    <p class="advisor-disclaimer">For learning only, not medical advice.</p>
+
+  {% else %}
+    <p class="small">Get a plain-language explanation of this report, with everyday steps and questions to ask your doctor. It's optional: {{ advisor_name }} uses Google's Gemini AI, so it needs your OK to send your values to Google first.</p>
+    <a class="btn secondary" href="{% url 'advisor_consent' %}?report={{ test.pk }}">Turn on {{ advisor_name }}</a>
+  {% endif %}
+</section>
+{% endif %}

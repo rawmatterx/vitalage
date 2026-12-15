@@ -106,3 +106,16 @@ class DnaTest(models.Model):
 
     class Meta:
         ordering = ["day_offset", "id"]
+
+
+class AdvisorNote(models.Model):
+    """The AI report guide's explanation of one blood test (see core/advisor.py).
+    Made only for people who turned the guide on. Saved so it is made once."""
+    blood_test = models.OneToOneField(BloodTest, on_delete=models.CASCADE, related_name="advisor_note")
+    provider = models.CharField(max_length=20, help_text="gemini, vertex, local or stub")
+    model = models.CharField(max_length=60)
+    language = models.CharField(max_length=5, default="en")
+    body = models.JSONField(help_text="headline, summary, markers, going_well, to_watch, "
+                                      "everyday_steps, ask_your_doctor, see_doctor_soon")
+    tokens_in = models.PositiveIntegerField(default=0)
+    tokens_out = models.PositiveIntegerField(default=0)

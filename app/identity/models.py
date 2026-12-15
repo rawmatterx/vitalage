@@ -175,7 +175,8 @@ class ConsentRecord(models.Model):
     PURPOSES = [("terms", "Terms of use and privacy (required)"),
                 ("research", "De-identified research use (optional)"),
                 ("pilot_research", "Pilot research (required, invite-only pilot)"),
-                ("recontact", "Contact me about follow-up (optional)")]
+                ("recontact", "Contact me about follow-up (optional)"),
+                ("ai_advisor", "Send my report values to the AI report guide (optional)")]
     # Either of these lets someone use the app: "terms" for customers who
     # signed up themselves, "pilot_research" for people from the invite pilot.
     ACCESS = ("terms", "pilot_research")
