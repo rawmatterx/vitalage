@@ -1146,3 +1146,17 @@ msgstr "বিটা চলাকালীন সবকিছু বিনাম
 msgid ""
 "We could not send the email just now. Please try again in a few minutes."
 msgstr "এখন ইমেল পাঠানো গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+#. AI report guide (draft, needs native review)
+msgid ""
+"Explains each report in plain words using Google's Gemini AI. Your values "
+"are sent to Google only while this is on. Turning it off deletes the "
+"explanations already made."
+msgstr ""
+"গুগলের জেমিনি এআই দিয়ে প্রতিটি রিপোর্ট সহজ ভাষায় বুঝিয়ে দেয়। এটি চালু "
+"থাকলেই শুধু আপনার মানগুলো গুগলে পাঠানো হয়। বন্ধ করলে আগে তৈরি ব্যাখ্যাগুলো "
+"মুছে যায়।"
+
+#. AI report guide (draft, needs native review)
+msgid "%(name)s, AI report guide"
+msgstr "%(name)s, এআই রিপোর্ট গাইড"
