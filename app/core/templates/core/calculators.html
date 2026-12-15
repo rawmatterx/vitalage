@@ -22,7 +22,7 @@
       </div>
     </section>
 
-    <h2 class="calc-group" id="results">{% translate "From your VitalAge blood report" %}</h2>
+    <h2 class="calc-group" id="results">{% translate "From your blood report" %}</h2>
 
     <section class="card" aria-labelledby="h-egfr">
       <h2 id="h-egfr">{% translate "Kidney filtering (eGFR)" %}</h2>
@@ -34,7 +34,7 @@
         <p class="small">{% if x.stage == "G1" %}{% translate "Normal filtering (90 or more)." %}{% elif x.stage == "G2" %}{% translate "Mildly lower (60 to 89). Common with age and often fine." %}{% elif x.stage == "G3a" or x.stage == "G3b" %}{% translate "Moderately lower (30 to 59). Worth talking to your doctor about." %}{% elif x.stage == "G4" %}{% translate "Severely lower (15 to 29). Please see your doctor." %}{% else %}{% translate "Very low (below 15). Please see your doctor soon." %}{% endif %}</p>
         <p class="small muted">{% translate "One test cannot show kidney disease. Doctors look for a low value that lasts 3 months, often with a urine test." %}</p>
       </div>
-      {% elif not form.age.value or not form.sex.value %}<p class="small muted">{% translate "Needs age and sex as well." %}</p>{% endif %}{% endwith %}
+      {% elif form.creatinine.value %}<p class="small muted">{% translate "Needs age and sex as well." %}</p>{% endif %}{% endwith %}
     </section>
 
     <section class="card" aria-labelledby="h-glucose">

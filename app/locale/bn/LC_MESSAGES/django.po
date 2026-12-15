@@ -1355,8 +1355,8 @@ msgid "Formulas and sources"
 msgstr "সূত্র ও উৎস"
 
 #: core/templates/core/calculators.html
-msgid "From your VitalAge blood report"
-msgstr "আপনার VitalAge রক্ত পরীক্ষার রিপোর্ট থেকে"
+msgid "From your blood report"
+msgstr "আপনার রক্ত পরীক্ষার রিপোর্ট থেকে"
 
 #: core/templates/core/calculators.html
 msgid "Glucose (fasting)"
