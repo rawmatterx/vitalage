@@ -1146,3 +1146,436 @@ msgstr "বিটা চলাকালীন সবকিছু বিনাম
 msgid ""
 "We could not send the email just now. Please try again in a few minutes."
 msgstr "এখন ইমেল পাঠানো গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+#: core/templates/core/calculators.html
+msgid "0.5 to 0.59: raised risk."
+msgstr "০.৫ থেকে ০.৫৯: ঝুঁকি বেশি।"
+
+#: core/templates/core/calculators.html
+msgid "0.6 or more: high risk."
+msgstr "০.৬ বা তার বেশি: উচ্চ ঝুঁকি।"
+
+#: core/templates/core/calculators.html
+msgid "1 to 3: the average heart-risk group."
+msgstr "১ থেকে ৩: হৃদরোগের গড় ঝুঁকির দলে।"
+
+#: core/templates/core/calculators.html
+msgid "100 to 125: the range doctors call prediabetes, when fasting."
+msgstr "১০০ থেকে ১২৫: খালি পেটে এই মাত্রাকে ডাক্তাররা প্রি-ডায়াবেটিস বলেন।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"126 or more: the diabetes range, when fasting. It needs a repeat test to "
+"confirm."
+msgstr ""
+"১২৬ বা তার বেশি: খালি পেটে এটি ডায়াবেটিসের মাত্রা। নিশ্চিত হতে আবার পরীক্ষা"
+" দরকার।"
+
+#: core/templates/core/calculators.html
+msgid "130 to 159: above desirable."
+msgstr "১৩০ থেকে ১৫৯: কাম্য মাত্রার চেয়ে বেশি।"
+
+#: core/templates/core/calculators.html
+msgid "160 or more: high."
+msgstr "১৬০ বা তার বেশি: বেশি।"
+
+#: core/templates/core/calculators.html
+msgid "18.5 to 22.9: the healthy range for Asian adults."
+msgstr "১৮.৫ থেকে ২২.৯: এশীয় প্রাপ্তবয়স্কদের জন্য সুস্থ মাত্রা।"
+
+#: core/templates/core/calculators.html
+msgid "2 to 2.4: borderline."
+msgstr "২ থেকে ২.৪: সীমারেখায়।"
+
+#: core/templates/core/calculators.html
+msgid "2 to 3.4: borderline."
+msgstr "২ থেকে ৩.৪: সীমারেখায়।"
+
+#: core/templates/core/calculators.html
+msgid "2.5 or more: often a sign of insulin resistance."
+msgstr "২.৫ বা তার বেশি: প্রায়ই ইনসুলিন রেজিস্ট্যান্সের লক্ষণ।"
+
+#: core/templates/core/calculators.html
+msgid "23 to 27.4: raised risk for Asian adults."
+msgstr "২৩ থেকে ২৭.৪: এশীয় প্রাপ্তবয়স্কদের জন্য ঝুঁকি বেশি।"
+
+#: core/templates/core/calculators.html
+msgid "27.5 or more: high risk for Asian adults."
+msgstr "২৭.৫ বা তার বেশি: এশীয় প্রাপ্তবয়স্কদের জন্য উচ্চ ঝুঁকি।"
+
+#: core/templates/core/calculators.html
+msgid "3.5 or more: often goes with insulin resistance."
+msgstr "৩.৫ বা তার বেশি: প্রায়ই ইনসুলিন রেজিস্ট্যান্সের সঙ্গে দেখা যায়।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"A first check for scarring in the liver, from a liver function test and a "
+"blood count. Uses your age above."
+msgstr ""
+"লিভার ফাংশন টেস্ট আর রক্তের কাউন্ট থেকে লিভারে দাগ (ফাইব্রোসিস) আছে কি না, "
+"তার প্রথম যাচাই। উপরের বয়স ব্যবহার করে।"
+
+#: core/templates/core/calculators.html
+msgid "ALT (SGPT)"
+msgstr "ALT (SGPT)"
+
+#: core/templates/core/calculators.html
+msgid "AST (SGOT)"
+msgstr "AST (SGOT)"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Above 10 usually comes from a recent infection or injury. Test again 2 weeks"
+" after you feel well."
+msgstr ""
+"১০-এর বেশি সাধারণত সাম্প্রতিক সংক্রমণ বা আঘাতের কারণে হয়। সুস্থ হওয়ার ২ "
+"সপ্তাহ পরে আবার পরীক্ষা করুন।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Above 2.67: higher chance of liver scarring. Worth talking to your doctor "
+"about."
+msgstr ""
+"২.৬৭-এর বেশি: লিভারে দাগের সম্ভাবনা বেশি। ডাক্তারের সঙ্গে কথা বলা ভালো।"
+
+#: core/templates/core/calculators.html
+msgid "Above 3: the higher heart-risk group."
+msgstr "৩-এর বেশি: হৃদরোগের বেশি ঝুঁকির দলে।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Above the usual adult range of about 1.0 to 4.8. A recent infection can "
+"cause this."
+msgstr ""
+"প্রাপ্তবয়স্কদের সাধারণ মাত্রা (প্রায় ১.০ থেকে ৪.৮)-এর চেয়ে বেশি। "
+"সাম্প্রতিক সংক্রমণে এমন হতে পারে।"
+
+#: core/templates/core/calculators.html
+msgid "Add a few more values"
+msgstr "আরও কয়েকটি মান যোগ করুন"
+
+#: core/templates/core/calculators.html
+msgid "Age"
+msgstr "বয়স"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Asian adults face health risks at a lower BMI, so these cut-offs are lower "
+"than the usual 25 and 30."
+msgstr ""
+"এশীয় প্রাপ্তবয়স্কদের কম BMI-তেই স্বাস্থ্যঝুঁকি দেখা দেয়, তাই এই সীমা "
+"সাধারণ ২৫ ও ৩০-এর চেয়ে কম।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Belly fat is a better warning sign than weight. Measure around your waist at"
+" the belly button. Uses the height above."
+msgstr ""
+"ওজনের চেয়ে পেটের মেদ ভালো সতর্কসংকেত। নাভির কাছে কোমরের মাপ নিন। উপরের "
+"উচ্চতা ব্যবহার করে।"
+
+#: core/templates/core/calculators.html
+msgid "Below 0.5: healthy. Keep your waist under half your height."
+msgstr "০.৫-এর কম: সুস্থ। কোমরের মাপ উচ্চতার অর্ধেকের কম রাখুন।"
+
+#: core/templates/core/calculators.html
+msgid "Below 100: the usual fasting range."
+msgstr "১০০-এর কম: খালি পেটের সাধারণ মাত্রা।"
+
+#: core/templates/core/calculators.html
+msgid "Below 130: desirable."
+msgstr "১৩০-এর কম: কাম্য।"
+
+#: core/templates/core/calculators.html
+msgid "Below 18.5: underweight."
+msgstr "১৮.৫-এর কম: ওজন কম।"
+
+#: core/templates/core/calculators.html
+msgid "Below 1: the lower heart-risk group."
+msgstr "১-এর কম: হৃদরোগের কম ঝুঁকির দলে।"
+
+#: core/templates/core/calculators.html
+msgid "Below 2: a good sign."
+msgstr "২-এর কম: ভালো লক্ষণ।"
+
+#: core/templates/core/calculators.html
+msgid "Below 2: usual for healthy adults."
+msgstr "২-এর কম: সুস্থ প্রাপ্তবয়স্কদের সাধারণ মাত্রা।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Below the usual adult range of about 1.0 to 4.8. A recent illness can cause "
+"this."
+msgstr ""
+"প্রাপ্তবয়স্কদের সাধারণ মাত্রা (প্রায় ১.০ থেকে ৪.৮)-এর চেয়ে কম। সাম্প্রতিক"
+" অসুখে এমন হতে পারে।"
+
+#: core/templates/core/calculators.html
+msgid "Body mass index (BMI)"
+msgstr "বডি মাস ইনডেক্স (BMI)"
+
+#: core/templates/core/calculators.html
+msgid "CRP (hs-CRP)"
+msgstr "CRP (hs-CRP)"
+
+#: core/templates/core/calculators.html
+msgid "Cholesterol ratios"
+msgstr "কোলেস্টেরলের অনুপাত"
+
+#: core/templates/core/calculators.html
+msgid "Creatinine"
+msgstr "ক্রিয়েটিনিন"
+
+#: core/templates/core/calculators.html
+msgid "Cut-offs differ between studies and labs."
+msgstr "বিভিন্ন গবেষণা ও ল্যাবে সীমা আলাদা হয়।"
+
+#: core/templates/core/calculators.html
+msgid "Fasting blood sugar"
+msgstr "খালি পেটে রক্তে শর্করা"
+
+#: core/templates/core/calculators.html
+msgid "Fasting glucose"
+msgstr "খালি পেটে গ্লুকোজ"
+
+#: core/templates/core/calculators.html
+msgid "Fasting insulin"
+msgstr "খালি পেটে ইনসুলিন"
+
+#: core/templates/core/calculators.html
+msgid ""
+"For learning only. These numbers do not diagnose anything. Most need a "
+"repeat test or a doctor's view before they mean something for you."
+msgstr ""
+"শুধু জানার জন্য। এই সংখ্যাগুলি কোনো রোগ নির্ণয় করে না। আপনার জন্য এর মানে "
+"বুঝতে বেশিরভাগ ক্ষেত্রে আবার পরীক্ষা বা ডাক্তারের মতামত দরকার।"
+
+#: core/templates/core/calculators.html
+msgid "Formulas and sources"
+msgstr "সূত্র ও উৎস"
+
+#: core/templates/core/calculators.html
+msgid "From your blood report"
+msgstr "আপনার রক্ত পরীক্ষার রিপোর্ট থেকে"
+
+#: core/templates/core/calculators.html
+msgid "Glucose (fasting)"
+msgstr "গ্লুকোজ (খালি পেটে)"
+
+#: core/templates/core/calculators.html
+msgid "HDL cholesterol"
+msgstr "HDL কোলেস্টেরল"
+
+#: core/templates/core/calculators.html
+msgid "Health calculators"
+msgstr "স্বাস্থ্য ক্যালকুলেটর"
+
+#: core/templates/core/calculators.html
+msgid "Height"
+msgstr "উচ্চতা"
+
+#: core/templates/core/calculators.html
+msgid ""
+"How hard your body works to keep blood sugar down. Needs fasting insulin and"
+" uses the fasting glucose above."
+msgstr ""
+"রক্তে শর্করা কমিয়ে রাখতে শরীরকে কতটা খাটতে হয়। খালি পেটে ইনসুলিন লাগবে, আর"
+" উপরের খালি পেটের গ্লুকোজ ব্যবহার করে।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"How well your kidneys clean the blood, worked out from creatinine, age and "
+"sex."
+msgstr ""
+"কিডনি কতটা ভালোভাবে রক্ত পরিষ্কার করে, তা ক্রিয়েটিনিন, বয়স আর লিঙ্গ থেকে "
+"হিসাব করা হয়।"
+
+#: core/templates/core/calculators.html
+msgid "In between. A doctor may suggest a liver scan such as FibroScan."
+msgstr ""
+"মাঝামাঝি। ডাক্তার ফাইব্রোস্ক্যানের মতো লিভার স্ক্যান করাতে বলতে পারেন।"
+
+#: core/templates/core/calculators.html
+msgid "Inflammation and heart risk (hs-CRP)"
+msgstr "প্রদাহ ও হৃদরোগের ঝুঁকি (hs-CRP)"
+
+#: core/templates/core/calculators.html
+msgid "Insulin resistance (HOMA-IR)"
+msgstr "ইনসুলিন রেজিস্ট্যান্স (HOMA-IR)"
+
+#: core/templates/core/calculators.html
+msgid "Kidney filtering (eGFR)"
+msgstr "কিডনির ছাঁকন ক্ষমতা (eGFR)"
+
+#: core/templates/core/calculators.html
+msgid "Learn"
+msgstr "জানুন"
+
+#: core/templates/core/calculators.html
+msgid "Liver scarring score (FIB-4)"
+msgstr "লিভারে দাগের স্কোর (FIB-4)"
+
+#: core/templates/core/calculators.html
+msgid "Low chance of liver scarring."
+msgstr "লিভারে দাগের সম্ভাবনা কম।"
+
+#: core/templates/core/calculators.html
+msgid "Low-level inflammation in the body. Lower is better."
+msgstr "শরীরে মৃদু প্রদাহ। যত কম, তত ভালো।"
+
+#: core/templates/core/calculators.html
+msgid "Lymphocyte count"
+msgstr "লিম্ফোসাইট কাউন্ট"
+
+#: core/templates/core/calculators.html
+msgid "Lymphocytes"
+msgstr "লিম্ফোসাইট"
+
+#: core/templates/core/calculators.html
+msgid "Mildly lower (60 to 89). Common with age and often fine."
+msgstr ""
+"সামান্য কম (৬০ থেকে ৮৯)। বয়সের সঙ্গে এমন হওয়া সাধারণ, প্রায়ই চিন্তার কিছু"
+" নেই।"
+
+#: core/templates/core/calculators.html
+msgid "Moderately lower (30 to 59). Worth talking to your doctor about."
+msgstr "মাঝারি কম (৩০ থেকে ৫৯)। ডাক্তারের সঙ্গে কথা বলা ভালো।"
+
+#: core/templates/core/calculators.html
+msgid "Needs age and sex as well."
+msgstr "বয়স আর লিঙ্গও লাগবে।"
+
+#: core/templates/core/calculators.html
+msgid "Non-HDL cholesterol"
+msgstr "নন-HDL কোলেস্টেরল"
+
+#: core/templates/core/calculators.html
+msgid "Normal filtering (90 or more)."
+msgstr "স্বাভাবিক ছাঁকন (৯০ বা তার বেশি)।"
+
+#: core/templates/core/calculators.html
+msgid "Nothing you type on this page is saved."
+msgstr "এই পাতায় আপনি যা লেখেন, তার কিছুই সংরক্ষণ করা হয় না।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"One test cannot show kidney disease. Doctors look for a low value that lasts"
+" 3 months, often with a urine test."
+msgstr ""
+"একটি পরীক্ষা থেকে কিডনির রোগ বোঝা যায় না। ডাক্তাররা দেখেন মান ৩ মাস ধরে কম "
+"থাকে কি না, প্রায়ই প্রস্রাব পরীক্ষার সঙ্গে।"
+
+#: core/templates/core/calculators.html
+msgid "Platelets"
+msgstr "প্লেটলেট"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Published formulas that turn lab values into numbers that are easier to "
+"understand."
+msgstr "প্রকাশিত সূত্র, যা ল্যাবের মানকে সহজে বোঝার মতো সংখ্যায় বদলে দেয়।"
+
+#: core/templates/core/calculators.html
+msgid "Severely lower (15 to 29). Please see your doctor."
+msgstr "অনেক কম (১৫ থেকে ২৯)। অনুগ্রহ করে ডাক্তার দেখান।"
+
+#: core/templates/core/calculators.html
+msgid "Some values look wrong. Check the boxes marked below."
+msgstr "কিছু মান ভুল মনে হচ্ছে। নিচে চিহ্নিত ঘরগুলি দেখে নিন।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"The number of lymphocytes, a type of white cell that fights infection, from "
+"the total count and the percentage."
+msgstr ""
+"লিম্ফোসাইট (সংক্রমণের সঙ্গে লড়াই করা এক ধরনের শ্বেতকণিকা)-এর সংখ্যা, মোট "
+"কাউন্ট আর শতাংশ থেকে।"
+
+#: core/templates/core/calculators.html
+msgid ""
+"These need values that VitalAge does not ask for. Type them from your report"
+" or a tape measure."
+msgstr ""
+"এগুলির জন্য এমন মান লাগে যা VitalAge চায় না। রিপোর্ট বা মাপার ফিতে দেখে "
+"লিখুন।"
+
+#: core/templates/core/calculators.html
+msgid "This score is less reliable under age 35."
+msgstr "৩৫ বছরের কম বয়সে এই স্কোর কম নির্ভরযোগ্য।"
+
+#: core/templates/core/calculators.html
+msgid "Total cholesterol"
+msgstr "মোট কোলেস্টেরল"
+
+#: core/templates/core/calculators.html
+msgid "Triglycerides"
+msgstr "ট্রাইগ্লিসারাইড"
+
+#: core/templates/core/calculators.html
+msgid "Triglycerides to HDL"
+msgstr "ট্রাইগ্লিসারাইড ও HDL-এর অনুপাত"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Two numbers from a lipid profile that say more than total cholesterol alone."
+msgstr ""
+"লিপিড প্রোফাইলের দুটি সংখ্যা, যা শুধু মোট কোলেস্টেরলের চেয়ে বেশি কিছু বলে।"
+
+#: core/templates/core/calculators.html
+msgid "Very low (below 15). Please see your doctor soon."
+msgstr "খুব কম (১৫-এর কম)। অনুগ্রহ করে শিগগির ডাক্তার দেখান।"
+
+#: core/templates/core/calculators.html
+msgid "WBC (total count)"
+msgstr "WBC (মোট কাউন্ট)"
+
+#: core/templates/core/calculators.html
+msgid "Waist"
+msgstr "কোমর"
+
+#: core/templates/core/calculators.html
+msgid "Waist to height"
+msgstr "কোমর ও উচ্চতার অনুপাত"
+
+#: core/templates/core/calculators.html
+msgid "Weight"
+msgstr "ওজন"
+
+#: core/templates/core/calculators.html
+msgid ""
+"Weight for your height, with the lower cut-offs advised for Asian adults."
+msgstr ""
+"উচ্চতা অনুযায়ী ওজন, এশীয় প্রাপ্তবয়স্কদের জন্য পরামর্শ দেওয়া কম সীমা ধরে।"
+
+#: core/templates/core/calculators.html
+msgid "Where your fasting glucose sits in the bands doctors use."
+msgstr ""
+"ডাক্তাররা যে ভাগগুলি ব্যবহার করেন, তার মধ্যে আপনার খালি পেটের গ্লুকোজ "
+"কোথায়।"
+
+#: core/templates/core/calculators.html
+msgid "Within the usual adult range of about 1.0 to 4.8."
+msgstr "প্রাপ্তবয়স্কদের সাধারণ মাত্রা (প্রায় ১.০ থেকে ৪.৮)-এর মধ্যে।"
+
+#: core/templates/core/calculators.html
+msgid "Work it out"
+msgstr "হিসাব করুন"
+
+#: core/templates/core/calculators.html
+msgid "Your report was not marked as fasting, so these bands may not apply."
+msgstr ""
+"আপনার রিপোর্টে খালি পেটে পরীক্ষা বলে চিহ্ন দেওয়া নেই, তাই এই ভাগগুলি খাটতে "
+"নাও পারে।"
+
+#: core/templates/core/calculators.html
+msgid "as printed, e.g. 2.5 lakhs or 250000"
+msgstr "রিপোর্টে যেমন লেখা, যেমন ২.৫ লাখ বা ২৫০০০০"
+
+#: core/templates/core/calculators.html
+#, python-format
+msgid ""
+"We filled the boxes from your blood report of %(day)s. Change any value to "
+"try another."
+msgstr ""
+"আপনার %(day)s তারিখের রক্ত পরীক্ষার রিপোর্ট থেকে ঘরগুলি ভরা হয়েছে। অন্য মান"
+" দেখতে যেকোনো মান বদলান।"

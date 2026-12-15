@@ -266,7 +266,8 @@ class TranslationTests(TestCase):
         for path in app.glob("identity/templates/**/*.html"):
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "core/templates/core" / name for name in
-                     ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html")]:
+                     ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html",
+                      "calculators.html")]:
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "identity/forms.py"]:
             found |= set(re.findall(r'_\("([^"]+)"\)', path.read_text()))

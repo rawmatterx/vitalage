@@ -23,7 +23,7 @@ from phenoage.internal import internal_age
 from phenoage.vitalage import VERSION
 from research.models import BloodTest, DnaTest
 
-from . import advisor, charts, records
+from . import advisor, calculator_page, charts, records
 from .forms import BandForm, DnaForm, ReportForm
 from .pdf import summary_pdf
 from .science import compute, review_rows
@@ -314,6 +314,27 @@ def band(request):
             AuditLog.record(request.user, "band_saved")
             context.update({"summary": summary, "fitness": fitness, "saved_days": len(rows)})
     return render(request, "core/band.html", context)
+
+
+@require_http_methods(["GET", "POST"])
+def calculators(request):
+    """Health calculators. Open to anyone. For a signed-in customer the boxes
+    start with their age, sex and newest blood report. Nothing typed is saved."""
+    initial, test, test_day = {}, None, None
+    if request.user.is_authenticated and getattr(request.user, "link", None):
+        link = records.link_for(request.user)
+        initial, test = calculator_page.from_latest_report(link)
+        test_day = records.test_date(link, test) if test else None
+    if request.method == "POST":
+        form = calculator_page.CalculatorForm(request.POST)
+        answers = calculator_page.run(form.cleaned_data) if form.is_valid() else {}
+    else:
+        form = calculator_page.CalculatorForm(initial=initial)
+        answers = calculator_page.run(initial)
+    return render(request, "core/calculators.html", {
+        "form": form, "a": answers, "test_day": test_day,
+        "fasting": test.fasting if test else None,
+    })
 
 
 def health(request):

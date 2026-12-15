@@ -1,0 +1,188 @@
+{% extends "core/base.html" %}{% load i18n vitalage %}
+{% block title %}{% translate "Health calculators" %} · VitalAge{% endblock %}
+{% block content %}
+  <p class="eyebrow accent" style="margin-top:16px">{% translate "Learn" %}</p>
+  <h1>{% translate "Health calculators" %}</h1>
+  <p class="lead">{% translate "Published formulas that turn lab values into numbers that are easier to understand." %}</p>
+  <p class="warn">{% translate "For learning only. These numbers do not diagnose anything. Most need a repeat test or a doctor's view before they mean something for you." %}</p>
+  {% if test_day %}
+  <p class="ok">{% blocktranslate with day=test_day|date:"j M Y" %}We filled the boxes from your blood report of {{ day }}. Change any value to try another.{% endblocktranslate %}</p>
+  {% endif %}
+  <p class="small muted">{% translate "Nothing you type on this page is saved." %}</p>
+
+  <form method="post" action="{% url 'calculators' %}#results" novalidate class="calc-form">
+    {% csrf_token %}
+    {% if form.errors %}<div class="warn" role="alert">{% translate "Some values look wrong. Check the boxes marked below." %}</div>{% endif %}
+
+    <section class="card" aria-labelledby="h-you">
+      <h2 id="h-you">{% translate "About you" %}</h2>
+      <div class="row2">
+        <div class="field"><label for="id_age">{% translate "Age" %} <span class="unit-note">{% translate "years" %}</span></label>{{ form.age }}{{ form.age.errors }}</div>
+        <div class="field"><label for="id_sex">{% translate "Sex" %}</label>{{ form.sex }}</div>
+      </div>
+    </section>
+
+    <h2 class="calc-group" id="results">{% translate "From your blood report" %}</h2>
+
+    <section class="card" aria-labelledby="h-egfr">
+      <h2 id="h-egfr">{% translate "Kidney filtering (eGFR)" %}</h2>
+      <p class="small">{% translate "How well your kidneys clean the blood, worked out from creatinine, age and sex." %}</p>
+      <div class="field"><label for="id_creatinine">{% translate "Creatinine" %} <span class="unit-note">mg/dL</span></label>{{ form.creatinine }}{{ form.creatinine.errors }}</div>
+      {% with x=a.egfr %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|floatformat:0 }} <span class="unit">mL/min/1.73 m²</span></p>
+        <p class="small">{% if x.stage == "G1" %}{% translate "Normal filtering (90 or more)." %}{% elif x.stage == "G2" %}{% translate "Mildly lower (60 to 89). Common with age and often fine." %}{% elif x.stage == "G3a" or x.stage == "G3b" %}{% translate "Moderately lower (30 to 59). Worth talking to your doctor about." %}{% elif x.stage == "G4" %}{% translate "Severely lower (15 to 29). Please see your doctor." %}{% else %}{% translate "Very low (below 15). Please see your doctor soon." %}{% endif %}</p>
+        <p class="small muted">{% translate "One test cannot show kidney disease. Doctors look for a low value that lasts 3 months, often with a urine test." %}</p>
+      </div>
+      {% elif form.creatinine.value %}<p class="small muted">{% translate "Needs age and sex as well." %}</p>{% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-glucose">
+      <h2 id="h-glucose">{% translate "Fasting blood sugar" %}</h2>
+      <p class="small">{% translate "Where your fasting glucose sits in the bands doctors use." %}</p>
+      <div class="field"><label for="id_glucose">{% translate "Glucose (fasting)" %} <span class="unit-note">mg/dL</span></label>{{ form.glucose }}{{ form.glucose.errors }}</div>
+      {% with x=a.glucose %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|floatformat:0 }} <span class="unit">mg/dL</span></p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 100: the usual fasting range." %}{% elif x.band == "watch" %}{% translate "100 to 125: the range doctors call prediabetes, when fasting." %}{% else %}{% translate "126 or more: the diabetes range, when fasting. It needs a repeat test to confirm." %}{% endif %}</p>
+        {% if fasting and fasting != "yes" %}<p class="small muted">{% translate "Your report was not marked as fasting, so these bands may not apply." %}</p>{% endif %}
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-crp">
+      <h2 id="h-crp">{% translate "Inflammation and heart risk (hs-CRP)" %}</h2>
+      <p class="small">{% translate "Low-level inflammation in the body. Lower is better." %}</p>
+      <div class="field"><label for="id_crp">{% translate "CRP (hs-CRP)" %} <span class="unit-note">mg/L</span></label>{{ form.crp }}{{ form.crp.errors }}</div>
+      {% with x=a.crp %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|two }} <span class="unit">mg/L</span></p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 1: the lower heart-risk group." %}{% elif x.band == "watch" %}{% translate "1 to 3: the average heart-risk group." %}{% else %}{% translate "Above 3: the higher heart-risk group." %}{% endif %}</p>
+        {% if x.stage == "acute" %}<p class="small muted">{% translate "Above 10 usually comes from a recent infection or injury. Test again 2 weeks after you feel well." %}</p>{% endif %}
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-lymph">
+      <h2 id="h-lymph">{% translate "Lymphocyte count" %}</h2>
+      <p class="small">{% translate "The number of lymphocytes, a type of white cell that fights infection, from the total count and the percentage." %}</p>
+      <div class="row2">
+        <div class="field"><label for="id_wbc">{% translate "WBC (total count)" %} <span class="unit-note">cells/cumm</span></label>{{ form.wbc }}{{ form.wbc.errors }}</div>
+        <div class="field"><label for="id_lymphocyte_pct">{% translate "Lymphocytes" %} <span class="unit-note">%</span></label>{{ form.lymphocyte_pct }}{{ form.lymphocyte_pct.errors }}</div>
+      </div>
+      {% with x=a.lymphocytes %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|two }} <span class="unit">×10³/µL</span></p>
+        <p class="small">{% if x.stage == "low" %}{% translate "Below the usual adult range of about 1.0 to 4.8. A recent illness can cause this." %}{% elif x.stage == "high" %}{% translate "Above the usual adult range of about 1.0 to 4.8. A recent infection can cause this." %}{% else %}{% translate "Within the usual adult range of about 1.0 to 4.8." %}{% endif %}</p>
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <div class="actions"><button class="btn" type="submit">{% translate "Work it out" %}</button></div>
+
+    <h2 class="calc-group">{% translate "Add a few more values" %}</h2>
+    <p class="small">{% translate "These need values that VitalAge does not ask for. Type them from your report or a tape measure." %}</p>
+
+    <section class="card" aria-labelledby="h-bmi">
+      <h2 id="h-bmi">{% translate "Body mass index (BMI)" %}</h2>
+      <p class="small">{% translate "Weight for your height, with the lower cut-offs advised for Asian adults." %}</p>
+      <div class="row2">
+        <div class="field"><label for="id_weight">{% translate "Weight" %} <span class="unit-note">kg</span></label>{{ form.weight }}{{ form.weight.errors }}</div>
+        <div class="field"><label for="id_height">{% translate "Height" %} <span class="unit-note">cm</span></label>{{ form.height }}{{ form.height.errors }}</div>
+      </div>
+      {% with x=a.bmi %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|one }} <span class="unit">kg/m²</span></p>
+        <p class="small">{% if x.stage == "under" %}{% translate "Below 18.5: underweight." %}{% elif x.stage == "healthy" %}{% translate "18.5 to 22.9: the healthy range for Asian adults." %}{% elif x.stage == "raised" %}{% translate "23 to 27.4: raised risk for Asian adults." %}{% else %}{% translate "27.5 or more: high risk for Asian adults." %}{% endif %}</p>
+        <p class="small muted">{% translate "Asian adults face health risks at a lower BMI, so these cut-offs are lower than the usual 25 and 30." %}</p>
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-waist">
+      <h2 id="h-waist">{% translate "Waist to height" %}</h2>
+      <p class="small">{% translate "Belly fat is a better warning sign than weight. Measure around your waist at the belly button. Uses the height above." %}</p>
+      <div class="field"><label for="id_waist">{% translate "Waist" %} <span class="unit-note">cm</span></label>{{ form.waist }}{{ form.waist.errors }}</div>
+      {% with x=a.waist %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|two }}</p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 0.5: healthy. Keep your waist under half your height." %}{% elif x.band == "watch" %}{% translate "0.5 to 0.59: raised risk." %}{% else %}{% translate "0.6 or more: high risk." %}{% endif %}</p>
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-lipids">
+      <h2 id="h-lipids">{% translate "Cholesterol ratios" %}</h2>
+      <p class="small">{% translate "Two numbers from a lipid profile that say more than total cholesterol alone." %}</p>
+      <div class="row2">
+        <div class="field"><label for="id_total_chol">{% translate "Total cholesterol" %} <span class="unit-note">mg/dL</span></label>{{ form.total_chol }}{{ form.total_chol.errors }}</div>
+        <div class="field"><label for="id_hdl">{% translate "HDL cholesterol" %} <span class="unit-note">mg/dL</span></label>{{ form.hdl }}{{ form.hdl.errors }}</div>
+      </div>
+      <div class="field"><label for="id_triglycerides">{% translate "Triglycerides" %} <span class="unit-note">mg/dL</span></label>{{ form.triglycerides }}{{ form.triglycerides.errors }}</div>
+      {% with x=a.non_hdl %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="k">{% translate "Non-HDL cholesterol" %}</p>
+        <p class="calc-value">{{ x.value|floatformat:0 }} <span class="unit">mg/dL</span></p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 130: desirable." %}{% elif x.band == "watch" %}{% translate "130 to 159: above desirable." %}{% else %}{% translate "160 or more: high." %}{% endif %}</p>
+      </div>
+      {% endif %}{% endwith %}
+      {% with x=a.tg_hdl %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="k">{% translate "Triglycerides to HDL" %}</p>
+        <p class="calc-value">{{ x.value|one }}</p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 2: a good sign." %}{% elif x.band == "watch" %}{% translate "2 to 3.4: borderline." %}{% else %}{% translate "3.5 or more: often goes with insulin resistance." %}{% endif %}</p>
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-homa">
+      <h2 id="h-homa">{% translate "Insulin resistance (HOMA-IR)" %}</h2>
+      <p class="small">{% translate "How hard your body works to keep blood sugar down. Needs fasting insulin and uses the fasting glucose above." %}</p>
+      <div class="field"><label for="id_insulin">{% translate "Fasting insulin" %} <span class="unit-note">µIU/mL</span></label>{{ form.insulin }}{{ form.insulin.errors }}</div>
+      {% with x=a.homa %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|one }}</p>
+        <p class="small">{% if x.band == "good" %}{% translate "Below 2: usual for healthy adults." %}{% elif x.band == "watch" %}{% translate "2 to 2.4: borderline." %}{% else %}{% translate "2.5 or more: often a sign of insulin resistance." %}{% endif %}</p>
+        <p class="small muted">{% translate "Cut-offs differ between studies and labs." %}</p>
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <section class="card" aria-labelledby="h-fib4">
+      <h2 id="h-fib4">{% translate "Liver scarring score (FIB-4)" %}</h2>
+      <p class="small">{% translate "A first check for scarring in the liver, from a liver function test and a blood count. Uses your age above." %}</p>
+      <div class="row2">
+        <div class="field"><label for="id_ast">{% translate "AST (SGOT)" %} <span class="unit-note">U/L</span></label>{{ form.ast }}{{ form.ast.errors }}</div>
+        <div class="field"><label for="id_alt">{% translate "ALT (SGPT)" %} <span class="unit-note">U/L</span></label>{{ form.alt }}{{ form.alt.errors }}</div>
+      </div>
+      <div class="field"><label for="id_platelets">{% translate "Platelets" %} <span class="unit-note">{% translate "as printed, e.g. 2.5 lakhs or 250000" %}</span></label>{{ form.platelets }}{{ form.platelets.errors }}</div>
+      {% with x=a.fib4 %}{% if x %}
+      <div class="calc-answer {{ x.band }}">
+        <p class="calc-value">{{ x.value|two }}</p>
+        <p class="small">{% if x.band == "good" %}{% translate "Low chance of liver scarring." %}{% elif x.band == "watch" %}{% translate "In between. A doctor may suggest a liver scan such as FibroScan." %}{% else %}{% translate "Above 2.67: higher chance of liver scarring. Worth talking to your doctor about." %}{% endif %}</p>
+        {% if x.stage == "young" %}<p class="small muted">{% translate "This score is less reliable under age 35." %}</p>{% endif %}
+      </div>
+      {% endif %}{% endwith %}
+    </section>
+
+    <div class="actions"><button class="btn" type="submit">{% translate "Work it out" %}</button></div>
+  </form>
+
+  <section class="card" aria-labelledby="h-sources">
+    <details class="more">
+      <summary id="h-sources">{% translate "Formulas and sources" %}</summary>
+      <ul class="small sources">
+        <li>eGFR: CKD-EPI 2021, Inker LA et al. N Engl J Med 2021;385:1737-49</li>
+        <li>{% translate "Fasting glucose" %}: American Diabetes Association, Standards of Care in Diabetes 2025</li>
+        <li>hs-CRP: Pearson TA et al. Circulation 2003;107:499-511</li>
+        <li>BMI: WHO Expert Consultation. Lancet 2004;363:157-63</li>
+        <li>{% translate "Waist to height" %}: Browning LM et al. Nutr Res Rev 2010;23:247-69; NICE NG246 (2025)</li>
+        <li>Non-HDL: NCEP ATP III. Circulation 2002;106:3143</li>
+        <li>TG/HDL: McLaughlin T et al. Ann Intern Med 2003;139:802-9</li>
+        <li>HOMA-IR: Matthews DR et al. Diabetologia 1985;28:412-9</li>
+        <li>FIB-4: Sterling RK et al. Hepatology 2006;43:1317-25; McPherson S et al. Am J Gastroenterol 2017;112:740-51</li>
+      </ul>
+    </details>
+    <p class="small"><a href="{% url 'disclaimer' %}">{% translate "Read the medical disclaimer" %}</a></p>
+  </section>
+{% endblock %}

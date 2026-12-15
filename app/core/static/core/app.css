@@ -234,3 +234,21 @@ details.more + details.more { border-top: 1px solid var(--line); padding-top: 10
 .advisor-markers dt { font-weight: 600; margin-top: 10px; }
 .advisor-markers dd { margin: 2px 0 0; color: var(--ink-2); }
 .advisor-disclaimer { font-size: 13px; line-height: 18px; color: var(--muted); margin: 4px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* Health calculators */
+.calc-form { display: flex; flex-direction: column; gap: 16px; }
+.calc-group { margin: 12px 0 0; }
+.unit-note { font-weight: 400; color: var(--muted); }
+.calc-answer { border-radius: 12px; padding: 12px 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px; }
+.calc-answer p { margin: 0; }
+.calc-answer.good { background: var(--younger-soft); }
+.calc-answer.watch { background: var(--note-bg); }
+.calc-answer.high { background: var(--older-soft); }
+.calc-value { font: 600 28px/34px var(--font-display); font-variant-numeric: tabular-nums; }
+.calc-answer.good .calc-value { color: var(--younger); }
+.calc-answer.watch .calc-value { color: var(--note-ink); }
+.calc-answer.high .calc-value { color: var(--older); }
+.calc-value .unit { font: 400 14px/20px var(--font-body); color: var(--muted); margin-left: 4px; }
+.sources { padding-left: 18px; margin: 0; }
+.sources li + li { margin-top: 6px; }
+a.calc-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 4px; }
