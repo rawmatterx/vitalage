@@ -3,6 +3,7 @@
 {% block content %}
   <h1 style="margin-top:16px">{% translate "Sign in or create an account" %}</h1>
   <p class="lead">{% translate "We will email you a 6-digit code. No password needed." %}</p>
+  {% for e in form.non_field_errors %}<p class="warn" role="alert">{{ e }}</p>{% endfor %}
   <form method="post" class="card" novalidate>{% csrf_token %}
     <div class="field">
       <label for="{{ form.email.id_for_label }}">{% translate "Email" %}</label>
