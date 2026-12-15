@@ -37,6 +37,12 @@
   <main id="main">
     {% if messages %}{% for m in messages %}<p class="ok" role="status">{{ m }}</p>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
+    <footer class="sitefoot">
+      <a href="{% url 'faq' %}">{% translate "FAQ" %}</a>
+      <a href="{% url 'disclaimer' %}">{% translate "Medical disclaimer" %}</a>
+      <a href="{% url 'plans' %}">{% translate "Plans" %}</a>
+      <a href="{% url 'terms' %}">{% translate "Terms and privacy" %}</a>
+    </footer>
   </main>
 
   {% if customer and user.role == "participant" %}

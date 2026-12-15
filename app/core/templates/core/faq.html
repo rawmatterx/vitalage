@@ -1,0 +1,77 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Questions and answers" %} · VitalAge{% endblock %}
+{% block content %}
+  <p class="eyebrow accent" style="margin-top:16px">{% translate "FAQ" %}</p>
+  <h1>{% translate "Questions and answers" %}</h1>
+  <p class="warn"><strong>{% translate "Beta draft." %}</strong> {% translate "This wording is for testing and is still being reviewed." %}</p>
+
+  <section class="card" aria-labelledby="h-faq-basics">
+    <h2 id="h-faq-basics">{% translate "About your result" %}</h2>
+    <details class="more">
+      <summary>{% translate "What is internal age?" %}</summary>
+      <p class="small">{% translate "Internal age is an estimate of how old your body looks from a routine blood test, compared with people of different ages. If it is lower than your calendar age, your blood looks younger than average for your age." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "How is it worked out?" %}</summary>
+      <p class="small">{% translate "VitalAge uses PhenoAge, a published method (Levine and colleagues, 2018) built from 9 blood markers and age, using health data from US adults. Each marker adds or removes a little, and the Result screen shows which ones move your number most." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Which blood tests do I need?" %}</summary>
+      <p class="small">{% translate "Albumin, creatinine, fasting glucose, CRP (best as hs-CRP), lymphocytes, MCV, RDW, ALP and total WBC count. Most of these come from a complete blood count, a liver function test and a kidney function test, plus fasting glucose and hs-CRP. You can leave up to 3 empty and get a range instead of one number." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Why should the test be fasting?" %}</summary>
+      <p class="small">{% translate "Glucose rises after a meal. A non-fasting glucose makes internal age look older than it is, so a fasting test gives a fairer result." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Why can my result change a lot between tests?" %}</summary>
+      <p class="small">{% translate "A cold, an infection or a hard workout can raise CRP and white cells for a few days. Different labs also measure a little differently. That is why pace of aging needs 3 full tests over at least a year." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "What are VitalAge and Fitness Age?" %}</summary>
+      <p class="small">{% translate "Fitness Age comes from your fitness band: resting heart rate, steps, sleep and VO2max. VitalAge (beta) combines your blood internal age with Fitness Age when you add band data for the month of your blood test." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Is it accurate for Indian adults?" %}</summary>
+      <p class="small">{% translate "Not proven yet. The method was built on US data and has not been validated in Indian adults. VitalAge is collecting de-identified results, with permission, to check this." %}</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq-safety">
+    <h2 id="h-faq-safety">{% translate "Health and safety" %}</h2>
+    <details class="more">
+      <summary>{% translate "Does VitalAge replace my doctor?" %}</summary>
+      <p class="small">{% translate "No. VitalAge is for information and motivation. It does not diagnose, treat or rule out any disease. Talk to your doctor about any value or symptom that worries you." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "A value is marked high or low. What should I do?" %}</summary>
+      <p class="small">{% translate "High or low only means outside the usual lab range. Show the report to your doctor, who can judge it with your history and other tests." %}</p>
+    </details>
+    <p class="small"><a href="{% url 'disclaimer' %}">{% translate "Read the medical disclaimer" %}</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq-data">
+    <h2 id="h-faq-data">{% translate "Your data" %}</h2>
+    <details class="more">
+      <summary>{% translate "Is my lab report uploaded?" %}</summary>
+      <p class="small">{% translate "No. Your lab PDF is read on your phone and never uploaded. Only the values you check and confirm are saved." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Who can see my data?" %}</summary>
+      <p class="small">{% translate "You can. Your email and date of birth are kept encrypted, apart from your health data. If you choose to help research, results are shared without your name, email or birth date." %}</p>
+    </details>
+    <details class="more">
+      <summary>{% translate "Can I delete everything?" %}</summary>
+      <p class="small">{% translate "Yes. Go to Account to download your data or delete your account. Deleting removes every test, band month and DNA result, and your email address." %}</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq-cost">
+    <h2 id="h-faq-cost">{% translate "Cost" %}</h2>
+    <details class="more">
+      <summary>{% translate "Is VitalAge free?" %}</summary>
+      <p class="small">{% translate "Yes, VitalAge is free during the beta and takes no payments. Paid plans may come after the beta, and we will tell you before anything changes." %}</p>
+    </details>
+    <p class="small"><a href="{% url 'plans' %}">{% translate "See plans after the beta" %}</a></p>
+  </section>
+{% endblock %}
