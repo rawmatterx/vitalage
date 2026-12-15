@@ -15,6 +15,7 @@ urlpatterns = [
     path("faq/", views.faq, name="faq"),
     path("disclaimer/", views.disclaimer, name="disclaimer"),
     path("plans/", views.plans, name="plans"),
+    path("calculators/", views.calculators, name="calculators"),
     # Screens 1-4: invite, sign in, consent, about you
     path("join/<str:token>/", identity.welcome, name="welcome"),
     path("signin/", identity.signin, name="signin"),

@@ -55,6 +55,11 @@
       {% endif %}
       {% if not fitness %}<p class="small" style="color:var(--note-ink)">Have a fitness band? <a href="{% url 'band' %}">Add its data</a> to get your Fitness Age and VitalAge.</p>{% endif %}
     </section>
+    <a class="card calc-link" href="{% url 'calculators' %}">
+      <span class="k">Health calculators</span>
+      <span style="font-weight:600">See what your report says about your kidneys, blood sugar and inflammation</span>
+      <span class="small">Filled in from your latest report. Add a few values for BMI, cholesterol and liver scores.</span>
+    </a>
     <a class="btn" href="{% url 'add_report' %}">Add a blood report</a>
   {% endif %}
   <p class="footnote">Not a diagnostic tool. Built on US data and not yet validated in Indian adults.</p>
