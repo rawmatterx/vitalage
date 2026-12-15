@@ -1,0 +1,11 @@
+{% load i18n vitalage %}{# Needs: cal (calendar age) and blood (internal age). #}
+<div class="ageline" role="img" aria-label="{% blocktranslate with c=cal|one b=blood|one %}On a line from 20 to 90: calendar age {{ c }}, blood age {{ b }}{% endblocktranslate %}">
+  <div class="bar">
+    <span class="rail"></span>
+    <span class="gap{% if blood < cal %} down{% endif %}" style="{% gapspan cal blood %}"></span>
+    <span class="mark" style="left:{{ cal|agepos }}%"></span>
+    <span class="mark blood" style="left:{{ blood|agepos }}%"></span>
+  </div>
+  <div class="ends"><span>20</span><span>90</span></div>
+  <div class="key"><span><i></i>{% blocktranslate with c=cal|one %}{{ c }} your years{% endblocktranslate %}</span><span><i class="blood"></i>{% blocktranslate with b=blood|one %}{{ b }} your blood{% endblocktranslate %}</span></div>
+</div>

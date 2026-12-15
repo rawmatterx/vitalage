@@ -267,9 +267,12 @@ class TranslationTests(TestCase):
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "core/templates/core" / name for name in
                      ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html",
-                      "calculators.html")]:
+                      "calculators.html", "science.html", "billing.html", "results.html",
+                      "marker_guide.html", "_ageline.html", "_rangebar.html")]:
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
-        for path in [app / "identity/forms.py"]:
+            found |= {re.sub(r"{{ (\w+) }}", r"%(\1)s", m) for m in
+                      re.findall(r'{% blocktranslate[^%]*%}(.+?){% (?:endblocktranslate|plural) %}', path.read_text())}
+        for path in [app / "identity/forms.py", app / "core/markers.py"]:
             found |= set(re.findall(r'_\("([^"]+)"\)', path.read_text()))
         self.assertEqual(found - done, set())
 

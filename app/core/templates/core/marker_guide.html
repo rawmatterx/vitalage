@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}{% load i18n vitalage %}
+{% block title %}{{ name }} · Vitalage{% endblock %}
+{% block content %}
+  <div class="stack" style="gap:4px">
+    <p class="small muted"><a href="{% url 'results' %}">{% translate "My results" %}</a> / {{ system }}</p>
+    <h1>{{ name }}</h1>
+  </div>
+  <div class="col">
+    <article class="stack">
+      <section class="stack" style="gap:6px"><h2>{% translate "What it is" %}</h2><p>{{ guide.what }}</p></section>
+      <section class="stack" style="gap:6px"><h2>{% translate "Why it matters for your age" %}</h2><p>{{ guide.age }}</p></section>
+      <section class="stack" style="gap:6px"><h2>{% translate "What tends to help" %}</h2><p>{{ guide.help }}</p></section>
+      {% if related %}
+      <section class="stack" style="gap:8px"><h2>{% translate "Related markers" %}</h2>
+        <div class="chips">{% for r in related %}<a class="btn secondary inline" href="{% url 'marker_guide' r.key %}">{{ r.name }}</a>{% endfor %}</div>
+      </section>
+      {% endif %}
+      <p class="footnote">{% translate "For learning, not for diagnosis. Your doctor can explain what your results mean for you." %}</p>
+    </article>
+    <aside class="card">
+      {% if mine %}
+        {% with m=mine %}
+        <p class="k">{% blocktranslate with d=mine.date|date:"j M Y" %}Yours on {{ d }}{% endblocktranslate %}</p>
+        <p class="mval big-val {{ m.tone }}"><span class="num">{{ m.value }}</span> <span class="unit">{{ m.unit }}</span></p>
+        <p class="small {{ m.tone }}">{{ m.status }}{% if m.years is not None %}. {% blocktranslate with y=m.years|signed %}{{ y }} years on your internal age.{% endblocktranslate %}{% endif %}</p>
+        {% include "core/_rangebar.html" %}
+        {% endwith %}
+        {% if past|length > 1 %}
+        <ul class="list flush">{% for p in past %}<li><span>{{ p.date|date:"j M Y" }}</span><span class="value">{{ p.value }}<span class="unit">{{ p.unit }}</span></span></li>{% endfor %}</ul>
+        {% endif %}
+        <div class="card note-card" style="padding:12px 14px"><p class="small" style="color:var(--note-ink)">{% translate "Test when you have been well for 2 weeks, at the same lab if you can, so the numbers compare fairly." %}</p></div>
+      {% else %}
+        <p class="small">{% translate "This marker is not on your newest report." %}</p>
+        <a class="btn" href="{% url 'add_report' %}">{% translate "Add a blood report" %}</a>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

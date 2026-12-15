@@ -1,0 +1,137 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "The science" %} · VitalAge{% endblock %}
+{% block content %}
+  <p class="eyebrow accent" style="margin-top:16px">{% translate "How it works" %}</p>
+  <h1>{% translate "The science behind VitalAge" %}</h1>
+  <p class="lead">{% translate "Every number in VitalAge comes from a published method or from our own tests on public health data. This page shows how each one is worked out, and what it cannot tell you." %}</p>
+
+  <nav class="card soft" aria-labelledby="h-contents">
+    <p class="k" id="h-contents">{% translate "On this page" %}</p>
+    <ul class="toc">
+      <li><a href="#internal-age">{% translate "Internal age" %}</a></li>
+      <li><a href="#markers">{% translate "What moves your internal age" %}</a></li>
+      <li><a href="#pace">{% translate "Pace of aging" %}</a></li>
+      <li><a href="#phenoage">{% translate "PhenoAge" %}</a></li>
+      <li><a href="#fitness">{% translate "Fitness Age and VitalAge" %}</a></li>
+      <li><a href="#calculators">{% translate "Health calculators" %}</a></li>
+      <li><a href="#limits">{% translate "What these numbers cannot tell you" %}</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="internal-age" aria-labelledby="h-internal">
+    <h2 id="h-internal">{% translate "Internal age" %}</h2>
+    <p>{% translate "Internal age estimates how old your body looks inside, from 9 routine blood markers and your age." %}</p>
+    <p class="small">{% translate "We built it from US national health survey data (NHANES 1999 to 2002). About 2,400 adults aged 50 to 84 had both routine blood tests and DNA methylation tests, a leading lab measure of biological aging. We trained a blood score to predict the DNA clock called GrimAge2, using 1,672 people, and tested it once on 716 people it had never seen." %}</p>
+    <div class="metrics">
+      <div class="metric"><div class="k">{% translate "Internal age" %}</div><div class="v">0.49</div><div class="s">{% translate "match with DNA age" %}</div></div>
+      <div class="metric"><div class="k">PhenoAge</div><div class="v">0.38</div><div class="s">{% translate "match with DNA age" %}</div></div>
+    </div>
+    <p class="small">{% translate "The numbers are correlations on the test group (1.0 would be a perfect match). A match of 0.49 means the blood score explains about a quarter of the difference in DNA aging between people of the same age. It is a useful marker of internal aging, not a replacement for a DNA test." %}</p>
+    <details class="more">
+      <summary>{% translate "The formula" %}</summary>
+      <p class="formula">{% translate "Internal age = calendar age + a weighted sum of the 9 markers" %}</p>
+      <p class="small">{% translate "Each marker has a fixed weight learned from the training group. CRP is used as its logarithm, because it varies so widely. Because the score is a straight sum, each marker's effect in years can be shown exactly, and the effects add up to the total." %}</p>
+    </details>
+  </section>
+
+  <section class="card" id="markers" aria-labelledby="h-markers">
+    <h2 id="h-markers">{% translate "What moves your internal age" %}</h2>
+    <p class="small">{% translate "On your Result page, each marker shows how many years it adds or removes, compared with a typical healthy adult of your age. The markers that matter most in the score are:" %}</p>
+    <ul class="small marker-list">
+      <li><strong>{% translate "Lymphocytes" %}</strong> {% translate "A lower percentage of these infection-fighting white cells goes with older internal age." %}</li>
+      <li><strong>MCV</strong> {% translate "Larger red cells go with older internal age." %}</li>
+      <li><strong>RDW</strong> {% translate "More variation in red cell size goes with older internal age." %}</li>
+      <li><strong>{% translate "WBC (total count)" %}</strong> {% translate "A higher white cell count goes with older internal age." %}</li>
+      <li><strong>CRP</strong> {% translate "More low-level inflammation goes with older internal age." %}</li>
+      <li><strong>{% translate "Glucose, ALP, creatinine and albumin" %}</strong> {% translate "These have smaller effects." %}</li>
+    </ul>
+    <p class="small">{% translate "Part of this pattern is the blood signature of smoking, which the DNA clock also picks up. That effect is real and can change when someone stops smoking." %}</p>
+    <p class="small">{% translate "If up to 3 markers are missing, VitalAge shows a range instead of one number: the lowest and highest internal age possible with the missing markers anywhere in their usual lab range." %}</p>
+  </section>
+
+  <section class="card" id="pace" aria-labelledby="h-pace">
+    <h2 id="h-pace">{% translate "Pace of aging" %}</h2>
+    <p class="small">{% translate "Pace says how many years your body ages per calendar year. 1.0 is average." %}</p>
+    <ul class="small marker-list">
+      <li><strong>{% translate "Pace estimate" %}</strong> {% translate "From one full blood test, the same 9 markers predict the DNA pace clock DunedinPoAm. On the test group it matched with 0.49, against 0.30 for PhenoAge." %}</li>
+      <li><strong>{% translate "Pace from repeat tests" %}</strong> {% translate "Once you have 3 full tests spread over at least a year, VitalAge draws a line through your internal ages and reports its slope. This shows your own trend, but it has not yet been checked against repeat DNA tests." %}</li>
+    </ul>
+  </section>
+
+  <section class="card" id="phenoage" aria-labelledby="h-phenoage">
+    <h2 id="h-phenoage">{% translate "PhenoAge" %}</h2>
+    <p class="small">{% translate "PhenoAge is the published method our score is compared with (Levine and colleagues, 2018). It uses the same 9 markers and age, but it was built to predict the risk of death within 10 years, not DNA aging. We show it as a reference so you can compare with other tools that use it." %}</p>
+    <details class="more">
+      <summary>{% translate "The formula" %}</summary>
+      <p class="formula">PhenoAge = 141.50 + ln(−0.00553 × ln(1 − M)) / 0.0902</p>
+      <p class="small">{% translate "M is the 10-year mortality score worked out from the markers and age. This simplifies to calendar age plus a weighted sum of the markers, which is why each marker's effect in years can be shown exactly." %}</p>
+    </details>
+  </section>
+
+  <section class="card" id="fitness" aria-labelledby="h-fitness">
+    <h2 id="h-fitness">{% translate "Fitness Age and VitalAge" %}</h2>
+    <p class="small">{% translate "Fitness Age comes from your fitness band: resting heart rate, daily steps, sleep and VO2max. Each one is turned into the extra or lower risk of death that large published studies found for it, and that risk into years, using the same rule as PhenoAge (death risk rises about 9 percent per year of age)." %}</p>
+    <p class="small">{% translate "These studies overlap, because fit people also walk more and have a lower resting heart rate, so the total is capped at 5 years either way. Fitness Age is a literature-based estimate, not a tested aging clock." %}</p>
+    <p class="formula">{% translate "VitalAge = internal age + half the gap between Fitness Age and calendar age, capped at 3 years" %}</p>
+    <p class="small">{% translate "The blood part is the tested part, so it always counts most. The weights will be refitted on pilot data from people who have a blood panel, band data and a DNA test. Any change becomes a new version, so your history stays comparable." %}</p>
+  </section>
+
+  <section class="card" id="calculators" aria-labelledby="h-calc">
+    <h2 id="h-calc">{% translate "Health calculators" %}</h2>
+    <p class="small">{% translate "The calculators use well-known published formulas. Each one turns lab values into a number and a band. The bands are the cut-offs doctors commonly use, not a diagnosis." %}</p>
+    <dl class="calc-defs">
+      <dt>{% translate "Kidney filtering (eGFR)" %}</dt>
+      <dd><span class="formula">142 × min(Cr/κ, 1)<sup>α</sup> × max(Cr/κ, 1)<sup>−1.2</sup> × 0.9938<sup>{% translate "age" %}</sup> × 1.012 ({% translate "women" %})</span>
+        {% translate "κ is 0.7 for women and 0.9 for men; α is −0.241 for women and −0.302 for men. The 2021 CKD-EPI equation, which has no race term." %}</dd>
+      <dt>{% translate "Fasting blood sugar" %}</dt>
+      <dd>{% translate "Below 100 mg/dL usual, 100 to 125 prediabetes range, 126 or more diabetes range (American Diabetes Association)." %}</dd>
+      <dt>{% translate "Inflammation and heart risk (hs-CRP)" %}</dt>
+      <dd>{% translate "Below 1 mg/L lower risk, 1 to 3 average, above 3 higher (American Heart Association and CDC, 2003). Above 10 usually means a recent infection." %}</dd>
+      <dt>{% translate "Lymphocyte count" %}</dt>
+      <dd><span class="formula">WBC × {% translate "lymphocytes" %} % ÷ 100</span></dd>
+      <dt>{% translate "Body mass index (BMI)" %}</dt>
+      <dd><span class="formula">{% translate "weight (kg) ÷ height (m)²" %}</span> {% translate "With the WHO cut-offs for Asian adults: 23 raised risk, 27.5 high risk." %}</dd>
+      <dt>{% translate "Waist to height" %}</dt>
+      <dd><span class="formula">{% translate "waist ÷ height" %}</span> {% translate "Below 0.5 is healthy (NICE, 2025)." %}</dd>
+      <dt>{% translate "Cholesterol ratios" %}</dt>
+      <dd><span class="formula">{% translate "Non-HDL = total cholesterol − HDL" %}</span> <span class="formula">{% translate "TG/HDL = triglycerides ÷ HDL" %}</span></dd>
+      <dt>{% translate "Insulin resistance (HOMA-IR)" %}</dt>
+      <dd><span class="formula">{% translate "fasting insulin × fasting glucose (mg/dL) ÷ 405" %}</span></dd>
+      <dt>{% translate "Liver scarring score (FIB-4)" %}</dt>
+      <dd><span class="formula">{% translate "age × AST ÷ (platelets × √ALT)" %}</span> {% translate "Below 1.30 low (2.0 from age 65), above 2.67 high." %}</dd>
+    </dl>
+    <a class="btn secondary" href="{% url 'calculators' %}">{% translate "Open the calculators" %}</a>
+  </section>
+
+  <section class="card note-card" id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits">{% translate "What these numbers cannot tell you" %}</h2>
+    <ul class="small marker-list">
+      <li>{% translate "They do not diagnose, treat or rule out any disease." %}</li>
+      <li>{% translate "Internal age was built and tested on US adults aged 50 to 84. It has not yet been checked in Indian adults or in people under 50." %}</li>
+      <li>{% translate "A cold, an infection or a hard workout can change CRP and white cells for a few days, so one test can mislead." %}</li>
+      <li>{% translate "Different labs measure a little differently. Try to use the same lab each time." %}</li>
+    </ul>
+    <p class="small"><a href="{% url 'disclaimer' %}">{% translate "Read the medical disclaimer" %}</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-refs">
+    <details class="more">
+      <summary id="h-refs">{% translate "References" %}</summary>
+      <ul class="small sources">
+        <li>Levine ME et al. An epigenetic biomarker of aging for lifespan and healthspan. Aging 2018;10:573-91</li>
+        <li>Liu Z et al. A new aging measure captures morbidity and mortality risk. PLoS Med 2018;15:e1002718</li>
+        <li>Lu AT et al. DNA methylation GrimAge version 2. Aging 2022;14:9484-549</li>
+        <li>Belsky DW et al. Quantification of the pace of biological aging (DunedinPoAm). eLife 2020;9:e54870</li>
+        <li>Zhang D et al. Resting heart rate and mortality. CMAJ 2016;188:E53-63</li>
+        <li>Paluch AE et al. Daily steps and all-cause mortality. Lancet Public Health 2022;7:e219-28</li>
+        <li>Kodama S et al. Cardiorespiratory fitness and mortality. JAMA 2009;301:2024-35</li>
+        <li>Cappuccio FP et al. Sleep duration and mortality. Sleep 2010;33:585-92</li>
+        <li>Inker LA et al. CKD-EPI 2021. N Engl J Med 2021;385:1737-49</li>
+        <li>Pearson TA et al. Markers of inflammation and cardiovascular disease. Circulation 2003;107:499-511</li>
+        <li>WHO Expert Consultation. BMI in Asian populations. Lancet 2004;363:157-63</li>
+        <li>Matthews DR et al. HOMA. Diabetologia 1985;28:412-9</li>
+        <li>Sterling RK et al. FIB-4. Hepatology 2006;43:1317-25</li>
+      </ul>
+    </details>
+  </section>
+{% endblock %}

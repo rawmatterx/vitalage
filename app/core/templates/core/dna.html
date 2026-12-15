@@ -2,12 +2,24 @@
 {% block title %}DNA test result · VitalAge{% endblock %}
 {% block content %}
   <p class="eyebrow" style="margin-top:8px">Optional</p>
-  <h1>DNA test result</h1>
+  <h1>DNA ageing test</h1>
   {% if needs_blood %}
     <p class="lead">Add a blood report first. A DNA result is lined up with the date of your blood test.</p>
     <a class="btn" href="{% url 'add_report' %}">Add a blood report</a>
   {% else %}
-  <p class="lead">If you had a DNA methylation test, add its result to compare with your blood estimate.</p>
+  <p class="lead">If you had a DNA methylation test, add its result to compare with your blood estimate. You don't need one to use Vitalage.</p>
+
+  {% if blood_latest %}
+  <section class="card" aria-labelledby="h-compare">
+    <h2 id="h-compare">Blood and DNA side by side</h2>
+    <div class="compare">
+      <div><span class="small muted">Blood internal age, {{ blood_latest.date|date:"j M Y" }}</span><strong>{{ blood_latest.internal_age|floatformat:1 }}</strong></div>
+      {% if dna_latest %}<div><span class="small muted">{{ dna_latest.test.clock }}, {{ dna_latest.date|date:"j M Y" }}</span><strong>{{ dna_latest.test.value }}</strong></div>
+      {% else %}<div><span class="small muted">DNA result</span><strong class="muted">–</strong></div>{% endif %}
+    </div>
+    <p class="small muted">Your blood estimate follows DNA ageing only in part (r = 0.49 in US adults), so a gap of a few years is common. GrimAge is in years; DunedinPACE is a pace, about 1.0 on average.</p>
+  </section>
+  {% endif %}
 
   <form method="post" class="card" novalidate>{% csrf_token %}
     <h2>Add a result</h2>

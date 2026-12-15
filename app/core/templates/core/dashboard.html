@@ -17,26 +17,47 @@
     <h1 style="margin-top:8px">Your health age</h1>
     {% with r=latest_r test=latest.test %}
       <section class="card hero-card" aria-labelledby="h-hero">
-        <p class="k" id="h-hero">Your internal age</p>
-        {% if r.complete %}
-          <p class="big">{{ r.internal_age|one }}</p>
-        {% else %}
-          <p class="big" style="font-size:40px;line-height:48px">{{ r.internal_low|one }} to {{ r.internal_high|one }}</p>
-        {% endif %}
-        <p class="small">Calendar age {{ latest.age|one }} · blood test on {{ latest.date|date:"j M Y" }}</p>
-        <span class="badge {% if latest.gap > 0.05 %}older{% elif latest.gap < -0.05 %}younger{% endif %}">{% if latest.gap > 0.05 %}{{ latest.gap|signed }} yrs older than calendar age{% elif latest.gap < -0.05 %}{{ latest.gap|absval|one }} yrs younger than calendar age{% else %}Same as calendar age{% endif %}</span>
+        <p class="k" id="h-hero">{% if latest.gap > 0.05 %}Your blood reads older than your years{% elif latest.gap < -0.05 %}Your blood reads younger than your years{% else %}Your blood matches your years{% endif %}</p>
+        <div class="hero-row">
+          {% if r.complete %}
+            <p class="big">{{ r.internal_age|one }}</p>
+          {% else %}
+            <p class="big" style="font-size:40px;line-height:48px">{{ r.internal_low|one }} to {{ r.internal_high|one }}</p>
+          {% endif %}
+          <p class="hero-gap {% if latest.gap > 0.05 %}older{% elif latest.gap < -0.05 %}younger{% endif %}">{% if latest.gap > 0.05 %}{{ latest.gap|signed }} yrs older than your {{ latest.age|one }}{% elif latest.gap < -0.05 %}{{ latest.gap|absval|one }} yrs younger than your {{ latest.age|one }}{% else %}Same as your {{ latest.age|one }}{% endif %}</p>
+        </div>
+        {% if r.complete %}{% include "core/_ageline.html" with cal=latest.age blood=r.internal_age %}{% endif %}
+        <p class="small">Internal age from the 9 markers in your report of {{ latest.date|date:"j M Y" }}. An estimate for learning, not a diagnosis.</p>
       </section>
-      <div class="metrics">
-        <div class="metric"><div class="k">VitalAge (beta)</div>
-          {% if latest.vitalage %}<div class="v">{{ latest.vitalage.vitalage|one }}</div><div class="s">blood + fitness band</div>
-          {% else %}<div class="v" style="color:var(--muted)">–</div><div class="s"><a href="{% url 'band' %}">Add band data</a> for this month</div>{% endif %}</div>
-        <div class="metric">
-          {% if pace %}<div class="k">Pace of aging</div><div class="v">{{ pace.pace|two }}</div><div class="s">yrs per year, from {{ pace.n_tests }} tests</div>
-          {% elif r.complete %}<div class="k">Pace estimate</div><div class="v">{{ r.pace|two }}</div><div class="s">typical at {{ r.age|floatformat:0 }}: {{ r.typical_pace|two }}</div>
-          {% else %}<div class="k">Pace estimate</div><div class="v" style="color:var(--muted)">–</div><div class="s">needs all 9 markers</div>{% endif %}</div>
-      </div>
+      <div class="col">
+        <div class="stack">
+          {% if r.complete %}
+          <section class="card" aria-labelledby="h-levers">
+            <div class="card-head"><h2 id="h-levers">What moves your internal age</h2><a class="linkish" href="{% url 'results' %}">See all markers</a></div>
+            <p class="small">Years each marker adds or takes away, compared with a typical healthy adult your age.</p>
+            <div class="levers">
+              {% for lever in r.levers|slice:":6" %}
+              <div class="lever{% if lever.years < 0 %} down{% endif %}">
+                <span>{{ lever.label }}</span>
+                <span class="track"><span class="fill" style="width: {{ lever.width|double }}%"></span></span>
+                <span class="yrs">{{ lever.years|signed }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+          {% endif %}
+        </div>
+        <div class="stack">
+          <div class="metrics two">
+            <div class="metric"><div class="k">VitalAge (beta)</div>
+              {% if latest.vitalage %}<div class="v">{{ latest.vitalage.vitalage|one }}</div><div class="s">blood + activity</div>
+              {% else %}<div class="v" style="color:var(--muted)">–</div><div class="s"><a href="{% url 'band' %}">Add activity data</a></div>{% endif %}</div>
+            <div class="metric">
+              {% if pace %}<div class="k">Pace of aging</div><div class="v">{{ pace.pace|two }}</div><div class="s">yrs per year, from {{ pace.n_tests }} tests</div>
+              {% elif r.complete %}<div class="k">Pace estimate</div><div class="v">{{ r.pace|two }}</div><div class="s">typical at {{ r.age|floatformat:0 }}: {{ r.typical_pace|two }}</div>
+              {% else %}<div class="k">Pace estimate</div><div class="v" style="color:var(--muted)">–</div><div class="s">needs all 9 markers</div>{% endif %}</div>
+          </div>
     {% endwith %}
-
     <section class="card" aria-labelledby="h-trend">
       <div class="card-head"><h2 id="h-trend">Your trend</h2>
         {% if change is not None %}<span class="badge {% if change < -0.05 %}younger{% elif change > 0.05 %}older{% endif %}">{{ change|signed }} since last test</span>{% endif %}</div>
@@ -61,6 +82,8 @@
       <span class="small">Filled in from your latest report. Add a few values for BMI, cholesterol and liver scores.</span>
     </a>
     <a class="btn" href="{% url 'add_report' %}">Add a blood report</a>
+        </div>
+      </div>
   {% endif %}
   <p class="footnote">Not a diagnostic tool. Built on US data and not yet validated in Indian adults.</p>
 {% endblock %}

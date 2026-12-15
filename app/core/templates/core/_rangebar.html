@@ -1,0 +1,7 @@
+{% load i18n %}{# Needs: m, a row from core.markers.marker_row #}
+<div class="rbar" aria-hidden="true">
+  <span class="lab" style="left:{{ m.pos.lab_a }}%;width:calc({{ m.pos.lab_b }}% - {{ m.pos.lab_a }}%)"></span>
+  <span class="young" style="left:{{ m.pos.young_a }}%;width:calc({{ m.pos.young_b }}% - {{ m.pos.young_a }}%)"></span>
+  <span class="you {{ m.tone }}" style="left:{{ m.pos.value }}%"></span>
+</div>
+<div class="rbar-key"><span>{% blocktranslate with a=m.lab.0 b=m.lab.1 %}Lab {{ a }} to {{ b }}{% endblocktranslate %}</span><span class="younger">{% blocktranslate with a=m.younger.0 b=m.younger.1 %}Lowers your age: {{ a }} to {{ b }}{% endblocktranslate %}</span></div>

@@ -4,24 +4,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F4EF">
+<meta name="theme-color" content="#FBFBF8">
 <title>{% block title %}VitalAge{% endblock %}</title>
-<link rel="preload" href="{% static 'core/fonts/sora-latin-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{% static 'core/fonts/figtree-latin-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'core/fonts/funnel-display-latin-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'core/fonts/hind-siliguri-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'core/app.css' %}">
 {% block head %}{% endblock %}
 </head>
-{% with customer=user.link %}
-<body class="{% if customer and user.role == 'participant' %}has-nav{% endif %}">
+{% with customer=user.link view=request.COOKIES.va_view|default:"auto" here=request.resolver_match.url_name %}
+<body class="view-{% if view == 'phone' or view == 'desktop' %}{{ view }}{% else %}auto{% endif %}{% if customer and user.role == 'participant' %} has-nav{% endif %}">
 <div class="app">
-  <header class="topbar">
-    <a class="brand" href="{% if customer %}{% url 'my_dashboard' %}{% else %}{% url 'home' %}{% endif %}">Vital<span>Age</span></a>
-    <form class="lang" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Language' %}">{% csrf_token %}
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button name="language" value="en" lang="en"{% if LANG == "en" %} aria-current="true"{% endif %}>EN</button>
-      <span aria-hidden="true">·</span>
-      <button name="language" value="bn" lang="bn"{% if LANG == "bn" %} aria-current="true"{% endif %}>বাংলা</button>
-    </form>
+  {% if customer and user.role == "participant" %}
+  <nav class="sidenav" aria-label="{% translate 'Main' %}">
+    <a class="brand" href="{% url 'my_dashboard' %}">Vitalage</a>
+    <a href="{% url 'my_dashboard' %}"{% if here == "my_dashboard" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>{% translate "Home" %}</a>
+    <a href="{% url 'add_report' %}"{% if here == "add_report" or here == "review" or here == "save_report" or here == "result" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>{% translate "Add a blood report" %}</a>
+    <a href="{% url 'results' %}"{% if here == "results" or here == "marker_guide" or here == "history" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>{% translate "My results" %}</a>
+    <a href="{% url 'band' %}"{% if here == "band" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>{% translate "Activity and sleep" %}</a>
+    <a href="{% url 'dna' %}"{% if here == "dna" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6M8 7h8M8 17h8"/></svg>{% translate "DNA test" %}</a>
+    <a href="{% url 'calculators' %}"{% if here == "calculators" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>{% translate "Health calculators" %}</a>
+    <a href="{% url 'science' %}"{% if here == "science" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>{% translate "The science" %}</a>
+    <span class="spacer"></span>
+    <a href="{% url 'billing' %}"{% if here == "billing" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>{% translate "Billing" %}</a>
+    <a href="{% url 'my_data' %}"{% if here == "my_data" or here == "withdraw" or here == "delete_account" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>{% translate "Account and privacy" %}</a>
+  </nav>
+  {% endif %}
+
+  <div class="page">
+  <header class="topbar{% if customer and user.role == 'participant' %} has-side{% endif %}">
+    <a class="brand" href="{% if customer %}{% url 'my_dashboard' %}{% else %}{% url 'home' %}{% endif %}">Vitalage</a>
+    <span></span>
+    <div class="top-tools">
+      <form class="viewpick" action="{% url 'set_view' %}" method="post" aria-label="{% translate 'Page layout' %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button name="view" value="phone"{% if view == "phone" %} aria-current="true"{% endif %} title="{% translate 'Phone view' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>{% translate "Phone" %}</button>
+        <button name="view" value="desktop"{% if view == "desktop" %} aria-current="true"{% endif %} title="{% translate 'Desktop view' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>{% translate "Desktop" %}</button>
+      </form>
+      <form class="lang" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Language' %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button name="language" value="en" lang="en"{% if LANG == "en" %} aria-current="true"{% endif %}>EN</button>
+        <button name="language" value="bn" lang="bn"{% if LANG == "bn" %} aria-current="true"{% endif %}>বাংলা</button>
+      </form>
+    </div>
   </header>
 
   {% if user.is_authenticated and user.is_active and user.role != "participant" %}
@@ -41,23 +65,25 @@
       <a href="{% url 'faq' %}">{% translate "FAQ" %}</a>
       <a href="{% url 'disclaimer' %}">{% translate "Medical disclaimer" %}</a>
       <a href="{% url 'calculators' %}">{% translate "Health calculators" %}</a>
+      <a href="{% url 'science' %}">{% translate "The science" %}</a>
       <a href="{% url 'plans' %}">{% translate "Plans" %}</a>
       <a href="{% url 'terms' %}">{% translate "Terms and privacy" %}</a>
     </footer>
   </main>
+  </div>
 
   {% if customer and user.role == "participant" %}
-  <nav class="tabbar" aria-label="{% translate 'Main' %}">
+  <nav class="tabbar phone-tabs" aria-label="{% translate 'Main' %}">
     <ul>
-      <li><a href="{% url 'my_dashboard' %}"{% if request.resolver_match.url_name == "my_dashboard" %} aria-current="page"{% endif %}>
+      <li><a href="{% url 'my_dashboard' %}"{% if here == "my_dashboard" %} aria-current="page"{% endif %}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>{% translate "Home" %}</a></li>
-      <li><a href="{% url 'history' %}"{% if request.resolver_match.url_name == "history" %} aria-current="page"{% endif %}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>{% translate "Trends" %}</a></li>
-      <li><a href="{% url 'add_report' %}"{% if request.resolver_match.url_name in "add_report review save_report result" %} aria-current="page"{% endif %}>
+      <li><a href="{% url 'results' %}"{% if here == "results" or here == "marker_guide" or here == "history" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>{% translate "Results" %}</a></li>
+      <li><a href="{% url 'add_report' %}"{% if here == "add_report" or here == "review" or here == "save_report" or here == "result" %} aria-current="page"{% endif %}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>{% translate "Add test" %}</a></li>
-      <li><a href="{% url 'band' %}"{% if request.resolver_match.url_name == "band" %} aria-current="page"{% endif %}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/><path d="M12 9.5V12l1.5 1.5"/></svg>{% translate "Band" %}</a></li>
-      <li><a href="{% url 'my_data' %}"{% if request.resolver_match.url_name in "my_data dna withdraw delete_account" %} aria-current="page"{% endif %}>
+      <li><a href="{% url 'band' %}"{% if here == "band" %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>{% translate "Activity" %}</a></li>
+      <li><a href="{% url 'my_data' %}"{% if here == "my_data" or here == "dna" or here == "billing" or here == "withdraw" or here == "delete_account" %} aria-current="page"{% endif %}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>{% translate "Account" %}</a></li>
     </ul>
   </nav>

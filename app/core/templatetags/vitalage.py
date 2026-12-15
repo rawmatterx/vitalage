@@ -50,3 +50,20 @@ def double(x):
 @register.filter
 def absval(x):
     return abs(x)
+
+
+@register.filter
+def agepos(age):
+    """Where an age sits on the 20-to-90 age line, as a % of its width."""
+    try:
+        return "%.1f" % max(0.0, min(100.0, (float(age) - 20.0) / 70.0 * 100.0))
+    except (TypeError, ValueError):
+        return "0"
+
+
+@register.simple_tag
+def gapspan(a, b):
+    """left and width (in %) of the segment between two ages on the age line."""
+    pa, pb = float(agepos(a)), float(agepos(b))
+    lo, hi = min(pa, pb), max(pa, pb)
+    return "left:%.1f%%;width:%.1f%%" % (lo, hi - lo)

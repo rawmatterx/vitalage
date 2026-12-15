@@ -432,3 +432,75 @@ class TrendChartTests(TestCase):
             self.assertTrue(0 <= x <= c["width"] and 0 <= y <= c["height"])
         self.assertIsNone(charts.trend([]))
         self.assertTrue(charts.trend(rows[:1])["single"])
+
+
+class ViewSwitchTests(TestCase):
+    """The Phone / Desktop switch in the top bar."""
+
+    def test_choosing_a_view_sets_the_cookie_and_body_class(self):
+        response = self.client.post(reverse("set_view"), {"view": "desktop", "next": "/faq/"})
+        self.assertRedirects(response, "/faq/", fetch_redirect_response=False)
+        self.assertEqual(response.cookies["va_view"].value, "desktop")
+        self.assertContains(self.client.get(reverse("home")), "view-desktop")
+
+    def test_pressing_the_chosen_view_again_goes_back_to_automatic(self):
+        self.client.cookies["va_view"] = "phone"
+        response = self.client.post(reverse("set_view"), {"view": "phone"})
+        self.assertEqual(response.cookies["va_view"].value, "auto")
+
+    def test_unknown_view_and_outside_next_are_ignored(self):
+        response = self.client.post(reverse("set_view"),
+                                    {"view": "tablet", "next": "https://example.com/"})
+        self.assertEqual(response["Location"], "/")
+        self.assertEqual(response.cookies["va_view"].value, "auto")
+
+
+class ResultsAndGuideTests(ParticipantTestCase):
+    """My results by body system, and the guide for each marker."""
+
+    def test_results_without_reports_asks_for_one(self):
+        response = self.client.get(reverse("results"))
+        self.assertContains(response, "Add a blood report to see your markers here.")
+
+    def test_results_groups_every_marker_by_system(self):
+        self.client.post(reverse("save_report"), form_data())
+        response = self.client.get(reverse("results"))
+        for name in ("Inflammation and immunity", "Blood sugar", "Kidney", "Red blood cells"):
+            self.assertContains(response, name)
+        self.assertContains(response, reverse("marker_guide", args=["crp"]))
+
+    def test_marker_guide_shows_the_persons_value(self):
+        self.client.post(reverse("save_report"), form_data())
+        response = self.client.get(reverse("marker_guide", args=["crp"]))
+        self.assertContains(response, "C-reactive protein (CRP)")
+        self.assertContains(response, "What tends to help")
+        self.assertContains(response, "Lowers your age")
+
+    def test_unknown_marker_is_not_found(self):
+        self.assertEqual(self.client.get(reverse("marker_guide", args=["sodium"])).status_code, 404)
+
+    def test_pages_need_sign_in(self):
+        self.client.logout()
+        for url in (reverse("results"), reverse("billing"), reverse("marker_guide", args=["crp"])):
+            self.assertEqual(self.client.get(url).status_code, 302)
+
+
+class BillingTests(ParticipantTestCase):
+    def test_billing_shows_free_beta_and_no_prices(self):
+        response = self.client.get(reverse("billing"))
+        self.assertContains(response, "Free beta")
+        self.assertContains(response, "Price to be announced")
+        self.assertNotContains(response, "₹")
+
+
+class MarkerMathTests(TestCase):
+    def test_younger_side_follows_the_weight_sign(self):
+        from core.markers import younger_side
+        from phenoage.explain import REFERENCE_PROFILE
+        from phenoage.partial import NORMAL_RANGES
+        self.assertEqual(younger_side("albumin"), (REFERENCE_PROFILE["albumin"], NORMAL_RANGES["albumin"][1]))
+        self.assertEqual(younger_side("crp"), (NORMAL_RANGES["crp"][0], REFERENCE_PROFILE["crp"]))
+
+    def test_value_outside_the_lab_range_is_marked(self):
+        from core.markers import marker_row
+        self.assertEqual(marker_row("glucose", 140, "mg/dL")["tone"], "out")

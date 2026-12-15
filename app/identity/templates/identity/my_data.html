@@ -13,9 +13,10 @@
   {% if link %}
   <section class="card" style="padding:6px 0">
     <div class="list">
-      <a class="item" href="{% url 'dna' %}"><span>{% translate "DNA test result" %}</span><span class="small muted">{% blocktranslate count n=dna %}{{ n }} saved{% plural %}{{ n }} saved{% endblocktranslate %} ›</span></a>
+      <a class="item" href="{% url 'dna' %}"><span>{% translate "DNA test" %}</span><span class="small muted">{% blocktranslate count n=dna %}{{ n }} saved{% plural %}{{ n }} saved{% endblocktranslate %} ›</span></a>
       <a class="item" href="{% url 'faq' %}"><span>{% translate "Questions and answers" %}</span><span class="small muted">›</span></a>
-      <a class="item" href="{% url 'plans' %}"><span>{% translate "Plans after the beta" %}</span><span class="small muted">›</span></a>
+      <a class="item" href="{% url 'band' %}"><span>{% translate "Activity and sleep" %}</span><span class="small muted">›</span></a>
+      <a class="item" href="{% url 'billing' %}"><span>{% translate "Billing" %}</span><span class="small muted">{% translate "Free beta" %} ›</span></a>
       <a class="item" href="{% url 'disclaimer' %}"><span>{% translate "Medical disclaimer" %}</span><span class="small muted">›</span></a>
       <a class="item" href="{% url 'terms' %}"><span>{% translate "Terms and privacy" %}</span><span class="small muted">›</span></a>
     </div>
