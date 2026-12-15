@@ -28,7 +28,7 @@ from . import privacy
 from .crypto import encrypt
 from .decorators import next_step
 from .emails import send_code
-from .forms import CodeForm, EmailForm, SetupForm
+from .forms import SEX_CHOICES, SMOKING_CHOICES, CodeForm, EmailForm, SetupForm
 from .models import Account, AuditLog, ConsentRecord, ConsentVersion, Invite, PersonLink, SignInCode
 
 BACKEND = "identity.backends.EmailBackend"
@@ -179,6 +179,9 @@ def my_data(request):
     return render(request, "identity/my_data.html", {
         "link": link, "tests": tests, "months": months, "dna": dna,
         "participant": participant or None,
+        # The same translated words as the Setup screen ("Never smoked", not "Never").
+        "sex_label": dict(SEX_CHOICES).get(participant.sex, "") if link else "",
+        "smoking_label": dict(SMOKING_CHOICES).get(participant.smoking, "") if link else "",
         "in_research": ConsentRecord.in_research(request.user),
         "recontact": ConsentRecord.has_active(request.user, "recontact"),
     })

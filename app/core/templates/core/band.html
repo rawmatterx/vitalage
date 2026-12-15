@@ -17,7 +17,7 @@
     <p class="small muted">{{ summary.start|date:"j M" }} to {{ summary.end|date:"j M Y" }}, from {{ saved_days }} days in the file</p>
     <div class="metrics">
       {% for c in fitness.components %}
-      <div class="metric"><div class="k">{{ c.metric|metric_label }}</div><div class="v">{{ c.value|one }}</div><div class="s">{{ c.years|signed }} yrs</div></div>
+      <div class="metric"><div class="k">{{ c.metric|metric_label }}</div><div class="v">{{ c.value|metric_value:c.metric }}</div><div class="s">{{ c.years|signed }} yrs</div></div>
       {% endfor %}
     </div>
     {% if summary.notes %}<div class="warn"><ul>{% for n in summary.notes %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}

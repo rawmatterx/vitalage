@@ -392,6 +392,13 @@ class DashboardTests(ParticipantTestCase):
         self.assertEqual(next_step(self.account), "my_dashboard")
 
 
+class MetricValueTests(TestCase):
+    def test_steps_are_whole_numbers(self):
+        from .templatetags.vitalage import metric_value
+        self.assertEqual(metric_value(8266.5, "steps"), "8,266")
+        self.assertEqual(metric_value(61.5, "resting_hr"), "61.5")
+
+
 class TrendChartTests(TestCase):
     def test_points_stay_inside_the_chart(self):
         from datetime import date

@@ -304,6 +304,12 @@ class MyDataTests(TestCase):
         self.assertContains(response, "1 band month")
         self.assertContains(response, "1 DNA result")
 
+    def test_page_shows_sex_and_smoking_in_words(self):
+        response = self.client.get(reverse("my_data"))
+        participant = Participant.objects.get(pk=self.pid)
+        from .forms import SMOKING_CHOICES
+        self.assertContains(response, str(dict(SMOKING_CHOICES)[participant.smoking]))
+
     def test_download_has_real_dates_and_values(self):
         response = self.client.get(reverse("download_my_data"))
         self.assertEqual(response["Content-Type"], "application/json; charset=utf-8")
