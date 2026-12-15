@@ -1968,3 +1968,541 @@ msgid ""
 msgstr ""
 "κ মহিলাদের জন্য ০.৭ আর পুরুষদের জন্য ০.৯; α মহিলাদের জন্য −০.২৪১ আর পুরুষদের"
 " জন্য −০.৩০২। এটি ২০২১ সালের CKD-EPI সমীকরণ, যাতে জাতিগত কোনো অংশ নেই।"
+
+#: core/templates/core/base.html
+msgid "My results"
+msgstr "আমার ফলাফল"
+
+#: core/templates/core/base.html
+msgid "Activity and sleep"
+msgstr "চলাফেরা ও ঘুম"
+
+#: core/templates/core/base.html
+msgid "DNA test"
+msgstr "DNA পরীক্ষা"
+
+#: core/templates/core/base.html
+msgid "Billing"
+msgstr "বিলিং"
+
+#: core/templates/core/base.html
+msgid "Page layout"
+msgstr "পাতার বিন্যাস"
+
+#: core/templates/core/base.html
+msgid "Phone view"
+msgstr "ফোনের মতো দেখান"
+
+#: core/templates/core/base.html
+msgid "Desktop view"
+msgstr "কম্পিউটারের মতো দেখান"
+
+#: core/templates/core/base.html
+msgid "Phone"
+msgstr "ফোন"
+
+#: core/templates/core/base.html
+msgid "Desktop"
+msgstr "কম্পিউটার"
+
+#: core/templates/core/base.html
+msgid "Results"
+msgstr "ফলাফল"
+
+#: core/templates/core/base.html
+msgid "Activity"
+msgstr "চলাফেরা"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "On a line from 20 to 90: calendar age %(c)s, blood age %(b)s"
+msgstr "২০ থেকে ৯০-এর রেখায়: ক্যালেন্ডার বয়স %(c)s, রক্তের বয়স %(b)s"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "%(c)s your years"
+msgstr "%(c)s আপনার বয়স"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "%(b)s your blood"
+msgstr "%(b)s আপনার রক্ত"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "Lab %(a)s to %(b)s"
+msgstr "ল্যাব %(a)s থেকে %(b)s"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "Lowers your age: %(a)s to %(b)s"
+msgstr "বয়স কমায়: %(a)s থেকে %(b)s"
+
+#: core/templates/core/base.html
+msgid "All reports"
+msgstr "সব রিপোর্ট"
+
+#: core/templates/core/base.html
+msgid "Add a blood report to see your markers here."
+msgstr "এখানে আপনার মার্কারগুলি দেখতে একটি রক্তের রিপোর্ট যোগ করুন।"
+
+#: core/templates/core/base.html
+msgid "Your markers at a glance"
+msgstr "এক নজরে আপনার মার্কার"
+
+#: core/templates/core/base.html
+msgid "Green is the part of the lab range that lowers your internal age"
+msgstr "সবুজ অংশটি ল্যাবের মাত্রার সেই দিক, যা আপনার অভ্যন্তরীণ বয়স কমায়"
+
+#: core/templates/core/base.html
+msgid "Not on this report"
+msgstr "এই রিপোর্টে নেই"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "%(y)s yrs"
+msgstr "%(y)s বছর"
+
+#: core/templates/core/base.html
+msgid "Guide"
+msgstr "গাইড"
+
+#: core/templates/core/base.html
+msgid ""
+"Lab ranges are typical adult values. Your lab's own range may differ a "
+"little. For learning, not for diagnosis."
+msgstr ""
+"ল্যাবের মাত্রাগুলি প্রাপ্তবয়স্কদের সাধারণ মান। আপনার ল্যাবের নিজস্ব মাত্রা "
+"একটু আলাদা হতে পারে। শুধু জানার জন্য, রোগ নির্ণয়ের জন্য নয়।"
+
+#: core/templates/core/base.html
+msgid "What it is"
+msgstr "এটি কী"
+
+#: core/templates/core/base.html
+msgid "Why it matters for your age"
+msgstr "আপনার বয়সের জন্য কেন গুরুত্বপূর্ণ"
+
+#: core/templates/core/base.html
+msgid "What tends to help"
+msgstr "যা সাধারণত সাহায্য করে"
+
+#: core/templates/core/base.html
+msgid "Related markers"
+msgstr "সম্পর্কিত মার্কার"
+
+#: core/templates/core/base.html
+msgid ""
+"For learning, not for diagnosis. Your doctor can explain what your results "
+"mean for you."
+msgstr ""
+"শুধু জানার জন্য, রোগ নির্ণয়ের জন্য নয়। আপনার ফলাফলের মানে আপনার ডাক্তার "
+"বুঝিয়ে বলতে পারবেন।"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "Yours on %(d)s"
+msgstr "%(d)s তারিখে আপনার"
+
+#: core/templates/core/base.html
+#, python-format
+msgid "%(y)s years on your internal age."
+msgstr "আপনার অভ্যন্তরীণ বয়সে %(y)s বছর।"
+
+#: core/templates/core/base.html
+msgid ""
+"Test when you have been well for 2 weeks, at the same lab if you can, so the"
+" numbers compare fairly."
+msgstr ""
+"২ সপ্তাহ সুস্থ থাকার পরে পরীক্ষা করান, সম্ভব হলে একই ল্যাবে, যাতে সংখ্যাগুলি"
+" ঠিকভাবে তুলনা করা যায়।"
+
+#: core/templates/core/base.html
+msgid "This marker is not on your newest report."
+msgstr "এই মার্কারটি আপনার নতুনতম রিপোর্টে নেই।"
+
+#: core/templates/core/base.html
+msgid "Your plan"
+msgstr "আপনার প্ল্যান"
+
+#: core/templates/core/base.html
+msgid "Free beta"
+msgstr "বিনামূল্যে বেটা"
+
+#: core/templates/core/base.html
+msgid ""
+"Everything is free during the beta, and no payment is taken. Nothing changes"
+" until you choose a plan."
+msgstr ""
+"বেটা চলাকালীন সবকিছু বিনামূল্যে, কোনো টাকা নেওয়া হয় না। আপনি প্ল্যান বেছে "
+"না নেওয়া পর্যন্ত কিছুই বদলাবে না।"
+
+#: core/templates/core/base.html
+msgid "Prices will be shared before the beta ends."
+msgstr "বেটা শেষ হওয়ার আগে দাম জানানো হবে।"
+
+#: core/templates/core/base.html
+msgid "Trends, health calculators and marker guides"
+msgstr "প্রবণতা, স্বাস্থ্য ক্যালকুলেটর ও মার্কার গাইড"
+
+#: core/templates/core/base.html
+msgid "Activity data, Fitness Age and VitalAge"
+msgstr "চলাফেরার তথ্য, ফিটনেস বয়স ও VitalAge"
+
+#: core/templates/core/base.html
+msgid "AI explanation of each report"
+msgstr "প্রতিটি রিপোর্টের AI ব্যাখ্যা"
+
+#: core/templates/core/base.html
+msgid "Not included"
+msgstr "নেই"
+
+#: core/templates/core/base.html
+msgid "People on one account"
+msgstr "একটি অ্যাকাউন্টে কতজন"
+
+#: core/templates/core/base.html
+msgid "Up to 4"
+msgstr "৪ জন পর্যন্ত"
+
+#: core/templates/core/base.html
+msgid "Payment method"
+msgstr "টাকা দেওয়ার উপায়"
+
+#: core/templates/core/base.html
+msgid ""
+"None needed yet. You will add UPI or a card when you choose a paid plan."
+msgstr "এখনই কিছু লাগবে না। টাকার প্ল্যান বেছে নিলে UPI বা কার্ড যোগ করবেন।"
+
+#: core/templates/core/base.html
+msgid "Receipts"
+msgstr "রসিদ"
+
+#: core/templates/core/base.html
+msgid "No payments yet. Each receipt will appear here, ready to download."
+msgstr ""
+"এখনও কোনো টাকা দেওয়া হয়নি। প্রতিটি রসিদ এখানে দেখা যাবে, ডাউনলোড করার জন্য"
+" তৈরি।"
+
+#: core/templates/core/base.html
+msgid "Add more when you want"
+msgstr "যখন চান, আরও যোগ করুন"
+
+#: core/templates/core/base.html
+msgid ""
+"Upload your band's file, or connect Google Health Connect with the Android "
+"app when it arrives, to add a Fitness Age."
+msgstr ""
+"ফিটনেস বয়স পেতে আপনার ব্যান্ডের ফাইল আপলোড করুন, অথবা Android অ্যাপ এলে "
+"Google Health Connect যুক্ত করুন।"
+
+#: core/templates/core/base.html
+msgid "DNA ageing test"
+msgstr "DNA বয়স পরীক্ষা"
+
+#: core/templates/core/base.html
+msgid ""
+"Optional. If you have had a DNA methylation test, add its result to compare "
+"with your blood."
+msgstr ""
+"ঐচ্ছিক। DNA মিথাইলেশন পরীক্ষা করিয়ে থাকলে, রক্তের সঙ্গে তুলনা করতে তার ফল "
+"যোগ করুন।"
+
+#: core/templates/core/base.html
+msgid ""
+"Kidney filtration, liver scarring, insulin resistance and more from the same"
+" report."
+msgstr ""
+"একই রিপোর্ট থেকে কিডনির ছাঁকন, লিভারে দাগ, ইনসুলিন রেজিস্ট্যান্স এবং আরও "
+"অনেক কিছু।"
+
+#: core/templates/core/base.html
+msgid "Inflammation and immunity"
+msgstr "প্রদাহ ও রোগপ্রতিরোধ"
+
+#: core/templates/core/base.html
+msgid "Blood sugar"
+msgstr "রক্তে শর্করা"
+
+#: core/templates/core/base.html
+msgid "Liver and protein"
+msgstr "লিভার ও প্রোটিন"
+
+#: core/templates/core/base.html
+msgid "Kidney"
+msgstr "কিডনি"
+
+#: core/templates/core/base.html
+msgid "Red blood cells"
+msgstr "লোহিত রক্তকণিকা"
+
+#: core/templates/core/base.html
+msgid "Albumin"
+msgstr "অ্যালবুমিন"
+
+#: core/templates/core/base.html
+msgid "C-reactive protein (CRP)"
+msgstr "সি-রিঅ্যাকটিভ প্রোটিন (CRP)"
+
+#: core/templates/core/base.html
+msgid "Red cell size (MCV)"
+msgstr "লোহিত কণিকার আকার (MCV)"
+
+#: core/templates/core/base.html
+msgid "Red cell width (RDW)"
+msgstr "লোহিত কণিকার আকারের পার্থক্য (RDW)"
+
+#: core/templates/core/base.html
+msgid "Alkaline phosphatase (ALP)"
+msgstr "অ্যালকালাইন ফসফাটেজ (ALP)"
+
+#: core/templates/core/base.html
+msgid "White cells (WBC)"
+msgstr "শ্বেত রক্তকণিকা (WBC)"
+
+#: core/templates/core/base.html
+msgid ""
+"The main protein in your blood. The liver makes it, and it carries hormones,"
+" medicines and calcium."
+msgstr ""
+"রক্তের প্রধান প্রোটিন। লিভার এটি তৈরি করে, আর এটি হরমোন, ওষুধ ও ক্যালসিয়াম "
+"বহন করে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Higher albumin, within the lab range, lowers your internal age. Low albumin "
+"often goes with illness, inflammation or poor nutrition."
+msgstr ""
+"ল্যাবের মাত্রার মধ্যে বেশি অ্যালবুমিন আপনার অভ্যন্তরীণ বয়স কমায়। কম "
+"অ্যালবুমিন প্রায়ই অসুখ, প্রদাহ বা অপুষ্টির সঙ্গে থাকে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Enough protein in meals and treating any long-running illness. A low value "
+"is worth showing to your doctor."
+msgstr ""
+"খাবারে যথেষ্ট প্রোটিন এবং দীর্ঘদিনের অসুখের চিকিৎসা। মান কম হলে ডাক্তারকে "
+"দেখানো ভালো।"
+
+#: core/templates/core/base.html
+msgid ""
+"A waste product from muscles that the kidneys clear. It is used to estimate "
+"kidney filtration."
+msgstr ""
+"পেশি থেকে তৈরি একটি বর্জ্য, যা কিডনি বের করে দেয়। কিডনির ছাঁকন অনুমান করতে "
+"এটি ব্যবহার হয়।"
+
+#: core/templates/core/base.html
+msgid ""
+"It has only a small effect on internal age. Its main use is the kidney "
+"filtration (eGFR) calculator."
+msgstr ""
+"অভ্যন্তরীণ বয়সে এর প্রভাব সামান্য। এর মূল ব্যবহার কিডনির ছাঁকন (eGFR) "
+"ক্যালকুলেটরে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Drinking enough water before the test, and controlling blood pressure and "
+"blood sugar to protect the kidneys."
+msgstr ""
+"পরীক্ষার আগে যথেষ্ট জল খাওয়া, আর কিডনি রক্ষায় রক্তচাপ ও রক্তে শর্করা "
+"নিয়ন্ত্রণে রাখা।"
+
+#: core/templates/core/base.html
+msgid "Sugar in your blood after an overnight fast."
+msgstr "সারা রাত না খেয়ে থাকার পরে রক্তে শর্করার মাত্রা।"
+
+#: core/templates/core/base.html
+msgid ""
+"Higher fasting glucose raises your internal age. A non-fasting test makes it"
+" look higher than it is."
+msgstr ""
+"খালি পেটে বেশি গ্লুকোজ আপনার অভ্যন্তরীণ বয়স বাড়ায়। খেয়ে পরীক্ষা করালে "
+"এটি আসলের চেয়ে বেশি দেখায়।"
+
+#: core/templates/core/base.html
+msgid ""
+"Regular activity, losing waist fat and fewer refined carbohydrates. 100 to "
+"125 mg/dL fasting is prediabetes, and 126 or more on two tests is diabetes."
+msgstr ""
+"নিয়মিত চলাফেরা, পেটের মেদ কমানো আর কম পরিশোধিত শর্করা। খালি পেটে ১০০ থেকে "
+"১২৫ mg/dL প্রি-ডায়াবেটিস, আর দুটি পরীক্ষায় ১২৬ বা তার বেশি হলে ডায়াবেটিস।"
+
+#: core/templates/core/base.html
+msgid ""
+"A protein the liver releases when there is inflammation anywhere in the "
+"body. Labs often call the sensitive test hs-CRP."
+msgstr ""
+"শরীরের কোথাও প্রদাহ হলে লিভার এই প্রোটিন ছাড়ে। সংবেদনশীল পরীক্ষাটিকে ল্যাব "
+"প্রায়ই hs-CRP বলে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Higher CRP raises your internal age. Long-running low-grade inflammation is "
+"linked with heart disease and faster ageing."
+msgstr ""
+"বেশি CRP আপনার অভ্যন্তরীণ বয়স বাড়ায়। দীর্ঘদিনের হালকা প্রদাহ হৃদরোগ ও "
+"দ্রুত বার্ধক্যের সঙ্গে যুক্ত।"
+
+#: core/templates/core/base.html
+msgid ""
+"Regular moderate exercise, losing waist fat, stopping smoking, treating gum "
+"disease and steady sleep. Above 10 mg/L is usually a passing infection: test"
+" again when well."
+msgstr ""
+"নিয়মিত মাঝারি ব্যায়াম, পেটের মেদ কমানো, ধূমপান ছাড়া, মাড়ির রোগের চিকিৎসা"
+" আর নিয়মিত ঘুম। ১০ mg/L-এর বেশি সাধারণত সাময়িক সংক্রমণ: সুস্থ হলে আবার "
+"পরীক্ষা করান।"
+
+#: core/templates/core/base.html
+msgid ""
+"The share of your white cells that are lymphocytes, the cells behind long-"
+"term immunity."
+msgstr ""
+"শ্বেত কণিকার মধ্যে লিম্ফোসাইটের ভাগ। দীর্ঘমেয়াদি রোগপ্রতিরোধের পিছনে এই "
+"কণিকাগুলি।"
+
+#: core/templates/core/base.html
+msgid ""
+"A higher share, within the lab range, lowers your internal age. The share "
+"tends to fall with age and stress."
+msgstr ""
+"ল্যাবের মাত্রার মধ্যে বেশি ভাগ আপনার অভ্যন্তরীণ বয়স কমায়। বয়স ও মানসিক "
+"চাপে এই ভাগ কমতে থাকে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Steady sleep and regular activity support it. A recent infection or steroid "
+"medicine can change it for a while."
+msgstr ""
+"নিয়মিত ঘুম ও চলাফেরা এতে সাহায্য করে। সাম্প্রতিক সংক্রমণ বা স্টেরয়েড ওষুধ "
+"কিছুদিনের জন্য এটি বদলে দিতে পারে।"
+
+#: core/templates/core/base.html
+msgid "The average size of your red blood cells."
+msgstr "আপনার লোহিত রক্তকণিকার গড় আকার।"
+
+#: core/templates/core/base.html
+msgid "Larger red cells raise your internal age a little."
+msgstr "বড় লোহিত কণিকা আপনার অভ্যন্তরীণ বয়স একটু বাড়ায়।"
+
+#: core/templates/core/base.html
+msgid ""
+"Large cells can come with low vitamin B12 or folate, or with alcohol. Small "
+"cells can mean low iron. Your doctor can check why."
+msgstr ""
+"ভিটামিন B12 বা ফোলেট কম থাকলে, বা মদ্যপানে কণিকা বড় হতে পারে। ছোট কণিকা "
+"আয়রনের ঘাটতির লক্ষণ হতে পারে। কারণ আপনার ডাক্তার দেখতে পারবেন।"
+
+#: core/templates/core/base.html
+msgid "How much your red blood cells vary in size."
+msgstr "আপনার লোহিত কণিকার আকার কতটা আলাদা আলাদা।"
+
+#: core/templates/core/base.html
+msgid ""
+"A wider spread raises your internal age. RDW is one of the strongest blood "
+"signs of ageing."
+msgstr ""
+"পার্থক্য বেশি হলে আপনার অভ্যন্তরীণ বয়স বাড়ে। বার্ধক্যের সবচেয়ে জোরালো "
+"রক্তের লক্ষণগুলির একটি RDW।"
+
+#: core/templates/core/base.html
+msgid ""
+"Treating low iron, B12 or folate often brings it down. It also rises with "
+"long-running inflammation."
+msgstr ""
+"আয়রন, B12 বা ফোলেটের ঘাটতির চিকিৎসায় প্রায়ই এটি কমে। দীর্ঘদিনের প্রদাহেও "
+"এটি বাড়ে।"
+
+#: core/templates/core/base.html
+msgid "An enzyme from the liver, bile ducts and bones."
+msgstr "লিভার, পিত্তনালী ও হাড় থেকে আসা একটি এনজাইম।"
+
+#: core/templates/core/base.html
+msgid "Higher ALP raises your internal age a little."
+msgstr "বেশি ALP আপনার অভ্যন্তরীণ বয়স একটু বাড়ায়।"
+
+#: core/templates/core/base.html
+msgid ""
+"A high value can come from the liver, bile ducts or bones, and needs a "
+"doctor to tell which."
+msgstr ""
+"বেশি মান লিভার, পিত্তনালী বা হাড় থেকে আসতে পারে; কোনটি থেকে, তা ডাক্তারকে "
+"বলতে হবে।"
+
+#: core/templates/core/base.html
+msgid "The total number of white blood cells, the body's defence cells."
+msgstr "শ্বেত রক্তকণিকার মোট সংখ্যা; এরা শরীরের প্রতিরক্ষা কণিকা।"
+
+#: core/templates/core/base.html
+msgid ""
+"A higher count, even within the lab range, raises your internal age. It goes"
+" up with infection, smoking and inflammation."
+msgstr ""
+"ল্যাবের মাত্রার মধ্যেও বেশি সংখ্যা আপনার অভ্যন্তরীণ বয়স বাড়ায়। সংক্রমণ, "
+"ধূমপান ও প্রদাহে এটি বাড়ে।"
+
+#: core/templates/core/base.html
+msgid ""
+"Stopping smoking and staying active help. A count raised by a recent "
+"infection settles in a few weeks."
+msgstr ""
+"ধূমপান ছাড়া আর সক্রিয় থাকা সাহায্য করে। সাম্প্রতিক সংক্রমণে বাড়া সংখ্যা "
+"কয়েক সপ্তাহে স্বাভাবিক হয়।"
+
+#: core/templates/core/base.html
+msgid "Outside the lab range"
+msgstr "ল্যাবের মাত্রার বাইরে"
+
+#: core/templates/core/base.html
+msgid "On the side that lowers your internal age"
+msgstr "যে দিকটি আপনার অভ্যন্তরীণ বয়স কমায়"
+
+#: core/templates/core/base.html
+msgid "Normal for the lab, on the side that raises it"
+msgstr "ল্যাবের হিসেবে স্বাভাবিক, তবে বয়স বাড়ানোর দিকে"
+
+#: core/templates/core/results.html
+#, python-format
+msgid "Report of %(d)s."
+msgid_plural "Report of %(d)s, with trends from your %(n)s reports."
+msgstr[0] "%(d)s তারিখের রিপোর্ট।"
+msgstr[1] "%(d)s তারিখের রিপোর্ট, আপনার %(n)sটি রিপোর্টের প্রবণতা সহ।"
+
+#: core/templates/core/results.html
+#, python-format
+msgid "%(n)s on the side that lowers your age"
+msgid_plural "%(n)s on the side that lowers your age"
+msgstr[0] "%(n)sটি বয়স কমানোর দিকে"
+msgstr[1] "%(n)sটি বয়স কমানোর দিকে"
+
+#: core/templates/core/results.html
+#, python-format
+msgid "%(n)s normal for the lab, on the side that raises it"
+msgid_plural "%(n)s normal for the lab, on the side that raises it"
+msgstr[0] "%(n)sটি ল্যাবের হিসেবে স্বাভাবিক, তবে বয়স বাড়ানোর দিকে"
+msgstr[1] "%(n)sটি ল্যাবের হিসেবে স্বাভাবিক, তবে বয়স বাড়ানোর দিকে"
+
+#: core/templates/core/results.html
+#, python-format
+msgid "%(n)s outside the lab range"
+msgid_plural "%(n)s outside the lab range"
+msgstr[0] "%(n)sটি ল্যাবের মাত্রার বাইরে"
+msgstr[1] "%(n)sটি ল্যাবের মাত্রার বাইরে"
+
+#: core/templates/core/results.html
+#, python-format
+msgid "%(n)s not on this report"
+msgid_plural "%(n)s not on this report"
+msgstr[0] "%(n)sটি এই রিপোর্টে নেই"
+msgstr[1] "%(n)sটি এই রিপোর্টে নেই"
+
+#: identity/templates/identity/my_data.html
+msgid ""
+"Explains each report in plain words using Google's Gemini AI. Your values "
+"are sent to Google only while this is on. Turning it off deletes the "
+"explanations already made."
+msgstr ""
+"Google-এর Gemini AI দিয়ে প্রতিটি রিপোর্ট সহজ ভাষায় ব্যাখ্যা করে। এটি চালু "
+"থাকলে তবেই আপনার মানগুলি Google-এ পাঠানো হয়। বন্ধ করলে আগের ব্যাখ্যাগুলি "
+"মুছে যায়।"

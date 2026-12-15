@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}{% load i18n vitalage %}
+{% block title %}{% translate "My results" %} · Vitalage{% endblock %}
+{% block content %}
+  <div class="card-head">
+    <div class="stack" style="gap:4px">
+      <h1>{% translate "My results" %}</h1>
+      {% if not empty %}<p class="lead">{% blocktranslate with d=latest.date|date:"j M Y" count n=n_reports %}Report of {{ d }}.{% plural %}Report of {{ d }}, with trends from your {{ n }} reports.{% endblocktranslate %}</p>{% endif %}
+    </div>
+    {% if not empty %}<a class="linkish" href="{% url 'history' %}">{% translate "All reports" %}</a>{% endif %}
+  </div>
+  {% if empty %}
+    <section class="card soft"><p>{% translate "Add a blood report to see your markers here." %}</p></section>
+    <a class="btn" href="{% url 'add_report' %}">{% translate "Add a blood report" %}</a>
+  {% else %}
+  <section class="card" aria-labelledby="h-glance">
+    <div class="card-head"><h2 id="h-glance">{% translate "Your markers at a glance" %}</h2>
+      <span class="small muted">{% translate "Green is the part of the lab range that lowers your internal age" %}</span></div>
+    <div class="snapbar" aria-hidden="true">
+      {% if counts.good %}<span class="good" style="width:{{ widths.good }}%"></span>{% endif %}
+      {% if counts.watch %}<span class="watch" style="width:{{ widths.watch }}%"></span>{% endif %}
+      {% if counts.out %}<span class="out" style="width:{{ widths.out }}%"></span>{% endif %}
+      {% if counts.missing %}<span class="missing" style="width:{{ widths.missing }}%"></span>{% endif %}
+    </div>
+    <ul class="snapkey">
+      <li><i class="good"></i>{% blocktranslate count n=counts.good %}{{ n }} on the side that lowers your age{% plural %}{{ n }} on the side that lowers your age{% endblocktranslate %}</li>
+      <li><i class="watch"></i>{% blocktranslate count n=counts.watch %}{{ n }} normal for the lab, on the side that raises it{% plural %}{{ n }} normal for the lab, on the side that raises it{% endblocktranslate %}</li>
+      <li><i class="out"></i>{% blocktranslate count n=counts.out %}{{ n }} outside the lab range{% plural %}{{ n }} outside the lab range{% endblocktranslate %}</li>
+      {% if counts.missing %}<li><i class="missing"></i>{% blocktranslate count n=counts.missing %}{{ n }} not on this report{% plural %}{{ n }} not on this report{% endblocktranslate %}</li>{% endif %}
+    </ul>
+  </section>
+
+  {% for g in groups %}
+  <section class="card" aria-labelledby="h-{{ g.key }}">
+    <h2 id="h-{{ g.key }}">{{ g.title }}</h2>
+    <div class="mrows">
+    {% for m in g.items %}
+      {% if m.missing %}
+      <div class="mrow"><div class="mname"><strong>{{ m.name }}</strong><span class="small muted">{% translate "Not on this report" %}</span></div></div>
+      {% else %}
+      <div class="mrow">
+        <div class="mname"><strong>{{ m.name }}</strong><span class="small {{ m.tone }}">{{ m.status }}</span></div>
+        <div class="mval {{ m.tone }}"><span class="num">{{ m.value }}</span> <span class="unit">{{ m.unit }}</span>{% if m.years is not None %}<span class="small">{% blocktranslate with y=m.years|signed %}{{ y }} yrs{% endblocktranslate %}</span>{% endif %}</div>
+        <div class="mbar">{% include "core/_rangebar.html" %}</div>
+        <div class="mspark">{% if m.spark %}<svg viewBox="0 0 60 20" class="{{ m.tone }}" aria-hidden="true"><polyline points="{{ m.spark }}"/></svg>{% endif %}</div>
+        <a class="mguide" href="{% url 'marker_guide' m.key %}">{% translate "Guide" %}</a>
+      </div>
+      {% endif %}
+    {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="footnote">{% translate "Lab ranges are typical adult values. Your lab's own range may differ a little. For learning, not for diagnosis." %}</p>
+  {% endif %}
+{% endblock %}

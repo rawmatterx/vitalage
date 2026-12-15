@@ -16,11 +16,11 @@
 
   <section class="card" aria-labelledby="h-sample">
     <p class="eyebrow" id="h-sample">{% translate "Sample result" %}</p>
-    <div class="metrics">
-      <div class="metric"><div class="k">{% translate "Internal age" %}</div><div class="v">{{ example.internal_age }}</div><div class="s">{% translate "years" %}</div></div>
-      <div class="metric"><div class="k">{% translate "Calendar age" %}</div><div class="v">{{ example.age }}.0</div><div class="s">{% translate "years" %}</div></div>
+    <div class="hero-row">
+      <p class="big">{{ example.internal_age }}</p>
+      <p class="hero-gap {% if example.gap > 0 %}older{% else %}younger{% endif %}">{% if example.gap > 0 %}+{{ example.gap }} {% translate "yrs older" %}{% else %}{{ example.gap }} {% translate "yrs younger" %}{% endif %}</p>
     </div>
-    <span class="badge {% if example.gap > 0 %}older{% else %}younger{% endif %}">{% if example.gap > 0 %}+{{ example.gap }} {% translate "yrs older" %}{% else %}{{ example.gap }} {% translate "yrs younger" %}{% endif %}</span>
+    {% include "core/_ageline.html" with cal=example.age blood=example.internal_age %}
     <p class="small">{% translate "From the 9 markers on a standard Indian lab report: albumin, creatinine, glucose, CRP, lymphocytes, MCV, RDW, ALP and WBC." %}</p>
   </section>
 
@@ -31,6 +31,15 @@
       <li><span class="n">2</span><span><strong>{% translate "Check the numbers" %}</strong><span class="small">{% translate "Confirm what we read before saving." %}</span></span></li>
       <li><span class="n">3</span><span><strong>{% translate "See your internal age" %}</strong><span class="small">{% translate "Plus what moves it and how it changes over time." %}</span></span></li>
     </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-more">
+    <h2 id="h-more">{% translate "Add more when you want" %}</h2>
+    <ul class="list flush">
+      <li><span><strong>{% translate "Activity and sleep" %}</strong><span class="sub">{% translate "Upload your band's file, or connect Google Health Connect with the Android app when it arrives, to add a Fitness Age." %}</span></span></li>
+      <li><span><strong>{% translate "DNA ageing test" %}</strong><span class="sub">{% translate "Optional. If you have had a DNA methylation test, add its result to compare with your blood." %}</span></span></li>
+      <li><span><strong>{% translate "Health calculators" %}</strong><span class="sub">{% translate "Kidney filtration, liver scarring, insulin resistance and more from the same report." %}</span></span></li>
+    </ul>
   </section>
 
   <section class="card soft" aria-labelledby="h-privacy">

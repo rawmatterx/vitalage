@@ -1,13 +1,24 @@
 {% extends "core/base.html" %}
 {% load vitalage %}
-{% block title %}Fitness band · VitalAge{% endblock %}
+{% block title %}Activity and sleep · VitalAge{% endblock %}
 {% block content %}
-  <h1 style="margin-top:8px">Fitness band</h1>
+  <h1 style="margin-top:8px">Activity and sleep</h1>
   {% if needs_blood %}
     <p class="lead">Add a blood report first. Band data is lined up with the date of your first blood test.</p>
     <a class="btn" href="{% url 'add_report' %}">Add a blood report</a>
   {% else %}
-  <p class="lead">Upload daily data from your band app. We keep only 30-day medians, not the daily values or the file.</p>
+  <p class="lead">Steps, resting heart rate, sleep and VO2 max give you a Fitness Age. It can move your VitalAge by up to 3 years either way. We keep only 30-day medians, not the daily values or the file.</p>
+
+  <section class="card hc-card" aria-labelledby="h-hc">
+    <div class="hc-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11z"/><path d="M5 12h3l2-3 3 6 2-3h4"/></svg>
+      <div class="stack" style="gap:2px"><h2 id="h-hc">Google Health Connect</h2>
+        <p class="small">For Android phones. Brings in data from the apps and bands that already write to Health Connect.</p></div>
+    </div>
+    <div class="hc-types"><span>Steps</span><span>Resting heart rate</span><span>Sleep</span><span>VO2 max</span></div>
+    <p class="small muted">Health Connect lives on your phone, so this works through the Vitalage Android app, which is coming soon. Vitalage will only read these four, never write, and you can stop sharing any time in Health Connect's settings.</p>
+    <button class="btn secondary" type="button" disabled>Coming with the Android app</button>
+  </section>
 
   {% if fitness %}
   <section class="card" aria-labelledby="h-fit">
@@ -28,7 +39,7 @@
   {% endif %}
 
   <form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
-    <h2>Upload band data</h2>
+    <h2>Upload your band's file instead</h2>
     <div class="field">
       <label for="{{ form.device_model.id_for_label }}">Device</label>
       {{ form.device_model }}{{ form.device_model.errors }}

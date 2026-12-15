@@ -23,7 +23,7 @@ from phenoage.internal import internal_age
 from phenoage.vitalage import VERSION
 from research.models import BloodTest, DnaTest
 
-from . import advisor, calculator_page, charts, records
+from . import advisor, calculator_page, charts, markers, records
 from .forms import BandForm, DnaForm, ReportForm
 from .pdf import summary_pdf
 from .science import compute, review_rows
@@ -78,6 +78,79 @@ def science(request):
 def plans(request):
     """Plans after the beta: information only, nothing can be bought."""
     return render(request, "core/plans.html")
+
+
+VIEWS = ("phone", "desktop")
+
+
+@require_POST
+def set_view(request):
+    """Phone view or desktop view, remembered in this browser for a year.
+    Pressing the view that is already chosen goes back to automatic."""
+    choice = request.POST.get("view", "")
+    current = request.COOKIES.get("va_view", "auto")
+    if choice not in VIEWS or choice == current:
+        choice = "auto"
+    nxt = request.POST.get("next") or "/"
+    from django.utils.http import url_has_allowed_host_and_scheme
+    if not nxt.startswith("/") or not url_has_allowed_host_and_scheme(
+            nxt, allowed_hosts=None, require_https=False) or "\\" in nxt:
+        nxt = "/"
+    response = redirect(nxt)
+    response.set_cookie("va_view", choice, max_age=365 * 24 * 3600, samesite="Lax",
+                        secure=request.is_secure())
+    return response
+
+
+@participant_required
+def billing(request):
+    """Billing: the free beta plan now, plans after the beta. Nothing can be bought yet."""
+    return render(request, "core/billing.html")
+
+
+@participant_required
+def results(request):
+    """My results: the newest report's 9 markers grouped by body system, with
+    the lab range, the side that lowers internal age, and the trend."""
+    context = records.history(request.user)
+    rows = context["rows"]
+    if not rows:
+        return render(request, "core/results.html", {"empty": True})
+    latest = rows[-1]
+    r = compute(latest["test"].age, latest["test"].report())
+    groups, counts, widths = markers.results_by_system(rows, r.get("levers"))
+    return render(request, "core/results.html", {
+        "latest": latest, "groups": groups, "counts": counts, "widths": widths,
+        "n_reports": len(rows),
+    })
+
+
+@participant_required
+def marker_guide(request, key):
+    """A plain guide to one marker, with the person's own values."""
+    if key not in markers.GUIDES:
+        raise Http404
+    context = records.history(request.user)
+    rows = context["rows"]
+    mine, past = None, []
+    for r in rows:
+        rep = r["test"].report()
+        if key in rep:
+            past.append({"date": r["date"], "value": markers.fmt(rep[key][0]), "unit": rep[key][1]})
+    if rows and key in rows[-1]["test"].report():
+        latest = rows[-1]
+        v, u = latest["test"].report()[key]
+        r = compute(latest["test"].age, latest["test"].report())
+        years = {lv["label"]: lv["years"] for lv in r.get("levers", [])}
+        mine = markers.marker_row(key, v, u, years.get(markers.label(key)))
+        mine["date"] = latest["date"]
+    group = next(g for g in markers.SYSTEMS if key in g[2])
+    related = [{"key": m, "name": markers.NAMES[m]} for m in group[2] if m != key]
+    return render(request, "core/marker_guide.html", {
+        "key": key, "name": markers.NAMES[key], "guide": markers.GUIDES[key],
+        "system": group[1], "mine": mine, "past": list(reversed(past)), "related": related,
+        "lab": markers.NORMAL_RANGES[key],
+    })
 
 
 @participant_required
@@ -283,7 +356,13 @@ def dna(request):
         AuditLog.record(request.user, "dna_saved")
         messages.success(request, "Your DNA test result is saved.")
         return redirect("dna")
-    return render(request, "core/dna.html", {"form": form, "tests": records.dna_list(link)})
+    tests = records.dna_list(link)
+    rows = records.history(request.user)["rows"]
+    blood_latest = ({"date": rows[-1]["date"], "internal_age": rows[-1]["result"].internal_age}
+                    if rows else None)
+    return render(request, "core/dna.html", {"form": form, "tests": tests,
+                                             "blood_latest": blood_latest,
+                                             "dna_latest": max(tests, key=lambda d: d["test"].day_offset) if tests else None})
 
 
 @participant_required
