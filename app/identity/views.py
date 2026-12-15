@@ -10,6 +10,8 @@ The invite link (/join/<token>/) from the pilot still works.
 """
 
 import json
+import logging
+import smtplib
 
 from django.conf import settings
 from django.contrib import messages
@@ -28,9 +30,10 @@ from . import privacy
 from .crypto import encrypt
 from .decorators import next_step
 from .emails import send_code
-from .forms import CodeForm, EmailForm, SetupForm
+from .forms import SEX_CHOICES, SMOKING_CHOICES, CodeForm, EmailForm, SetupForm
 from .models import Account, AuditLog, ConsentRecord, ConsentVersion, Invite, PersonLink, SignInCode
 
+logger = logging.getLogger(__name__)
 BACKEND = "identity.backends.EmailBackend"
 SESSION_KEY = "signin_account"
 
@@ -82,7 +85,16 @@ def signin(request):
             request.session[SESSION_KEY] = account.pk
             code = SignInCode.issue(account)
             if code:
-                send_code(account.email, code, account.language)
+                try:
+                    send_code(account.email, code, account.language)
+                except (OSError, smtplib.SMTPException):
+                    # The mail service is down or not set up. Say so plainly
+                    # rather than failing the whole page.
+                    logger.exception("Could not send a sign-in code")
+                    request.session[SESSION_KEY] = None
+                    form.add_error(None, translation.gettext(
+                        "We could not send the email just now. Please try again in a few minutes."))
+                    return render(request, "identity/signin.html", {"form": form}, status=503)
         return redirect("signin_code")
     return render(request, "identity/signin.html", {"form": form})
 
@@ -179,6 +191,9 @@ def my_data(request):
     return render(request, "identity/my_data.html", {
         "link": link, "tests": tests, "months": months, "dna": dna,
         "participant": participant or None,
+        # The same translated words as the Setup screen ("Never smoked", not "Never").
+        "sex_label": dict(SEX_CHOICES).get(participant.sex, "") if link else "",
+        "smoking_label": dict(SMOKING_CHOICES).get(participant.smoking, "") if link else "",
         "in_research": ConsentRecord.in_research(request.user),
         "recontact": ConsentRecord.has_active(request.user, "recontact"),
     })
