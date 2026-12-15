@@ -1,38 +1,44 @@
 {% extends "core/base.html" %}{% load i18n %}
-{% block title %}{% translate "My data and privacy" %} · VitalAge{% endblock %}
+{% block title %}{% translate "Account and privacy" %} · VitalAge{% endblock %}
 {% block content %}
-  <h1>{% translate "My data and privacy" %}</h1>
-  <section class="card">
-    <h2>{% translate "What we hold about you" %}</h2>
-    <ul class="plain">
-      <li>{% translate "Your email address, kept encrypted." %}</li>
-      {% if link %}
-        <li>{% translate "Your date of birth, kept encrypted and apart from your health data." %}</li>
-        <li>{% blocktranslate count n=tests %}{{ n }} blood report.{% plural %}{{ n }} blood reports.{% endblocktranslate %}</li>
-        <li>{% blocktranslate count n=months %}{{ n }} month of band data.{% plural %}{{ n }} months of band data.{% endblocktranslate %}</li>
-        <li>{% blocktranslate count n=dna %}{{ n }} DNA test result.{% plural %}{{ n }} DNA test results.{% endblocktranslate %}</li>
-      {% endif %}
-    </ul>
-    {% if link %}<p class="note">{% blocktranslate with code=link.participant_id %}Your study code: {{ code }}{% endblocktranslate %}</p>{% endif %}
-    <div class="actions"><a class="btn secondary" href="{% url 'download_my_data' %}">{% translate "Download my data" %}</a></div>
+  <h1 style="margin-top:8px">{% translate "Account and privacy" %}</h1>
+
+  <section class="card" style="gap:6px">
+    <p class="k">{% translate "Signed in as" %}</p>
+    <p style="font-weight:600">{{ user.email }}</p>
+    {% if link %}<p class="small muted">{% blocktranslate with born=link.birth_date|date:"j M Y" %}Born {{ born }}{% endblocktranslate %}{% if participant %} · {{ participant.get_sex_display }} · {{ participant.get_smoking_display }}{% endif %}</p>{% endif %}
+    <form action="{% url 'signout' %}" method="post" style="margin-top:8px">{% csrf_token %}<button class="btn secondary inline" type="submit">{% translate "Sign out" %}</button></form>
   </section>
 
-  <form method="post" action="{% url 'change_recontact' %}" class="card">{% csrf_token %}
-    <h2>{% translate "Your choices" %}</h2>
-    <div class="field check" style="margin-top:12px">
-      <label><input type="checkbox" name="recontact"{% if recontact %} checked{% endif %}>
-        <span>{% translate "You may contact me by email about the 12-month follow-up and future studies." %}</span></label>
+  {% if link %}
+  <section class="card" style="padding:6px 0">
+    <div class="list">
+      <a class="item" href="{% url 'dna' %}"><span>{% translate "DNA test result" %}</span><span class="small muted">{% blocktranslate count n=dna %}{{ n }} saved{% plural %}{{ n }} saved{% endblocktranslate %} ›</span></a>
+      <a class="item" href="{% url 'terms' %}"><span>{% translate "Terms and privacy" %}</span><span class="small muted">›</span></a>
     </div>
-    <div class="actions"><button class="btn secondary" type="submit">{% translate "Save my choice" %}</button></div>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>{% translate "Your data" %}</h2>
+    <p class="small">
+      {% if link %}{% blocktranslate count n=tests %}{{ n }} blood test{% plural %}{{ n }} blood tests{% endblocktranslate %} · {% blocktranslate count n=months %}{{ n }} band month{% plural %}{{ n }} band months{% endblocktranslate %} · {% blocktranslate count n=dna %}{{ n }} DNA result{% plural %}{{ n }} DNA results{% endblocktranslate %}{% else %}{% translate "Your email address, kept encrypted." %}{% endif %}
+    </p>
+    <a class="btn secondary" href="{% url 'download_my_data' %}">{% translate "Download my data" %}</a>
+  </section>
+
+  <form method="post" action="{% url 'change_research' %}" class="card">{% csrf_token %}
+    <div class="card-head">
+      <h2 id="h-research">{% translate "Help research" %}</h2>
+      <label class="switch"><input type="checkbox" name="research" aria-labelledby="h-research"{% if in_research %} checked{% endif %} onchange="this.form.submit()"><span></span></label>
+    </div>
+    <p class="small">{% translate "Your de-identified results help improve the science. No name, email or birth date is ever shared. Turning this off keeps your own data in the app." %}</p>
+    <noscript><button class="btn secondary" type="submit">{% translate "Save my choice" %}</button></noscript>
   </form>
 
   <section class="card">
-    <h2>{% translate "Leave the study" %}</h2>
-    {% if in_study %}
-      <p>{% translate "Withdrawing deletes your blood, band and other research data. You can do it at any time without giving a reason." %}</p>
-      <div class="actions"><a class="btn secondary" href="{% url 'withdraw' %}">{% translate "Withdraw from the study" %}</a></div>
-    {% endif %}
-    <p style="margin-top:12px">{% translate "Deleting your account also removes your email address, and you will not be able to sign in again." %}</p>
-    <div class="actions"><a class="btn secondary danger" href="{% url 'delete_account' %}">{% translate "Delete my account" %}</a></div>
+    <h2 style="color:var(--older)">{% translate "Delete my account" %}</h2>
+    <p class="small">{% translate "Removes every test, band month and DNA result, and your email address. This cannot be undone." %}</p>
+    <a class="btn secondary danger" href="{% url 'delete_account' %}">{% translate "Delete account" %}</a>
   </section>
 {% endblock %}

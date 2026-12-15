@@ -2,67 +2,74 @@
 {% load vitalage %}
 {% block title %}Your result · VitalAge{% endblock %}
 {% block content %}
-  <p class="steps">Step 3 of 3</p>
+  <p class="steps" style="margin-top:8px">Step 3 of 3 · Saved</p>
   <h1>Your result</h1>
-  <p class="lead">From your blood test on {{ test_date|date:"j M Y" }}, at age {{ r.age|one }}. Saved to your history.</p>
 
   {% if r.warnings %}<div class="warn"><ul>{% for w in r.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
 
-  {% if r.complete %}
-  <section class="card" aria-labelledby="h-internal">
-    <h2 id="h-internal">Internal age</h2>
-    <p>How old your body looks inside, estimated from your blood. It tracks DNA-methylation aging but is not a DNA test.</p>
-    <div class="metrics">
-      <div class="metric"><div class="k">Internal age</div><div class="v">{{ r.internal_age|one }}</div></div>
-      <div class="metric"><div class="k">Vs calendar age</div>
-        <div class="v {% if r.gap > 0.05 %}older{% elif r.gap < -0.05 %}younger{% endif %}">{{ r.gap|signed }} yrs</div></div>
-      <div class="metric"><div class="k">Pace estimate</div><div class="v">{{ r.pace|two }}</div>
-        <div class="s">biological years per year; typical at your age {{ r.typical_pace|two }}</div></div>
-      <div class="metric"><div class="k">PhenoAge</div><div class="v">{{ r.phenoage|one }}</div>
-        <div class="s">published reference measure</div></div>
-    </div>
+  <section class="card hero-card" aria-labelledby="h-hero">
+    <p class="k" id="h-hero">Your internal age</p>
+    {% if r.complete %}
+      <p class="big">{{ r.internal_age|one }}</p>
+      <p class="small">From your blood test on {{ test_date|date:"j M Y" }}, at age {{ r.age|one }}</p>
+      <span class="badge {% if r.gap > 0.05 %}older{% elif r.gap < -0.05 %}younger{% endif %}">{% if r.gap > 0.05 %}{{ r.gap|signed }} yrs older than calendar age{% elif r.gap < -0.05 %}{{ r.gap|absval|one }} yrs younger than calendar age{% else %}Same as calendar age{% endif %}</span>
+    {% else %}
+      <p class="big" style="font-size:40px;line-height:48px">{{ r.internal_low|one }} to {{ r.internal_high|one }}</p>
+      <p class="small">From your blood test on {{ test_date|date:"j M Y" }}, at age {{ r.age|one }}</p>
+      <span class="badge">{{ r.gap_low|signed }} to {{ r.gap_high|signed }} yrs vs calendar age</span>
+    {% endif %}
   </section>
+
+  {% if r.complete %}
+  <div class="metrics">
+    <div class="metric"><div class="k">Pace estimate</div><div class="v">{{ r.pace|two }}</div><div class="s">yrs per year · typical {{ r.typical_pace|two }}</div></div>
+    <div class="metric"><div class="k">PhenoAge</div><div class="v">{{ r.phenoage|one }}</div><div class="s">published reference</div></div>
+  </div>
 
   <section class="card" aria-labelledby="h-levers">
     <h2 id="h-levers">What moves your internal age</h2>
-    <p>Years each marker adds (red) or removes (blue), compared with a typical healthy adult your age.</p>
-    <div class="bars">
-      <div class="bar base">
+    <p class="small">Years each marker adds or removes, compared with a typical healthy adult your age.</p>
+    <div class="levers">
+      <div class="lever{% if r.baseline_gap < 0 %} down{% endif %}">
         <span>Typical healthy adult</span>
-        <span class="track"><span class="fill {% if r.baseline_gap >= 0 %}up{% else %}down{% endif %}" style="width: {{ r.baseline_width }}%"></span></span>
-        <span class="num">{{ r.baseline_gap|signed }}</span>
+        <span class="track"><span class="fill" style="width: {{ r.baseline_width|double }}%"></span></span>
+        <span class="yrs">{{ r.baseline_gap|signed }}</span>
       </div>
-      {% for lever in r.levers %}
-      <div class="bar">
+      {% for lever in r.levers|slice:":5" %}
+      <div class="lever{% if lever.years < 0 %} down{% endif %}">
         <span>{{ lever.label }}</span>
-        <span class="track"><span class="fill {% if lever.years >= 0 %}up{% else %}down{% endif %}" style="width: {{ lever.width }}%"></span></span>
-        <span class="num">{{ lever.years|signed }}</span>
+        <span class="track"><span class="fill" style="width: {{ lever.width|double }}%"></span></span>
+        <span class="yrs">{{ lever.years|signed }}</span>
       </div>
       {% endfor %}
     </div>
+    {% if r.levers|length > 5 %}
+    <details class="more">
+      <summary>Show all {{ r.levers|length }} markers</summary>
+      <div class="levers">
+        {% for lever in r.levers|slice:"5:" %}
+        <div class="lever{% if lever.years < 0 %} down{% endif %}">
+          <span>{{ lever.label }}</span>
+          <span class="track"><span class="fill" style="width: {{ lever.width|double }}%"></span></span>
+          <span class="yrs">{{ lever.years|signed }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
   </section>
-  <p class="note">Pace from a single test is noisy: a cold raises CRP and white cells. A pace you can trust needs 3 full tests over at least a year; History shows it once you have them.</p>
+  <section class="card soft"><p class="small">One test gives a noisy pace. A cold can raise CRP and white cells. A pace you can trust needs 3 tests over at least a year.</p></section>
   {% else %}
-  <section class="card" aria-labelledby="h-range">
-    <h2 id="h-range">Internal age, as a range</h2>
-    <p>{{ r.missing|join:", " }} {{ r.missing|length|pluralize:"was,were" }} not entered, so we assumed the usual lab range. Adding {{ r.missing|length|pluralize:"it,them" }} would give one number.</p>
-    <div class="metrics">
-      <div class="metric"><div class="k">Internal age</div><div class="v">{{ r.internal_low|one }} to {{ r.internal_high|one }}</div></div>
-      <div class="metric"><div class="k">Vs calendar age</div><div class="v">{{ r.gap_low|signed }} to {{ r.gap_high|signed }}</div></div>
-      <div class="metric"><div class="k">PhenoAge</div><div class="v">{{ r.phenoage_low|one }} to {{ r.phenoage_high|one }}</div></div>
-    </div>
-  </section>
+  <section class="card soft"><p class="small">{{ r.missing|join:", " }} {{ r.missing|length|pluralize:"was,were" }} not entered, so we assumed the usual lab range. Adding {{ r.missing|length|pluralize:"it,them" }} would give one number.</p>
+    <p class="small">PhenoAge {{ r.phenoage_low|one }} to {{ r.phenoage_high|one }}.</p></section>
   {% endif %}
 
-  <p class="note">VitalAge (beta) combines this with your fitness band. It appears on History once you <a href="{% url 'band' %}">add band data</a> for the month of this test.</p>
-
   <div class="actions">
-    <a class="btn" href="{% url 'history' %}">See my history</a>
-    <a class="btn secondary" href="{% url 'result_pdf' test.pk %}">Download summary (PDF)</a>
-    <a class="btn secondary" href="{% url 'add_report' %}">Add another report</a>
+    <a class="btn" href="{% url 'history' %}">See my trends</a>
+    <a class="btn secondary" href="{% url 'result_pdf' test.pk %}">Download PDF summary</a>
+    <form method="post" action="{% url 'delete_report' test.pk %}"
+          onsubmit="return confirm('Delete this report from your history? This cannot be undone.')">
+      {% csrf_token %}<button class="btn ghost" type="submit">Delete this report</button>
+    </form>
   </div>
-  <form method="post" action="{% url 'delete_report' test.pk %}" class="note"
-        onsubmit="return confirm('Delete this report from your history? This cannot be undone.')">
-    {% csrf_token %}<button class="linkish" type="submit">Delete this report</button>
-  </form>
 {% endblock %}

@@ -1,0 +1,11 @@
+{% comment %}Trend chart. Needs `chart` from core.charts.trend.{% endcomment %}
+<div class="chart">
+  <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="Internal age and calendar age over time">
+    {% for g in chart.grid %}<line class="grid" x1="0" x2="{{ chart.width }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text class="grid-label" x="{{ chart.width }}" y="{{ g.ty }}" text-anchor="end">{{ g.label }}</text>{% endfor %}
+    <polyline class="cal" points="{{ chart.calendar_path }}"/>
+    <polyline class="inner" points="{{ chart.inner_path }}"/>
+    {% for x, y in chart.inner %}<circle class="dot" cx="{{ x }}" cy="{{ y }}" r="5"/>{% endfor %}
+  </svg>
+</div>
+<div class="axis"><span>{{ chart.first|date:"j M Y" }}</span>{% if not chart.single %}<span>{{ chart.last|date:"j M Y" }}</span>{% endif %}</div>
+<div class="legend"><span>Internal age</span><span class="cal">Calendar age</span></div>

@@ -8,15 +8,14 @@ from .models import ConsentRecord, PersonLink
 
 
 def participant_required(view):
-    """Signed in, consent given, and About you filled in, in that order."""
+    """Signed in, terms agreed, and About you filled in (both on the Setup screen)."""
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if not request.user.is_authenticated:
             return redirect("signin")
-        if not ConsentRecord.has_active(request.user):
-            return redirect("consent")
-        if not PersonLink.objects.filter(account=request.user).exists():
-            return redirect("about")
+        if (not ConsentRecord.has_access(request.user)
+                or not PersonLink.objects.filter(account=request.user).exists()):
+            return redirect("setup")
         return view(request, *args, **kwargs)
     return wrapper
 
@@ -43,8 +42,7 @@ def next_step(account):
     """Where someone who just signed in should go."""
     if account.role in ("coordinator", "admin"):
         return "dashboard"
-    if not ConsentRecord.has_active(account):
-        return "consent"
-    if not PersonLink.objects.filter(account=account).exists():
-        return "about"
-    return "history"
+    if (not ConsentRecord.has_access(account)
+            or not PersonLink.objects.filter(account=account).exists()):
+        return "setup"
+    return "my_dashboard"

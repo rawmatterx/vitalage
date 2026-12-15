@@ -436,3 +436,412 @@ msgstr "ড্যাশবোর্ড"
 
 msgid "Export"
 msgstr "এক্সপোর্ট"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"A record of what you agreed to and when is kept, with no health data in it."
+msgstr ""
+"আপনি কী এবং কবে সম্মতি দিয়েছিলেন তার একটি রেকর্ড রাখা হয়, তাতে কোনো "
+"স্বাস্থ্য তথ্য থাকে না।"
+
+#. Customer beta (draft, needs native review)
+msgid "About 1 minute"
+msgstr "প্রায় ১ মিনিট"
+
+#. Customer beta (draft, needs native review)
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+#. Customer beta (draft, needs native review)
+msgid "Account and privacy"
+msgstr "অ্যাকাউন্ট ও গোপনীয়তা"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Add a routine blood report. VitalAge estimates your internal age, how fast "
+"it is changing, and which markers move it."
+msgstr ""
+"একটি সাধারণ রক্ত পরীক্ষার রিপোর্ট যোগ করুন। VitalAge আপনার অভ্যন্তরীণ বয়স, "
+"তা কত দ্রুত বদলাচ্ছে এবং কোন মার্কার তাকে প্রভাবিত করছে তা অনুমান করে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Add test"
+msgstr "পরীক্ষা যোগ"
+
+#. Customer beta (draft, needs native review)
+msgid "Add your report"
+msgstr "আপনার রিপোর্ট যোগ করুন"
+
+#. Customer beta (draft, needs native review)
+msgid "All your blood, band and DNA data is deleted now."
+msgstr "আপনার সব রক্ত, ব্যান্ড ও ডিএনএ তথ্য এখনই মুছে ফেলা হবে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Back to the start"
+msgstr "শুরুতে ফিরে যান"
+
+#. Customer beta (draft, needs native review)
+msgid "Before you start"
+msgstr "শুরু করার আগে"
+
+#. Customer beta (draft, needs native review)
+msgid "Beta draft."
+msgstr "বিটা খসড়া।"
+
+#. Customer beta (draft, needs native review)
+msgid "Beta:"
+msgstr "বিটা:"
+
+#. Customer beta (draft, needs native review)
+msgid "Biological age from your blood test"
+msgstr "আপনার রক্ত পরীক্ষা থেকে জৈবিক বয়স"
+
+#. Customer beta (draft, needs native review)
+msgid "Calendar age"
+msgstr "ক্যালেন্ডার বয়স"
+
+#. Customer beta (draft, needs native review)
+msgid "Can't find it? Check your spam folder."
+msgstr "খুঁজে পাচ্ছেন না? স্প্যাম ফোল্ডার দেখুন।"
+
+#. Customer beta (draft, needs native review)
+msgid "Check the numbers"
+msgstr "সংখ্যাগুলি মিলিয়ে নিন"
+
+#. Customer beta (draft, needs native review)
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#. Customer beta (draft, needs native review)
+msgid "Confirm what we read before saving."
+msgstr "সেভ করার আগে আমরা যা পড়েছি তা নিশ্চিত করুন।"
+
+#. Customer beta (draft, needs native review)
+msgid "DNA test result"
+msgstr "ডিএনএ পরীক্ষার ফলাফল"
+
+#. Customer beta (draft, needs native review)
+msgid "Delete account"
+msgstr "অ্যাকাউন্ট মুছুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Delete my health data"
+msgstr "আমার স্বাস্থ্য তথ্য মুছুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Delete your health data?"
+msgstr "আপনার স্বাস্থ্য তথ্য মুছবেন?"
+
+#. Customer beta (draft, needs native review)
+msgid "Email"
+msgstr "ইমেল"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Everything we held about your health has been deleted. Thank you for trying "
+"VitalAge."
+msgstr ""
+"আপনার স্বাস্থ্য সম্পর্কে আমাদের কাছে থাকা সব তথ্য মুছে ফেলা হয়েছে। VitalAge"
+" ব্যবহার করার জন্য ধন্যবাদ।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"For band data we keep only 30-day medians, not daily values or the file."
+msgstr ""
+"ব্যান্ডের তথ্যের ক্ষেত্রে আমরা শুধু ৩০ দিনের মধ্যমা রাখি, দৈনিক মান বা ফাইল "
+"নয়।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"From the 9 markers on a standard Indian lab report: albumin, creatinine, "
+"glucose, CRP, lymphocytes, MCV, RDW, ALP and WBC."
+msgstr ""
+"একটি সাধারণ ভারতীয় ল্যাব রিপোর্টের ৯টি মার্কার থেকে: অ্যালবুমিন, "
+"ক্রিয়েটিনিন, গ্লুকোজ, CRP, লিম্ফোসাইট, MCV, RDW, ALP এবং WBC।"
+
+#. Customer beta (draft, needs native review)
+msgid "Go to my dashboard"
+msgstr "আমার ড্যাশবোর্ডে যান"
+
+#. Customer beta (draft, needs native review)
+msgid "Help research"
+msgstr "গবেষণায় সাহায্য করুন"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Help research (optional): let VitalAge use my de-identified results to "
+"improve the science."
+msgstr ""
+"গবেষণায় সাহায্য (ঐচ্ছিক): বিজ্ঞানকে উন্নত করতে VitalAge আমার পরিচয়হীন "
+"ফলাফল ব্যবহার করতে পারে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Home"
+msgstr "হোম"
+
+#. Customer beta (draft, needs native review)
+msgid "How it works"
+msgstr "কীভাবে কাজ করে"
+
+#. Customer beta (draft, needs native review)
+msgid "How old is your body, really?"
+msgstr "আপনার শরীরের আসল বয়স কত?"
+
+#. Customer beta (draft, needs native review)
+msgid "I agree to the"
+msgstr "আমি সম্মত"
+
+#. Customer beta (draft, needs native review)
+msgid "I agree to the Terms of use and Privacy policy."
+msgstr "আমি ব্যবহারের শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত।"
+
+#. Customer beta (draft, needs native review)
+msgid "I already have an account"
+msgstr "আমার আগে থেকেই অ্যাকাউন্ট আছে"
+
+#. Customer beta (draft, needs native review)
+msgid "Internal age"
+msgstr "অভ্যন্তরীণ বয়স"
+
+#. Customer beta (draft, needs native review)
+msgid "Model"
+msgstr "মডেল"
+
+#. Customer beta (draft, needs native review)
+msgid "New here? The same code creates your account."
+msgstr "নতুন? একই কোড দিয়েই আপনার অ্যাকাউন্ট খুলে যাবে।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Not a diagnostic tool. Built on US data and not yet validated in Indian "
+"adults."
+msgstr ""
+"এটি রোগ নির্ণয়ের যন্ত্র নয়। মার্কিন তথ্যের উপর তৈরি, ভারতীয় "
+"প্রাপ্তবয়স্কদের মধ্যে এখনও যাচাই করা হয়নি।"
+
+#. Customer beta (draft, needs native review)
+msgid "Overview"
+msgstr "সারসংক্ষেপ"
+
+#. Customer beta (draft, needs native review)
+msgid "Pick the lab PDF or type the values."
+msgstr "ল্যাবের PDF বেছে নিন বা মানগুলি টাইপ করুন।"
+
+#. Customer beta (draft, needs native review)
+msgid "Plus what moves it and how it changes over time."
+msgstr "সঙ্গে কী তাকে প্রভাবিত করে এবং সময়ের সঙ্গে কীভাবে বদলায়।"
+
+#. Customer beta (draft, needs native review)
+msgid "Private by design"
+msgstr "গোপনীয়তা শুরু থেকেই"
+
+#. Customer beta (draft, needs native review)
+msgid "Read the full research information"
+msgstr "গবেষণার পুরো তথ্য পড়ুন"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Removes every test, band month and DNA result, and your email address. This "
+"cannot be undone."
+msgstr ""
+"প্রতিটি পরীক্ষা, ব্যান্ডের মাস ও ডিএনএ ফলাফল এবং আপনার ইমেল ঠিকানা মুছে "
+"যাবে। এটি ফেরানো যাবে না।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Research use is optional. If you allow it, your results are shared for "
+"research without your name, email or birth date."
+msgstr ""
+"গবেষণায় ব্যবহার ঐচ্ছিক। অনুমতি দিলে আপনার নাম, ইমেল বা জন্মতারিখ ছাড়া "
+"ফলাফল গবেষণার জন্য দেওয়া হয়।"
+
+#. Customer beta (draft, needs native review)
+msgid "Sample result"
+msgstr "নমুনা ফলাফল"
+
+#. Customer beta (draft, needs native review)
+msgid "See your internal age"
+msgstr "আপনার অভ্যন্তরীণ বয়স দেখুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Send a new code"
+msgstr "নতুন কোড পাঠান"
+
+#. Customer beta (draft, needs native review)
+msgid "Set up your account"
+msgstr "আপনার অ্যাকাউন্ট তৈরি করুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Sex is needed for the fitness reference values."
+msgstr "ফিটনেসের রেফারেন্স মানের জন্য লিঙ্গ প্রয়োজন।"
+
+#. Customer beta (draft, needs native review)
+msgid "Sign in or create an account"
+msgstr "সাইন ইন করুন বা অ্যাকাউন্ট খুলুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Signed in as"
+msgstr "সাইন ইন করা আছে"
+
+#. Customer beta (draft, needs native review)
+msgid "Start free"
+msgstr "বিনামূল্যে শুরু করুন"
+
+#. Customer beta (draft, needs native review)
+msgid "Terms and privacy"
+msgstr "শর্তাবলী ও গোপনীয়তা"
+
+#. Customer beta (draft, needs native review)
+msgid "Terms of use and Privacy policy"
+msgstr "ব্যবহারের শর্তাবলী ও গোপনীয়তা নীতি"
+
+#. Customer beta (draft, needs native review)
+msgid "Terms of use and privacy"
+msgstr "ব্যবহারের শর্তাবলী ও গোপনীয়তা"
+
+#. Customer beta (draft, needs native review)
+msgid "The link between your account and your data is removed for good."
+msgstr "আপনার অ্যাকাউন্ট ও তথ্যের মধ্যে সংযোগ চিরতরে মুছে যাবে।"
+
+#. Customer beta (draft, needs native review)
+msgid "This wording is for testing and is still being reviewed."
+msgstr "এই লেখাটি পরীক্ষার জন্য এবং এখনও পর্যালোচনা চলছে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Trends"
+msgstr "প্রবণতা"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"VitalAge estimates your internal age from a routine blood test. It is not a "
+"diagnostic tool and does not replace your doctor."
+msgstr ""
+"VitalAge একটি সাধারণ রক্ত পরীক্ষা থেকে আপনার অভ্যন্তরীণ বয়স অনুমান করে। এটি"
+" রোগ নির্ণয়ের যন্ত্র নয় এবং আপনার ডাক্তারের বিকল্প নয়।"
+
+#. Customer beta (draft, needs native review)
+msgid "We sent you a 6-digit code. It works for 10 minutes."
+msgstr "আমরা আপনাকে একটি ৬ সংখ্যার কোড পাঠিয়েছি। এটি ১০ মিনিট কাজ করবে।"
+
+#. Customer beta (draft, needs native review)
+msgid "We will email you a 6-digit code. No password needed."
+msgstr "আমরা আপনাকে একটি ৬ সংখ্যার কোড ইমেল করব। কোনো পাসওয়ার্ড লাগবে না।"
+
+#. Customer beta (draft, needs native review)
+msgid "Yes, delete my data"
+msgstr "হ্যাঁ, আমার তথ্য মুছুন"
+
+#. Customer beta (draft, needs native review)
+msgid "You can change the research choice later in Account."
+msgstr "গবেষণার পছন্দ পরে অ্যাকাউন্টে গিয়ে বদলাতে পারবেন।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"You can download all your data or delete your account at any time from "
+"Account."
+msgstr ""
+"অ্যাকাউন্ট থেকে যেকোনো সময় আপনার সব তথ্য ডাউনলোড করতে বা অ্যাকাউন্ট মুছতে "
+"পারবেন।"
+
+#. Customer beta (draft, needs native review)
+msgid "You need to agree to the terms to use VitalAge."
+msgstr "VitalAge ব্যবহার করতে শর্তাবলীতে সম্মত হতে হবে।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Your birth date is used to work out your calendar age on each test. It is "
+"kept encrypted, apart from your health data."
+msgstr ""
+"প্রতিটি পরীক্ষায় আপনার ক্যালেন্ডার বয়স হিসাব করতে জন্মতারিখ লাগে। এটি "
+"এনক্রিপ্ট করে, স্বাস্থ্য তথ্য থেকে আলাদা রাখা হয়।"
+
+#. Customer beta (draft, needs native review)
+msgid "Your data"
+msgstr "আপনার তথ্য"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Your de-identified results help improve the science. No name, email or birth"
+" date is ever shared. Turning this off keeps your own data in the app."
+msgstr ""
+"আপনার পরিচয়হীন ফলাফল বিজ্ঞানকে উন্নত করতে সাহায্য করে। নাম, ইমেল বা "
+"জন্মতারিখ কখনও দেওয়া হয় না। এটি বন্ধ করলেও আপনার নিজের তথ্য অ্যাপে থাকবে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Your email address is deleted and you are signed out."
+msgstr "আপনার ইমেল ঠিকানা মুছে যাবে এবং আপনি সাইন আউট হয়ে যাবেন।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Your email and date of birth are kept encrypted, apart from your health "
+"data."
+msgstr ""
+"আপনার ইমেল ও জন্মতারিখ এনক্রিপ্ট করে, স্বাস্থ্য তথ্য থেকে আলাদা রাখা হয়।"
+
+#. Customer beta (draft, needs native review)
+msgid "Your health data is deleted"
+msgstr "আপনার স্বাস্থ্য তথ্য মুছে ফেলা হয়েছে"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Your lab PDF is read on your phone and is never uploaded. Only the values "
+"you confirm are saved."
+msgstr ""
+"আপনার ল্যাবের PDF ফোনেই পড়া হয়, কখনও আপলোড হয় না। শুধু আপনার নিশ্চিত করা "
+"মানগুলি সেভ হয়।"
+
+#. Customer beta (draft, needs native review)
+msgid ""
+"Your lab file is read on your phone and never uploaded. Download or delete "
+"your data any time."
+msgstr ""
+"আপনার ল্যাবের ফাইল ফোনেই পড়া হয়, কখনও আপলোড হয় না। যেকোনো সময় তথ্য "
+"ডাউনলোড বা মুছে ফেলতে পারবেন।"
+
+#. Customer beta (draft, needs native review)
+msgid "the terms are draft wording for testing."
+msgstr "শর্তাবলী পরীক্ষার জন্য খসড়া।"
+
+#. Customer beta (draft, needs native review)
+msgid "years"
+msgstr "বছর"
+
+#. Customer beta (draft, needs native review)
+msgid "yrs older"
+msgstr "বছর বেশি"
+
+#. Customer beta (draft, needs native review)
+msgid "yrs younger"
+msgstr "বছর কম"
+
+#. Customer beta (draft, needs native review)
+msgid "We sent a code to %(email)s. It works for 10 minutes."
+msgstr "আমরা %(email)s ঠিকানায় একটি কোড পাঠিয়েছি। এটি ১০ মিনিট কাজ করবে।"
+
+#. Customer beta (draft, needs native review)
+msgid "Born %(born)s"
+msgstr "জন্ম %(born)s"
+
+#. Customer beta (draft, needs native review)
+msgid "%(n)s saved"
+msgid_plural "%(n)s saved"
+msgstr[0] "%(n)sটি সেভ করা"
+msgstr[1] "%(n)sটি সেভ করা"
+
+#. Customer beta (draft, needs native review)
+msgid "%(n)s blood test"
+msgid_plural "%(n)s blood tests"
+msgstr[0] "%(n)sটি রক্ত পরীক্ষা"
+msgstr[1] "%(n)sটি রক্ত পরীক্ষা"
+
+#. Customer beta (draft, needs native review)
+msgid "%(n)s band month"
+msgid_plural "%(n)s band months"
+msgstr[0] "%(n)s মাসের ব্যান্ড তথ্য"
+msgstr[1] "%(n)s মাসের ব্যান্ড তথ্য"
+
+#. Customer beta (draft, needs native review)
+msgid "%(n)s DNA result"
+msgid_plural "%(n)s DNA results"
+msgstr[0] "%(n)sটি ডিএনএ ফলাফল"
+msgstr[1] "%(n)sটি ডিএনএ ফলাফল"

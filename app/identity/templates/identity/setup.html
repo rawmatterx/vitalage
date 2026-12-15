@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Set up your account" %} · VitalAge{% endblock %}
+{% block content %}
+  <p class="eyebrow" style="margin-top:16px">{% translate "About 1 minute" %}</p>
+  <h1>{% translate "Set up your account" %}</h1>
+  {% if needs_about %}<p class="lead">{% translate "Your birth date is used to work out your calendar age on each test. It is kept encrypted, apart from your health data." %}</p>{% endif %}
+  <form method="post" novalidate style="display:flex;flex-direction:column;gap:16px">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="warn" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% if needs_about %}
+    <section class="card" aria-labelledby="h-about">
+      <h2 id="h-about">{% translate "About you" %}</h2>
+      <div class="field">
+        <label for="{{ form.birth_date.id_for_label }}">{{ form.birth_date.label }}</label>
+        {{ form.birth_date }}{{ form.birth_date.errors }}
+      </div>
+      <div class="row2">
+        <div class="field"><label for="{{ form.sex.id_for_label }}">{{ form.sex.label }}</label>{{ form.sex }}{{ form.sex.errors }}</div>
+        <div class="field"><label for="{{ form.smoking.id_for_label }}">{{ form.smoking.label }}</label>{{ form.smoking }}{{ form.smoking.errors }}</div>
+      </div>
+      <p class="small muted">{% translate "Sex is needed for the fitness reference values." %}</p>
+    </section>
+    {% endif %}
+    {% if needs_terms %}
+    <section class="card" aria-labelledby="h-agree">
+      <h2 id="h-agree">{% translate "Before you start" %}</h2>
+      {% if version.is_draft %}<p class="warn"><strong>{% translate "Beta:" %}</strong> {% translate "the terms are draft wording for testing." %}</p>{% endif %}
+      <label class="check">{{ form.terms }} <span>{% translate "I agree to the" %} <a href="{% url 'terms' %}" target="_blank" rel="noopener">{% translate "Terms of use and Privacy policy" %}</a>.</span></label>
+      {{ form.terms.errors }}
+      <label class="check">{{ form.research }} <span>{{ form.research.label }}</span></label>
+      <p class="small muted">{% translate "You can change the research choice later in Account." %}</p>
+    </section>
+    {% endif %}
+    <button class="btn" type="submit">{% translate "Continue" %}</button>
+  </form>
+{% endblock %}

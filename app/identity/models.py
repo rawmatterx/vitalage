@@ -172,8 +172,15 @@ class ConsentVersion(models.Model):
 
 class ConsentRecord(models.Model):
     """One yes to one purpose, for one exact consent wording."""
-    PURPOSES = [("pilot_research", "Pilot research (required)"),
+    PURPOSES = [("terms", "Terms of use and privacy (required)"),
+                ("research", "De-identified research use (optional)"),
+                ("pilot_research", "Pilot research (required, invite-only pilot)"),
                 ("recontact", "Contact me about follow-up (optional)")]
+    # Either of these lets someone use the app: "terms" for customers who
+    # signed up themselves, "pilot_research" for people from the invite pilot.
+    ACCESS = ("terms", "pilot_research")
+    # Either of these puts someone's de-identified data in the research export.
+    RESEARCH = ("research", "pilot_research")
     account = models.ForeignKey(Account, on_delete=models.PROTECT, related_name="consents")
     consent_version = models.ForeignKey(ConsentVersion, on_delete=models.PROTECT)
     purpose = models.CharField(max_length=30, choices=PURPOSES)
@@ -183,6 +190,17 @@ class ConsentRecord(models.Model):
     @classmethod
     def has_active(cls, account, purpose="pilot_research"):
         return cls.objects.filter(account=account, purpose=purpose, withdrawn_at__isnull=True).exists()
+
+    @classmethod
+    def has_access(cls, account):
+        """May this person use the app (agreed to the terms, or joined the pilot)?"""
+        return cls.objects.filter(account=account, purpose__in=cls.ACCESS,
+                                  withdrawn_at__isnull=True).exists()
+
+    @classmethod
+    def in_research(cls, account):
+        return cls.objects.filter(account=account, purpose__in=cls.RESEARCH,
+                                  withdrawn_at__isnull=True).exists()
 
 
 class PersonLink(models.Model):

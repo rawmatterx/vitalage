@@ -9,6 +9,9 @@ from identity import views as identity
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("dashboard/", views.my_dashboard, name="my_dashboard"),
+    path("setup/", identity.setup, name="setup"),
+    path("terms/", identity.terms, name="terms"),
     # Screens 1-4: invite, sign in, consent, about you
     path("join/<str:token>/", identity.welcome, name="welcome"),
     path("signin/", identity.signin, name="signin"),
@@ -31,6 +34,7 @@ urlpatterns = [
     path("my-data/", identity.my_data, name="my_data"),
     path("my-data/download/", identity.download_my_data, name="download_my_data"),
     path("my-data/recontact/", identity.change_recontact, name="change_recontact"),
+    path("my-data/research/", identity.change_research, name="change_research"),
     path("my-data/withdraw/", identity.withdraw, name="withdraw"),
     path("my-data/delete/", identity.delete_account, name="delete_account"),
     # Screens 12-13: coordinator dashboard and export

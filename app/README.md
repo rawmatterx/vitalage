@@ -1,4 +1,15 @@
-# VitalAge web app (pilot study)
+# VitalAge web app (customer beta)
+
+**Customer beta (Dec 2026):** anyone can sign up with their email (a 6-digit
+code, no password). A one-screen Setup asks them to agree to the terms, offers
+an optional research tick box, and asks for date of birth, sex and smoking.
+Signed-in people get a Home dashboard (latest internal age, VitalAge, pace,
+trend chart, next step) and a bottom tab bar: Home, Trends, Add test, Band,
+Account. Only people who ticked the research box (or joined the original
+invite-only pilot) are in the de-identified export. The design comes from the
+Figma file "Vitalage beta redesign"; fonts are served by the app itself
+(`core/static/core/fonts/`, SIL Open Font License). The pilot notes below
+still describe how the data is stored.
 
 This folder is the web app for the VitalAge pilot study. It is built with
 [Django](https://www.djangoproject.com/), a Python web framework, and it
