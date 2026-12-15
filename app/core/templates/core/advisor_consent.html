@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% block title %}Turn on {{ advisor_name }} · VitalAge{% endblock %}
+{% block content %}
+  <p class="eyebrow accent" style="margin-top:8px">Optional</p>
+  <h1>Turn on {{ advisor_name }}, your AI report guide</h1>
+  <p class="lead">{{ advisor_name }} explains your blood report in plain words. Before it can, we need your OK to send your values to Google.</p>
+
+  <section class="card">
+    <ul class="advisor-points">{% for p in points %}<li>{{ p }}</li>{% endfor %}</ul>
+  </section>
+
+  {% if already_on %}
+    <section class="card soft"><p class="small">{{ advisor_name }} is already on. You can turn it off in <a href="{% url 'my_data' %}">Account and privacy</a>.</p></section>
+    {% if test %}<a class="btn" href="{% url 'result' test.pk %}">Back to my result</a>{% endif %}
+  {% else %}
+  <form method="post" class="card" style="gap:16px">{% csrf_token %}
+    {% if test %}<input type="hidden" name="report" value="{{ test.pk }}">{% endif %}
+    <label class="check"><input type="checkbox" name="agree"><span>I agree to send my report values to Google so {{ advisor_name }} can explain them. I understand the explanations are for learning only and are not medical advice.</span></label>
+    {% if error %}<p class="errorlist" role="alert">{{ error }}</p>{% endif %}
+    <button class="btn" type="submit" onclick="if(this.form.agree.checked){this.textContent='Reading your report…'}">Turn on {{ advisor_name }}</button>
+    <a class="btn ghost" href="{% if test %}{% url 'result' test.pk %}{% else %}{% url 'my_data' %}{% endif %}">Not now</a>
+  </form>
+  {% endif %}
+{% endblock %}

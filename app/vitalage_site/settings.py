@@ -98,6 +98,13 @@ DATABASES = {
     )
 }
 
+# A throwaway database for testing one branch on a Vercel preview, so tests never
+# touch the real database. Only ever used when Vercel says this is a preview.
+PREVIEW_SQLITE = (os.environ.get("VITALAGE_PREVIEW_SQLITE") == "1"
+                  and os.environ.get("VERCEL_ENV") == "preview")
+if PREVIEW_SQLITE:
+    DATABASES = {"default": dj_database_url.parse("sqlite:////tmp/vitalage-preview.sqlite3")}
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},

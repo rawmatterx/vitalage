@@ -12,6 +12,7 @@ from datetime import timedelta
 from django.contrib import messages
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
 
 from identity.decorators import participant_required
@@ -22,7 +23,7 @@ from phenoage.internal import internal_age
 from phenoage.vitalage import VERSION
 from research.models import BloodTest, DnaTest
 
-from . import charts, records
+from . import advisor, charts, records
 from .forms import BandForm, DnaForm, ReportForm
 from .pdf import summary_pdf
 from .science import compute, review_rows
@@ -118,6 +119,13 @@ def save_report(request):
     if not form.is_valid():
         return render(request, "core/add_report.html", {"form": form})
     test = records.save_blood_test(request.user, form.cleaned_data)
+    if advisor.enabled() and advisor.has_consent(request.user):
+        # The guide writes its explanation straight away. If it can't, the
+        # report is still saved and the Result page offers to try again.
+        try:
+            advisor.explain(request.user, test)
+        except advisor.AdvisorError:
+            pass
     return redirect("result", pk=test.pk)
 
 
@@ -129,12 +137,79 @@ def result(request, pk):
     except BloodTest.DoesNotExist:
         raise Http404
     link = records.link_for(request.user)
-    return render(request, "core/result.html", {
+    context = {
         "test": test,
         "r": compute(test.age, test.report()),
         "test_date": records.test_date(link, test),
         "fasting": test.fasting,
+    }
+    context.update(advisor.context(request.user, test))
+    return render(request, "core/result.html", context)
+
+
+@participant_required
+@require_http_methods(["GET", "POST"])
+def advisor_consent(request):
+    """The AI report guide's own consent screen. `report` says which result
+    to explain (and go back to) once the person agrees."""
+    if not advisor.enabled():
+        raise Http404
+    report = request.POST.get("report") or request.GET.get("report") or ""
+    test = None
+    if report.isdigit():
+        try:
+            test = records.get_test(request.user, int(report))
+        except BloodTest.DoesNotExist:
+            test = None
+    error = ""
+    if request.method == "POST":
+        if request.POST.get("agree") != "on":
+            error = "Tick the box to turn on %s, or go back." % advisor.name()
+        else:
+            advisor.grant(request.user)
+            if test is None:
+                messages.success(request, "%s is on." % advisor.name())
+                return redirect("my_data")
+            try:
+                advisor.explain(request.user, test)
+            except advisor.AdvisorError as exc:
+                messages.error(request, str(exc))
+            return redirect("result", pk=test.pk)
+    return render(request, "core/advisor_consent.html", {
+        "advisor_name": advisor.name(), "points": advisor.consent_points(),
+        "test": test, "error": error, "already_on": advisor.has_consent(request.user),
     })
+
+
+@participant_required
+@require_POST
+def advisor_explain(request, pk):
+    """Ask the guide to explain one saved report (made once, then kept)."""
+    if not advisor.enabled():
+        raise Http404
+    try:
+        test = records.get_test(request.user, pk)
+    except BloodTest.DoesNotExist:
+        raise Http404
+    if not advisor.has_consent(request.user):
+        return redirect("%s?report=%d" % (reverse("advisor_consent"), test.pk))
+    try:
+        advisor.explain(request.user, test)
+    except advisor.AdvisorError as exc:
+        messages.error(request, str(exc))
+    return redirect("result", pk=test.pk)
+
+
+@participant_required
+@require_POST
+def advisor_settings(request):
+    """The on/off switch in Account and privacy. Off deletes the explanations."""
+    if request.POST.get("advisor") == "on":
+        return redirect("advisor_consent")
+    if advisor.has_consent(request.user):
+        advisor.revoke(request.user, records.link_for(request.user))
+        messages.success(request, "%s is off, and its explanations are deleted." % advisor.name())
+    return redirect("my_data")
 
 
 @participant_required

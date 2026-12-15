@@ -159,6 +159,32 @@ before relying on them.
 | `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | not set | the email service's SMTP login |
 | `DEFAULT_FROM_EMAIL` | not set | the sender, like `VitalAge <study@yourdomain.in>` |
 
+| `ADVISOR_PROVIDER` | not set (guide off) | `vertex` or `gemini` to turn on the AI report guide (see below) |
+| `GEMINI_API_KEY` | not set | the Google key for the guide. **Only in the host's settings, never in the code** |
+| `GOOGLE_CLOUD_PROJECT` | not set | your Google Cloud project ID (`vertex` only) |
+| `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.5-flash`), explanations per person per day (default 10) |
+
+## The AI report guide
+
+An optional helper on the Result page that explains a report in plain words,
+with everyday steps and questions for the doctor. All of it is in
+`core/advisor.py`.
+
+- **Off until you set `ADVISOR_PROVIDER`.** With it off, nothing changes.
+- **Each person turns it on themselves**, on its own consent screen
+  (`/guide/`), separate from research. Nothing is sent to Google before that.
+  Turning it off in Account and privacy deletes the explanations.
+- **What is sent:** marker values, units and usual ranges, age to one decimal,
+  sex, smoking, fasting and the Vitalage results. Never a name, email, birth
+  date or test date.
+- **Made once per report** and kept, so re-opening a result costs nothing.
+  New reports are explained as soon as they are saved.
+- **Cost guess** (Google's price list, Dec 2026): about $0.02 a report with
+  `gemini-3.5-flash`, about $0.003 with `gemini-3.1-flash-lite`.
+- **Swapping the model:** `ADVISOR_PROVIDER=local` with `ADVISOR_LOCAL_URL`
+  talks to any OpenAI-style server on your own machine, such as MedGemma
+  running on Ollama or vLLM. `stub` gives a fixed test reply.
+
 ## Sending real emails
 
 The email service is not decided yet. As a **guess**, `render.yaml` points at

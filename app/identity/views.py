@@ -22,7 +22,7 @@ from django.views.decorators.http import require_POST
 
 from research.models import Participant
 
-from core import records
+from core import advisor, records
 
 from . import privacy
 from .crypto import encrypt
@@ -181,6 +181,9 @@ def my_data(request):
         "participant": participant or None,
         "in_research": ConsentRecord.in_research(request.user),
         "recontact": ConsentRecord.has_active(request.user, "recontact"),
+        "advisor_on": advisor.enabled(),
+        "advisor_name": advisor.name(),
+        "advisor_consent": ConsentRecord.has_active(request.user, advisor.PURPOSE),
     })
 
 

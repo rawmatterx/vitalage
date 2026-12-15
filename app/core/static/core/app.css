@@ -208,3 +208,19 @@ ul.plain, ol.plain { margin: 0; padding-left: 20px; color: var(--ink-2); }
 ul.plain li, ol.plain li { margin-bottom: 6px; }
 .prose p + p { margin-top: 12px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- AI report guide (core/_advisor.html) ---- */
+.card.advisor { border-color: var(--accent-soft); background: linear-gradient(180deg, var(--accent-soft) 0, var(--surface) 96px); gap: 12px; }
+.advisor-head { display: flex; align-items: center; gap: 12px; }
+.advisor-mark { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 20px; flex: none; }
+.advisor-head .k { margin: 2px 0 0; }
+.advisor-headline { font: 600 18px/26px var(--font-display); margin: 0; }
+.advisor-alert { display: flex; flex-direction: column; gap: 4px; background: var(--older-soft); color: var(--older); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 22px; }
+.advisor-list ul, .advisor-points { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.advisor-list .k { margin: 0; }
+.advisor-list.good .k { color: var(--younger); }
+.advisor-list.watch .k { color: var(--older); }
+.advisor-markers { margin: 8px 0 0; font-size: 15px; line-height: 22px; }
+.advisor-markers dt { font-weight: 600; margin-top: 10px; }
+.advisor-markers dd { margin: 2px 0 0; color: var(--ink-2); }
+.advisor-disclaimer { font-size: 13px; line-height: 18px; color: var(--muted); margin: 4px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }

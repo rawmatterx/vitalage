@@ -64,6 +64,8 @@
     <p class="small">PhenoAge {{ r.phenoage_low|one }} to {{ r.phenoage_high|one }}.</p></section>
   {% endif %}
 
+  {% if advisor_on %}{% include "core/_advisor.html" %}{% endif %}
+
   <div class="actions">
     <a class="btn" href="{% url 'history' %}">See my trends</a>
     <a class="btn secondary" href="{% url 'result_pdf' test.pk %}">Download PDF summary</a>
