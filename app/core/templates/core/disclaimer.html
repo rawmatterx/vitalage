@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Medical disclaimer" %} · VitalAge{% endblock %}
+{% block content %}
+  <h1 style="margin-top:16px">{% translate "Medical disclaimer" %}</h1>
+  <p class="warn"><strong>{% translate "Beta draft." %}</strong> {% translate "This wording is for testing and is still being reviewed." %}</p>
+  <section class="card">
+    <ul class="plain">
+      <li>{% translate "VitalAge is for general information and motivation only. It is not a medical device and does not diagnose, treat, cure or prevent any disease." %}</li>
+      <li>{% translate "Internal age, pace of aging, Fitness Age and VitalAge are estimates from published research methods. They were built on US data and are not yet validated in Indian adults." %}</li>
+      <li>{% translate "Results can be wrong if a value or unit is entered wrongly, if the lab method differs, or if you were ill or not fasting when the blood was taken." %}</li>
+      <li>{% translate "Do not start, stop or change any medicine, diet or treatment because of a VitalAge result. Talk to a qualified doctor first." %}</li>
+      <li>{% translate "High or low flags only mean a value is outside the usual lab range. They are not a diagnosis." %}</li>
+      <li>{% translate "VitalAge is meant for adults aged 18 and over." %}</li>
+    </ul>
+  </section>
+  <section class="card note-card">
+    <p class="small"><strong>{% translate "In an emergency, do not use VitalAge." %}</strong> {% translate "Call 112 or go to the nearest hospital." %}</p>
+  </section>
+  <p class="small"><a href="{% url 'faq' %}">{% translate "Questions and answers" %}</a> · <a href="{% url 'terms' %}">{% translate "Terms and privacy" %}</a></p>
+{% endblock %}

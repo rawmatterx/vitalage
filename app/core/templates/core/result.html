@@ -64,6 +64,9 @@
     <p class="small">PhenoAge {{ r.phenoage_low|one }} to {{ r.phenoage_high|one }}.</p></section>
   {% endif %}
 
+  {% include "core/_advisor.html" %}
+  <p class="footnote">An estimate for information only, not a diagnosis. <a href="{% url 'disclaimer' %}">Medical disclaimer</a></p>
+
   <div class="actions">
     <a class="btn" href="{% url 'history' %}">See my trends</a>
     <a class="btn secondary" href="{% url 'result_pdf' test.pk %}">Download PDF summary</a>

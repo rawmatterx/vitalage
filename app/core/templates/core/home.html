@@ -38,5 +38,11 @@
     <p class="small">{% translate "Your lab file is read on your phone and never uploaded. Download or delete your data any time." %} <a href="{% url 'terms' %}">{% translate "Terms and privacy" %}</a></p>
   </section>
 
-  <p class="footnote">{% translate "Not a diagnostic tool. Built on US data and not yet validated in Indian adults." %} {% translate "Model" %} {{ version }}.</p>
+  <section class="card" aria-labelledby="h-free">
+    <h2 id="h-free">{% translate "Free while in beta" %}</h2>
+    <p class="small">{% translate "Everything is free during the beta, and no payment is taken." %} <a href="{% url 'plans' %}">{% translate "See plans after the beta" %}</a></p>
+    <p class="small"><a href="{% url 'faq' %}">{% translate "Questions and answers" %}</a></p>
+  </section>
+
+  <p class="footnote">{% translate "Not a diagnostic tool. Built on US data and not yet validated in Indian adults." %} {% translate "Model" %} {{ version }}. <a href="{% url 'disclaimer' %}">{% translate "Medical disclaimer" %}</a></p>
 {% endblock %}
