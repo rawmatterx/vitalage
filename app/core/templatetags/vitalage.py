@@ -34,6 +34,14 @@ def metric_label(metric):
 
 
 @register.filter
+def metric_value(value, metric):
+    """Band medians: whole steps with a comma (8,267), one decimal for the rest."""
+    if metric == "steps":
+        return "{:,}".format(round(value))
+    return "%.1f" % value
+
+
+@register.filter
 def double(x):
     """Lever widths are worked out as % of half a track; the new bars use a full track."""
     return min(100, round(2 * float(x), 1))
