@@ -131,9 +131,10 @@ if os.environ.get("RENDER_EXTERNAL_URL") and "VITALAGE_SITE_URL" not in os.envir
 
 # ---- Email ----
 # With EMAIL_HOST unset (a laptop), emails are printed in the terminal instead
-# of being sent. On the server, set these for your email service. Suggested
-# free default (a guess, not yet chosen): Brevo SMTP, host smtp-relay.brevo.com,
-# port 587, with the SMTP login and key from your Brevo account.
+# of being sent. On the server, set these for your email service. Chosen
+# service: Resend (host smtp.resend.com, user "resend", password = API key,
+# from an address at a domain verified in Resend). Use EMAIL_PORT=2587:
+# Render's free plan blocks outgoing ports 25, 465 and 587.
 if os.environ.get("EMAIL_HOST"):
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_HOST = os.environ["EMAIL_HOST"]
