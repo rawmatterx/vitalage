@@ -70,6 +70,11 @@ def disclaimer(request):
     return render(request, "core/disclaimer.html")
 
 
+def science(request):
+    """How internal age, pace, Fitness Age, VitalAge and the calculators are worked out. Open to anyone."""
+    return render(request, "core/science.html")
+
+
 def plans(request):
     """Plans after the beta: information only, nothing can be bought."""
     return render(request, "core/plans.html")

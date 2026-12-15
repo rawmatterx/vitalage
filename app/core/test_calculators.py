@@ -111,3 +111,17 @@ class FilledFromReportTests(ParticipantTestCase):
     def test_dashboard_links_here(self):
         self.client.post(reverse("save_report"), form_data())
         self.assertContains(self.client.get(reverse("my_dashboard")), reverse("calculators"))
+
+
+class SciencePageTests(TestCase):
+    def test_open_to_anyone_and_linked(self):
+        response = self.client.get(reverse("science"))
+        self.assertContains(response, "The science behind VitalAge")
+        self.assertContains(response, "GrimAge2")
+        self.assertContains(response, reverse("calculators"))
+        self.assertContains(self.client.get(reverse("home")), reverse("science"))
+        self.assertContains(self.client.get(reverse("calculators")), reverse("science"))
+
+    def test_bengali(self):
+        self.client.cookies["django_language"] = "bn"
+        self.assertContains(self.client.get(reverse("science")), "VitalAge-এর পেছনের বিজ্ঞান")

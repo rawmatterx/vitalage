@@ -1579,3 +1579,392 @@ msgid ""
 msgstr ""
 "আপনার %(day)s তারিখের রক্ত পরীক্ষার রিপোর্ট থেকে ঘরগুলি ভরা হয়েছে। অন্য মান"
 " দেখতে যেকোনো মান বদলান।"
+
+#: core/templates/core/science.html
+msgid ""
+"A cold, an infection or a hard workout can change CRP and white cells for a "
+"few days, so one test can mislead."
+msgstr ""
+"সর্দি, সংক্রমণ বা কঠিন ব্যায়ামে কয়েক দিনের জন্য CRP আর শ্বেতকণিকা বদলে "
+"যেতে পারে, তাই একটি পরীক্ষা বিভ্রান্ত করতে পারে।"
+
+#: core/templates/core/science.html
+msgid "A higher white cell count goes with older internal age."
+msgstr "শ্বেতকণিকার সংখ্যা বেশি হলে অভ্যন্তরীণ বয়স বেশি দেখায়।"
+
+#: core/templates/core/science.html
+msgid ""
+"A lower percentage of these infection-fighting white cells goes with older "
+"internal age."
+msgstr ""
+"সংক্রমণের সঙ্গে লড়াই করা এই শ্বেতকণিকার শতাংশ কম হলে অভ্যন্তরীণ বয়স বেশি "
+"দেখায়।"
+
+#: core/templates/core/science.html
+msgid "Below 0.5 is healthy (NICE, 2025)."
+msgstr "০.৫-এর কম সুস্থ (NICE, ২০২৫)।"
+
+#: core/templates/core/science.html
+msgid ""
+"Below 1 mg/L lower risk, 1 to 3 average, above 3 higher (American Heart "
+"Association and CDC, 2003). Above 10 usually means a recent infection."
+msgstr ""
+"১ mg/L-এর কম হলে ঝুঁকি কম, ১ থেকে ৩ গড়, ৩-এর বেশি হলে বেশি (আমেরিকান হার্ট "
+"অ্যাসোসিয়েশন ও CDC, ২০০৩)। ১০-এর বেশি সাধারণত সাম্প্রতিক সংক্রমণ বোঝায়।"
+
+#: core/templates/core/science.html
+msgid "Below 1.30 low (2.0 from age 65), above 2.67 high."
+msgstr "১.৩০-এর কম হলে কম (৬৫ বছর থেকে ২.০), ২.৬৭-এর বেশি হলে বেশি।"
+
+#: core/templates/core/science.html
+msgid ""
+"Below 100 mg/dL usual, 100 to 125 prediabetes range, 126 or more diabetes "
+"range (American Diabetes Association)."
+msgstr ""
+"১০০ mg/dL-এর কম সাধারণ, ১০০ থেকে ১২৫ প্রি-ডায়াবেটিসের মাত্রা, ১২৬ বা তার "
+"বেশি ডায়াবেটিসের মাত্রা (আমেরিকান ডায়াবেটিস অ্যাসোসিয়েশন)।"
+
+#: core/templates/core/science.html
+msgid ""
+"Different labs measure a little differently. Try to use the same lab each "
+"time."
+msgstr ""
+"বিভিন্ন ল্যাব একটু আলাদাভাবে মাপে। প্রতিবার একই ল্যাবে পরীক্ষা করার চেষ্টা "
+"করুন।"
+
+#: core/templates/core/science.html
+msgid ""
+"Each marker has a fixed weight learned from the training group. CRP is used "
+"as its logarithm, because it varies so widely. Because the score is a "
+"straight sum, each marker's effect in years can be shown exactly, and the "
+"effects add up to the total."
+msgstr ""
+"প্রতিটি মার্কারের একটি নির্দিষ্ট ওজন আছে, যা প্রশিক্ষণের দল থেকে শেখা। CRP "
+"খুব বেশি ওঠানামা করে বলে তার লগারিদম ব্যবহার করা হয়। স্কোরটি একটি সরল "
+"যোগফল, তাই প্রতিটি মার্কারের প্রভাব বছরে ঠিকঠাক দেখানো যায়, আর সেগুলি যোগ "
+"করলে মোট পাওয়া যায়।"
+
+#: core/templates/core/science.html
+msgid ""
+"Every number in VitalAge comes from a published method or from our own tests"
+" on public health data. This page shows how each one is worked out, and what"
+" it cannot tell you."
+msgstr ""
+"VitalAge-এর প্রতিটি সংখ্যা আসে প্রকাশিত পদ্ধতি থেকে, অথবা সরকারি স্বাস্থ্য "
+"তথ্যের উপর আমাদের নিজেদের পরীক্ষা থেকে। এই পাতায় দেখানো হয়েছে প্রতিটি "
+"কীভাবে হিসাব করা হয়, আর তা কী বলতে পারে না।"
+
+#: core/templates/core/science.html
+msgid "Fitness Age and VitalAge"
+msgstr "ফিটনেস বয়স ও VitalAge"
+
+#: core/templates/core/science.html
+msgid ""
+"Fitness Age comes from your fitness band: resting heart rate, daily steps, "
+"sleep and VO2max. Each one is turned into the extra or lower risk of death "
+"that large published studies found for it, and that risk into years, using "
+"the same rule as PhenoAge (death risk rises about 9 percent per year of "
+"age)."
+msgstr ""
+"ফিটনেস বয়স আসে আপনার ফিটনেস ব্যান্ড থেকে: বিশ্রামের হৃদস্পন্দন, প্রতিদিনের "
+"পদক্ষেপ, ঘুম আর VO2max। বড় প্রকাশিত গবেষণায় প্রতিটির জন্য মৃত্যুঝুঁকি যতটা"
+" বেশি বা কম পাওয়া গেছে, তা বছরে বদলানো হয়, PhenoAge-এর একই নিয়মে (বয়সের "
+"প্রতি বছরে মৃত্যুঝুঁকি প্রায় ৯ শতাংশ বাড়ে)।"
+
+#: core/templates/core/science.html
+msgid ""
+"From one full blood test, the same 9 markers predict the DNA pace clock "
+"DunedinPoAm. On the test group it matched with 0.49, against 0.30 for "
+"PhenoAge."
+msgstr ""
+"একটি পূর্ণ রক্ত পরীক্ষা থেকে একই ৯টি মার্কার DNA-র গতি মাপার ঘড়ি "
+"DunedinPoAm-এর পূর্বাভাস দেয়। পরীক্ষার দলে এর মিল ছিল ০.৪৯, আর PhenoAge-এর "
+"০.৩০।"
+
+#: core/templates/core/science.html
+msgid "Glucose, ALP, creatinine and albumin"
+msgstr "গ্লুকোজ, ALP, ক্রিয়েটিনিন ও অ্যালবুমিন"
+
+#: core/templates/core/science.html
+msgid "How these are worked out"
+msgstr "এগুলি কীভাবে হিসাব করা হয়"
+
+#: core/templates/core/science.html
+msgid ""
+"If up to 3 markers are missing, VitalAge shows a range instead of one "
+"number: the lowest and highest internal age possible with the missing "
+"markers anywhere in their usual lab range."
+msgstr ""
+"৩টি পর্যন্ত মার্কার না থাকলে VitalAge একটি সংখ্যার বদলে একটি পরিসর দেখায়: "
+"না-থাকা মার্কারগুলি তাদের সাধারণ ল্যাব-মাত্রার যেকোনো জায়গায় থাকলে "
+"অভ্যন্তরীণ বয়স সবচেয়ে কম আর সবচেয়ে বেশি কত হতে পারে।"
+
+#: core/templates/core/science.html
+msgid "Internal age = calendar age + a weighted sum of the 9 markers"
+msgstr "অভ্যন্তরীণ বয়স = ক্যালেন্ডারের বয়স + ৯টি মার্কারের ওজনযুক্ত যোগফল"
+
+#: core/templates/core/science.html
+msgid ""
+"Internal age estimates how old your body looks inside, from 9 routine blood "
+"markers and your age."
+msgstr ""
+"অভ্যন্তরীণ বয়স ৯টি সাধারণ রক্তের মার্কার আর আপনার বয়স থেকে অনুমান করে, "
+"আপনার শরীর ভেতর থেকে কত বয়সী দেখায়।"
+
+#: core/templates/core/science.html
+msgid ""
+"Internal age was built and tested on US adults aged 50 to 84. It has not yet"
+" been checked in Indian adults or in people under 50."
+msgstr ""
+"অভ্যন্তরীণ বয়স তৈরি ও পরীক্ষা করা হয়েছে ৫০ থেকে ৮৪ বছরের মার্কিন "
+"প্রাপ্তবয়স্কদের উপর। ভারতীয় প্রাপ্তবয়স্ক বা ৫০-এর কম বয়সীদের মধ্যে এটি "
+"এখনও যাচাই হয়নি।"
+
+#: core/templates/core/science.html
+msgid "Larger red cells go with older internal age."
+msgstr "লোহিতকণিকা বড় হলে অভ্যন্তরীণ বয়স বেশি দেখায়।"
+
+#: core/templates/core/science.html
+msgid ""
+"M is the 10-year mortality score worked out from the markers and age. This "
+"simplifies to calendar age plus a weighted sum of the markers, which is why "
+"each marker's effect in years can be shown exactly."
+msgstr ""
+"M হলো মার্কার আর বয়স থেকে হিসাব করা ১০ বছরের মৃত্যুঝুঁকির স্কোর। এটি সরল "
+"করলে দাঁড়ায় ক্যালেন্ডারের বয়স আর মার্কারগুলির ওজনযুক্ত যোগফল, তাই প্রতিটি"
+" মার্কারের প্রভাব বছরে ঠিকঠাক দেখানো যায়।"
+
+#: core/templates/core/science.html
+msgid "More low-level inflammation goes with older internal age."
+msgstr "মৃদু প্রদাহ বেশি হলে অভ্যন্তরীণ বয়স বেশি দেখায়।"
+
+#: core/templates/core/science.html
+msgid "More variation in red cell size goes with older internal age."
+msgstr "লোহিতকণিকার আকারে বেশি তারতম্য থাকলে অভ্যন্তরীণ বয়স বেশি দেখায়।"
+
+#: core/templates/core/science.html
+msgid "Non-HDL = total cholesterol − HDL"
+msgstr "নন-HDL = মোট কোলেস্টেরল − HDL"
+
+#: core/templates/core/science.html
+msgid "On this page"
+msgstr "এই পাতায়"
+
+#: core/templates/core/science.html
+msgid ""
+"On your Result page, each marker shows how many years it adds or removes, "
+"compared with a typical healthy adult of your age. The markers that matter "
+"most in the score are:"
+msgstr ""
+"আপনার ফলাফলের পাতায় প্রতিটি মার্কার দেখায়, আপনার বয়সের একজন সাধারণ সুস্থ "
+"প্রাপ্তবয়স্কের তুলনায় সেটি কত বছর যোগ বা বিয়োগ করে। স্কোরে সবচেয়ে বেশি "
+"গুরুত্বপূর্ণ মার্কারগুলি হলো:"
+
+#: core/templates/core/science.html
+msgid ""
+"Once you have 3 full tests spread over at least a year, VitalAge draws a "
+"line through your internal ages and reports its slope. This shows your own "
+"trend, but it has not yet been checked against repeat DNA tests."
+msgstr ""
+"অন্তত এক বছর জুড়ে ৩টি পূর্ণ পরীক্ষা হলে VitalAge আপনার অভ্যন্তরীণ বয়সগুলির"
+" মধ্য দিয়ে একটি রেখা টানে আর তার ঢাল জানায়। এটি আপনার নিজের প্রবণতা "
+"দেখায়, তবে বারবার DNA পরীক্ষার সঙ্গে এটি এখনও যাচাই হয়নি।"
+
+#: core/templates/core/science.html
+msgid "Open the calculators"
+msgstr "ক্যালকুলেটর খুলুন"
+
+#: core/templates/core/science.html
+msgid "Pace estimate"
+msgstr "গতির অনুমান"
+
+#: core/templates/core/science.html
+msgid "Pace from repeat tests"
+msgstr "বারবার পরীক্ষা থেকে গতি"
+
+#: core/templates/core/science.html
+msgid "Pace of aging"
+msgstr "বার্ধক্যের গতি"
+
+#: core/templates/core/science.html
+msgid ""
+"Pace says how many years your body ages per calendar year. 1.0 is average."
+msgstr ""
+"গতি বলে, ক্যালেন্ডারের প্রতি বছরে আপনার শরীরের বয়স কত বছর বাড়ে। ১.০ হলো "
+"গড়।"
+
+#: core/templates/core/science.html
+msgid ""
+"Part of this pattern is the blood signature of smoking, which the DNA clock "
+"also picks up. That effect is real and can change when someone stops "
+"smoking."
+msgstr ""
+"এই ধরনের কিছুটা হলো ধূমপানের রক্তে রেখে যাওয়া চিহ্ন, যা DNA ঘড়িও ধরে। এই "
+"প্রভাব সত্যি, আর ধূমপান ছাড়লে তা বদলাতে পারে।"
+
+#: core/templates/core/science.html
+msgid "PhenoAge"
+msgstr "PhenoAge"
+
+#: core/templates/core/science.html
+msgid ""
+"PhenoAge is the published method our score is compared with (Levine and "
+"colleagues, 2018). It uses the same 9 markers and age, but it was built to "
+"predict the risk of death within 10 years, not DNA aging. We show it as a "
+"reference so you can compare with other tools that use it."
+msgstr ""
+"PhenoAge হলো সেই প্রকাশিত পদ্ধতি, যার সঙ্গে আমাদের স্কোর তুলনা করা হয় "
+"(লেভিন ও সহকর্মীরা, ২০১৮)। এটিও একই ৯টি মার্কার আর বয়স ব্যবহার করে, তবে এটি"
+" তৈরি হয়েছিল ১০ বছরের মধ্যে মৃত্যুঝুঁকি অনুমানের জন্য, DNA-র বার্ধক্যের "
+"জন্য নয়। এটি ব্যবহার করে এমন অন্য টুলের সঙ্গে তুলনা করতে আমরা এটি সূত্র "
+"হিসেবে দেখাই।"
+
+#: core/templates/core/science.html
+msgid "References"
+msgstr "তথ্যসূত্র"
+
+#: core/templates/core/science.html
+msgid "TG/HDL = triglycerides ÷ HDL"
+msgstr "TG/HDL = ট্রাইগ্লিসারাইড ÷ HDL"
+
+#: core/templates/core/science.html
+msgid ""
+"The blood part is the tested part, so it always counts most. The weights "
+"will be refitted on pilot data from people who have a blood panel, band data"
+" and a DNA test. Any change becomes a new version, so your history stays "
+"comparable."
+msgstr ""
+"রক্তের অংশটি পরীক্ষিত, তাই সেটিই সবসময় বেশি গুরুত্ব পায়। যাঁদের রক্ত "
+"পরীক্ষা, ব্যান্ডের তথ্য আর DNA পরীক্ষা আছে, তাঁদের পাইলট তথ্য দিয়ে ওজনগুলি "
+"নতুন করে ঠিক করা হবে। যেকোনো বদল নতুন সংস্করণ হবে, তাই আপনার ইতিহাসের তুলনা "
+"ঠিক থাকবে।"
+
+#: core/templates/core/science.html
+msgid ""
+"The calculators use well-known published formulas. Each one turns lab values"
+" into a number and a band. The bands are the cut-offs doctors commonly use, "
+"not a diagnosis."
+msgstr ""
+"ক্যালকুলেটরগুলি সুপরিচিত প্রকাশিত সূত্র ব্যবহার করে। প্রতিটি ল্যাবের মানকে "
+"একটি সংখ্যা আর একটি ভাগে বদলায়। ভাগগুলি ডাক্তারদের সাধারণত ব্যবহার করা "
+"সীমা, রোগ নির্ণয় নয়।"
+
+#: core/templates/core/science.html
+msgid "The formula"
+msgstr "সূত্র"
+
+#: core/templates/core/science.html
+msgid ""
+"The numbers are correlations on the test group (1.0 would be a perfect "
+"match). A match of 0.49 means the blood score explains about a quarter of "
+"the difference in DNA aging between people of the same age. It is a useful "
+"marker of internal aging, not a replacement for a DNA test."
+msgstr ""
+"সংখ্যাগুলি পরীক্ষার দলে সম্পর্কের মাপ (১.০ মানে পুরোপুরি মিল)। ০.৪৯ মিল "
+"মানে, একই বয়সের মানুষের মধ্যে DNA-র বার্ধক্যের পার্থক্যের প্রায় এক-"
+"চতুর্থাংশ রক্তের স্কোর ব্যাখ্যা করে। এটি অভ্যন্তরীণ বার্ধক্যের একটি কাজের "
+"মাপ, DNA পরীক্ষার বিকল্প নয়।"
+
+#: core/templates/core/science.html
+msgid "The science"
+msgstr "বিজ্ঞান"
+
+#: core/templates/core/science.html
+msgid "The science behind VitalAge"
+msgstr "VitalAge-এর পেছনের বিজ্ঞান"
+
+#: core/templates/core/science.html
+msgid "These have smaller effects."
+msgstr "এগুলির প্রভাব কম।"
+
+#: core/templates/core/science.html
+msgid ""
+"These studies overlap, because fit people also walk more and have a lower "
+"resting heart rate, so the total is capped at 5 years either way. Fitness "
+"Age is a literature-based estimate, not a tested aging clock."
+msgstr ""
+"এই গবেষণাগুলি একে অপরের সঙ্গে মেলে, কারণ ফিট মানুষ বেশি হাঁটেন আর তাঁদের "
+"বিশ্রামের হৃদস্পন্দন কম, তাই মোট প্রভাব যেকোনো দিকে ৫ বছরে সীমিত। ফিটনেস "
+"বয়স প্রকাশিত গবেষণা থেকে করা অনুমান, পরীক্ষিত বার্ধক্যের ঘড়ি নয়।"
+
+#: core/templates/core/science.html
+msgid "They do not diagnose, treat or rule out any disease."
+msgstr "এগুলি কোনো রোগ নির্ণয়, চিকিৎসা বা বাদ দেয় না।"
+
+#: core/templates/core/science.html
+msgid ""
+"VitalAge = internal age + half the gap between Fitness Age and calendar age,"
+" capped at 3 years"
+msgstr ""
+"VitalAge = অভ্যন্তরীণ বয়স + ফিটনেস বয়স আর ক্যালেন্ডারের বয়সের পার্থক্যের "
+"অর্ধেক, সর্বোচ্চ ৩ বছর"
+
+#: core/templates/core/science.html
+msgid ""
+"We built it from US national health survey data (NHANES 1999 to 2002). About"
+" 2,400 adults aged 50 to 84 had both routine blood tests and DNA methylation"
+" tests, a leading lab measure of biological aging. We trained a blood score "
+"to predict the DNA clock called GrimAge2, using 1,672 people, and tested it "
+"once on 716 people it had never seen."
+msgstr ""
+"আমরা এটি তৈরি করেছি মার্কিন জাতীয় স্বাস্থ্য সমীক্ষার তথ্য থেকে (NHANES ১৯৯৯"
+" থেকে ২০০২)। ৫০ থেকে ৮৪ বছরের প্রায় ২,৪০০ প্রাপ্তবয়স্কের সাধারণ রক্ত "
+"পরীক্ষা আর DNA মিথাইলেশন পরীক্ষা, দুটোই ছিল। DNA মিথাইলেশন জৈবিক বার্ধক্য "
+"মাপার একটি প্রধান ল্যাব পদ্ধতি। ১,৬৭২ জনের তথ্য দিয়ে আমরা GrimAge2 নামের "
+"DNA ঘড়ির পূর্বাভাস দিতে একটি রক্তের স্কোর শিখিয়েছি, আর আগে কখনো না দেখা "
+"৭১৬ জনের উপর একবার পরীক্ষা করেছি।"
+
+#: core/templates/core/science.html
+msgid "What moves your internal age"
+msgstr "আপনার অভ্যন্তরীণ বয়স কীসে বদলায়"
+
+#: core/templates/core/science.html
+msgid "What these numbers cannot tell you"
+msgstr "এই সংখ্যাগুলি যা বলতে পারে না"
+
+#: core/templates/core/science.html
+msgid ""
+"With the WHO cut-offs for Asian adults: 23 raised risk, 27.5 high risk."
+msgstr ""
+"এশীয় প্রাপ্তবয়স্কদের জন্য WHO-র সীমা ধরে: ২৩ থেকে ঝুঁকি বেশি, ২৭.৫ থেকে "
+"উচ্চ ঝুঁকি।"
+
+#: core/templates/core/science.html
+msgid "age"
+msgstr "বয়স"
+
+#: core/templates/core/science.html
+msgid "age × AST ÷ (platelets × √ALT)"
+msgstr "বয়স × AST ÷ (প্লেটলেট × √ALT)"
+
+#: core/templates/core/science.html
+msgid "fasting insulin × fasting glucose (mg/dL) ÷ 405"
+msgstr "খালি পেটে ইনসুলিন × খালি পেটে গ্লুকোজ (mg/dL) ÷ ৪০৫"
+
+#: core/templates/core/science.html
+msgid "lymphocytes"
+msgstr "লিম্ফোসাইট"
+
+#: core/templates/core/science.html
+msgid "match with DNA age"
+msgstr "DNA বয়সের সঙ্গে মিল"
+
+#: core/templates/core/science.html
+msgid "waist ÷ height"
+msgstr "কোমর ÷ উচ্চতা"
+
+#: core/templates/core/science.html
+msgid "weight (kg) ÷ height (m)²"
+msgstr "ওজন (kg) ÷ উচ্চতা (m)²"
+
+#: core/templates/core/science.html
+msgid "women"
+msgstr "মহিলা"
+
+#: core/templates/core/science.html
+msgid ""
+"κ is 0.7 for women and 0.9 for men; α is −0.241 for women and −0.302 for "
+"men. The 2021 CKD-EPI equation, which has no race term."
+msgstr ""
+"κ মহিলাদের জন্য ০.৭ আর পুরুষদের জন্য ০.৯; α মহিলাদের জন্য −০.২৪১ আর পুরুষদের"
+" জন্য −০.৩০২। এটি ২০২১ সালের CKD-EPI সমীকরণ, যাতে জাতিগত কোনো অংশ নেই।"

@@ -267,7 +267,7 @@ class TranslationTests(TestCase):
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "core/templates/core" / name for name in
                      ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html",
-                      "calculators.html")]:
+                      "calculators.html", "science.html")]:
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "identity/forms.py"]:
             found |= set(re.findall(r'_\("([^"]+)"\)', path.read_text()))

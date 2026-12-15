@@ -252,3 +252,13 @@ details.more + details.more { border-top: 1px solid var(--line); padding-top: 10
 .sources { padding-left: 18px; margin: 0; }
 .sources li + li { margin-top: 6px; }
 a.calc-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 4px; }
+
+/* Science page */
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.formula { font: 500 14px/22px var(--font-data); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; display: block; overflow-x: auto; color: var(--ink); }
+.marker-list { padding-left: 18px; margin: 0; display: grid; gap: 8px; }
+.marker-list strong { display: block; color: var(--ink); }
+.calc-defs { margin: 0; }
+.calc-defs dt { font-weight: 600; margin-top: 14px; }
+.calc-defs dt:first-child { margin-top: 0; }
+.calc-defs dd { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); display: grid; gap: 6px; }
