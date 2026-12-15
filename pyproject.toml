@@ -1,0 +1,19 @@
+# Makes the science code (the phenoage/ folder) installable with pip,
+# so hosts that only ship the app/ folder (like Vercel) can still import it.
+# Vercel installs it through app/pyproject.toml.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phenoage"
+version = "0.1.0"
+description = "VitalAge science code: PhenoAge from Indian blood reports, plus band Fitness Age"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[tool.setuptools]
+packages = ["phenoage"]
+
+[tool.setuptools.package-data]
+phenoage = ["internal_age_params.json"]

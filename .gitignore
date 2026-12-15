@@ -6,3 +6,7 @@ research/data/
 .venv-research/
 app/db.sqlite3
 app/staticfiles/
+
+# made when the phenoage package is installed with pip
+build/
+*.egg-info/
