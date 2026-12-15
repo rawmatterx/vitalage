@@ -109,6 +109,14 @@ class SignInTests(TestCase):
         self.assertTrue(SignInCode.verify(self.account, code))
         self.assertFalse(SignInCode.verify(self.account, code))
 
+    def test_mail_failure_shows_a_message_not_an_error_page(self):
+        from unittest import mock
+        with mock.patch("identity.views.send_code", side_effect=TimeoutError("no mail server")):
+            response = self.client.post(reverse("signin"), {"email": "p@example.com"})
+        self.assertEqual(response.status_code, 503)
+        self.assertContains(response, "could not send the email", status_code=503)
+        self.assertIsNone(self.client.session.get("signin_account"))
+
     def test_new_email_signs_up(self):
         """Open sign-up: a new email gets an account and a code, then Setup."""
         known = self.ask_for_code("p@example.com")

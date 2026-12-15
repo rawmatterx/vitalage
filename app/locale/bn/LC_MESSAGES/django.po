@@ -845,3 +845,7 @@ msgid "%(n)s DNA result"
 msgid_plural "%(n)s DNA results"
 msgstr[0] "%(n)sটি ডিএনএ ফলাফল"
 msgstr[1] "%(n)sটি ডিএনএ ফলাফল"
+
+msgid ""
+"We could not send the email just now. Please try again in a few minutes."
+msgstr "এখন ইমেল পাঠানো গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
