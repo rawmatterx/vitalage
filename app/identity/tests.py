@@ -109,6 +109,14 @@ class SignInTests(TestCase):
         self.assertTrue(SignInCode.verify(self.account, code))
         self.assertFalse(SignInCode.verify(self.account, code))
 
+    def test_mail_failure_shows_a_message_not_an_error_page(self):
+        from unittest import mock
+        with mock.patch("identity.views.send_code", side_effect=TimeoutError("no mail server")):
+            response = self.client.post(reverse("signin"), {"email": "p@example.com"})
+        self.assertEqual(response.status_code, 503)
+        self.assertContains(response, "could not send the email", status_code=503)
+        self.assertIsNone(self.client.session.get("signin_account"))
+
     def test_new_email_signs_up(self):
         """Open sign-up: a new email gets an account and a code, then Setup."""
         known = self.ask_for_code("p@example.com")
@@ -257,7 +265,8 @@ class TranslationTests(TestCase):
         found = set()
         for path in app.glob("identity/templates/**/*.html"):
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
-        for path in [app / "core/templates/core/base.html", app / "core/templates/core/home.html"]:
+        for path in [app / "core/templates/core" / name for name in
+                     ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html")]:
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "identity/forms.py"]:
             found |= set(re.findall(r'_\("([^"]+)"\)', path.read_text()))
@@ -303,6 +312,12 @@ class MyDataTests(TestCase):
         self.assertContains(response, "2 blood tests")
         self.assertContains(response, "1 band month")
         self.assertContains(response, "1 DNA result")
+
+    def test_page_shows_sex_and_smoking_in_words(self):
+        response = self.client.get(reverse("my_data"))
+        participant = Participant.objects.get(pk=self.pid)
+        from .forms import SMOKING_CHOICES
+        self.assertContains(response, str(dict(SMOKING_CHOICES)[participant.smoking]))
 
     def test_download_has_real_dates_and_values(self):
         response = self.client.get(reverse("download_my_data"))

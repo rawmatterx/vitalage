@@ -392,6 +392,34 @@ class DashboardTests(ParticipantTestCase):
         self.assertEqual(next_step(self.account), "my_dashboard")
 
 
+class MetricValueTests(TestCase):
+    def test_steps_are_whole_numbers(self):
+        from .templatetags.vitalage import metric_value
+        self.assertEqual(metric_value(8266.5, "steps"), "8,266")
+        self.assertEqual(metric_value(61.5, "resting_hr"), "61.5")
+
+
+class InfoPageTests(TestCase):
+    """FAQ, medical disclaimer and plans: open to anyone, linked from every page."""
+
+    def test_pages_open_without_signing_in(self):
+        for name, text in (("faq", "What is internal age?"), ("disclaimer", "not a medical device"),
+                           ("plans", "Free while in beta")):
+            self.assertContains(self.client.get(reverse(name)), text)
+
+    def test_plans_take_no_payment(self):
+        response = self.client.get(reverse("plans"))
+        self.assertContains(response, "no payment is taken")
+        self.assertContains(response, "disabled")
+
+    def test_every_page_links_to_the_disclaimer(self):
+        self.assertContains(self.client.get(reverse("signin")), reverse("disclaimer"))
+
+    def test_bengali_faq(self):
+        self.client.cookies["django_language"] = "bn"
+        self.assertContains(self.client.get(reverse("faq")), "প্রশ্ন ও উত্তর")
+
+
 class TrendChartTests(TestCase):
     def test_points_stay_inside_the_chart(self):
         from datetime import date

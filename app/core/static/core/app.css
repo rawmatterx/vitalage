@@ -56,6 +56,8 @@ p { margin: 0; }
 .lead { color: var(--ink-2); }
 .eyebrow, .steps, .k { font: 500 11px/14px var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .eyebrow.accent { color: var(--accent); }
+/* Spaced capitals suit English; spacing breaks Bengali letters apart. */
+:lang(bn) .eyebrow, :lang(bn) .steps, :lang(bn) .k { letter-spacing: 0; text-transform: none; font-family: var(--font-body); }
 .small, .note { font-size: 14px; line-height: 20px; color: var(--ink-2); }
 .note.muted, .muted { color: var(--muted); }
 .big { font: 600 56px/60px var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -72,7 +74,6 @@ p { margin: 0; }
 .card.hero-card { background: var(--accent); color: var(--on-accent); border: 0; gap: 8px; }
 .card.hero-card .k, .card.hero-card .small { color: var(--on-accent); opacity: 0.85; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.card .list { margin: 0 -20px; }
 
 /* Metrics */
 .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -208,6 +209,15 @@ ul.plain, ol.plain { margin: 0; padding-left: 20px; color: var(--ink-2); }
 ul.plain li, ol.plain li { margin-bottom: 6px; }
 .prose p + p { margin-top: 12px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Links to FAQ, disclaimer, plans and terms at the end of every page. */
+.sitefoot { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+.sitefoot a { color: var(--muted); text-decoration: none; }
+.sitefoot a:hover { color: var(--accent); text-decoration: underline; }
+/* Plans after the beta */
+.card.plan .plain { margin-top: 4px; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+details.more + details.more { border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---- AI report guide (core/_advisor.html) ---- */
 .card.advisor { border-color: var(--accent-soft); background: linear-gradient(180deg, var(--accent-soft) 0, var(--surface) 96px); gap: 12px; }

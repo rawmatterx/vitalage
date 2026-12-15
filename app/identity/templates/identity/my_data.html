@@ -6,7 +6,7 @@
   <section class="card" style="gap:6px">
     <p class="k">{% translate "Signed in as" %}</p>
     <p style="font-weight:600">{{ user.email }}</p>
-    {% if link %}<p class="small muted">{% blocktranslate with born=link.birth_date|date:"j M Y" %}Born {{ born }}{% endblocktranslate %}{% if participant %} · {{ participant.get_sex_display }} · {{ participant.get_smoking_display }}{% endif %}</p>{% endif %}
+    {% if link %}<p class="small muted">{% blocktranslate with born=link.birth_date|date:"j M Y" %}Born {{ born }}{% endblocktranslate %}{% if participant %} · {{ sex_label }} · {{ smoking_label }}{% endif %}</p>{% endif %}
     <form action="{% url 'signout' %}" method="post" style="margin-top:8px">{% csrf_token %}<button class="btn secondary inline" type="submit">{% translate "Sign out" %}</button></form>
   </section>
 
@@ -14,6 +14,9 @@
   <section class="card" style="padding:6px 0">
     <div class="list">
       <a class="item" href="{% url 'dna' %}"><span>{% translate "DNA test result" %}</span><span class="small muted">{% blocktranslate count n=dna %}{{ n }} saved{% plural %}{{ n }} saved{% endblocktranslate %} ›</span></a>
+      <a class="item" href="{% url 'faq' %}"><span>{% translate "Questions and answers" %}</span><span class="small muted">›</span></a>
+      <a class="item" href="{% url 'plans' %}"><span>{% translate "Plans after the beta" %}</span><span class="small muted">›</span></a>
+      <a class="item" href="{% url 'disclaimer' %}"><span>{% translate "Medical disclaimer" %}</span><span class="small muted">›</span></a>
       <a class="item" href="{% url 'terms' %}"><span>{% translate "Terms and privacy" %}</span><span class="small muted">›</span></a>
     </div>
   </section>

@@ -1,4 +1,5 @@
-{# The AI report guide's card on the Result page. See core/advisor.py. #}
+{# The AI report guide's card on the Result page (core/advisor.py). Shows nothing unless the guide is switched on. #}
+{% if advisor_on %}
 <section class="card advisor" aria-labelledby="h-advisor">
   <div class="advisor-head">
     <span class="advisor-mark" aria-hidden="true">✦</span>
@@ -44,3 +45,4 @@
     <a class="btn secondary" href="{% url 'advisor_consent' %}?report={{ test.pk }}">Turn on {{ advisor_name }}</a>
   {% endif %}
 </section>
+{% endif %}

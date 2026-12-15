@@ -186,14 +186,19 @@ with everyday steps and questions for the doctor. All of it is in
 
 ## Sending real emails
 
-The email service is not decided yet. As a **guess**, `render.yaml` points at
-[Brevo](https://www.brevo.com/)'s free plan (about 300 emails a day, which is
-plenty for a pilot; check their pricing page). To use it: make a Brevo account,
-verify the sender address, open **SMTP & API** to get the SMTP login and key,
-and paste them into `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and
-`DEFAULT_FROM_EMAIL` in the Render dashboard. Any other service with SMTP
-works the same way: change `EMAIL_HOST` too. Until these are filled in, the
-server writes emails to its log instead of sending them.
+Sign-in codes are sent with [Resend](https://resend.com/) over SMTP:
+
+- `EMAIL_HOST`: `smtp.resend.com`
+- `EMAIL_PORT`: `2587` (Render's free plan blocks outgoing ports 25, 465 and
+  587, so the usual 587 hangs there)
+- `EMAIL_HOST_USER`: `resend`
+- `EMAIL_HOST_PASSWORD`: your Resend API key
+- `DEFAULT_FROM_EMAIL`: like `VitalAge <no-reply@yourdomain.in>`. Resend only
+  sends to other people from a domain you have verified in Resend.
+
+Type the API key into the Render or Vercel dashboard yourself. With
+`EMAIL_HOST` unset, emails are printed in the server log instead. If sending
+fails, the sign-in page says so and asks the person to try again later.
 
 ## 12-month reminder emails
 

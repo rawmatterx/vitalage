@@ -60,6 +60,21 @@ def home(request):
     return render(request, "core/home.html", {"example": example_result(), "version": VERSION})
 
 
+def faq(request):
+    """Questions and answers, open to anyone."""
+    return render(request, "core/faq.html")
+
+
+def disclaimer(request):
+    """The medical disclaimer, open to anyone."""
+    return render(request, "core/disclaimer.html")
+
+
+def plans(request):
+    """Plans after the beta: information only, nothing can be bought."""
+    return render(request, "core/plans.html")
+
+
 @participant_required
 def my_dashboard(request):
     """Home for a signed-in customer: latest result, trend and the next step."""
