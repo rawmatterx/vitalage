@@ -161,7 +161,6 @@ before relying on them.
 
 | `ADVISOR_PROVIDER` | not set (guide off) | `vertex` or `gemini` to turn on the AI report guide (see below) |
 | `GEMINI_API_KEY` | not set | the Google key for the guide. **Only in the host's settings, never in the code** |
-| `GOOGLE_CLOUD_PROJECT` | not set | your Google Cloud project ID (`vertex` only) |
 | `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.5-flash`), explanations per person per day (default 10) |
 
 ## The AI report guide

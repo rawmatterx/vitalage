@@ -23,7 +23,7 @@ Settings (environment variables, all optional; the guide is off by default)
     GEMINI_API_KEY     the key (gemini and vertex)
     GEMINI_MODEL       default "gemini-3.5-flash"; "gemini-3.1-flash-lite" is ~6x cheaper
     ADVISOR_THINKING   Gemini thinking level, default "low"; empty to leave it to Google
-    GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_LOCATION   vertex only (location default "global")
+    GOOGLE_CLOUD_LOCATION   vertex only (default "global")
     ADVISOR_LOCAL_URL, ADVISOR_LOCAL_MODEL        local only (model default "medgemma")
     ADVISOR_DAILY_LIMIT  new explanations per person per 24 hours (default 10)
     ADVISOR_TIMEOUT      seconds to wait for the model (default 45)
@@ -273,12 +273,10 @@ def _post_json(url, body, headers):
 def gemini_url():
     model = model_name()
     if provider() == "vertex":
-        project = os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
+        # Gemini on Google Cloud (Vertex AI) with a Google Cloud API key: the key
+        # already says which project pays, so the address needs no project.
         location = os.environ.get("GOOGLE_CLOUD_LOCATION", "").strip() or "global"
         host = "aiplatform.googleapis.com" if location == "global" else "%s-aiplatform.googleapis.com" % location
-        if project:
-            return ("https://%s/v1/projects/%s/locations/%s/publishers/google/models/%s:generateContent"
-                    % (host, project, location, model))
         return "https://%s/v1/publishers/google/models/%s:generateContent" % (host, model)
     return "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
 

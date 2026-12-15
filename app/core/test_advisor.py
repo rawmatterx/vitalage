@@ -231,11 +231,10 @@ class GeminiTests(TestCase):
 
     def test_vertex(self):
         request, _, _ = self.call({"ADVISOR_PROVIDER": "vertex", "GEMINI_API_KEY": "k",
-                                   "GOOGLE_CLOUD_PROJECT": "vitalage-ai", "GOOGLE_CLOUD_LOCATION": "",
-                                   "GEMINI_MODEL": "gemini-3.1-flash-lite"})
-        self.assertEqual(request.full_url, "https://aiplatform.googleapis.com/v1/projects/vitalage-ai/"
-                                           "locations/global/publishers/google/models/"
-                                           "gemini-3.1-flash-lite:generateContent")
+                                   "GOOGLE_CLOUD_LOCATION": "", "GEMINI_MODEL": "gemini-3.1-flash-lite"})
+        self.assertEqual(request.full_url, "https://aiplatform.googleapis.com/v1/publishers/google/"
+                                           "models/gemini-3.1-flash-lite:generateContent")
+        self.assertEqual(request.get_header("X-goog-api-key"), "k")
 
     def test_no_key_is_a_friendly_error(self):
         with mock.patch.dict("os.environ", {"ADVISOR_PROVIDER": "gemini", "GEMINI_API_KEY": ""}):
