@@ -1,6 +1,6 @@
 # Makes the science code (the phenoage/ folder) installable with pip,
 # so hosts that only ship the app/ folder (like Vercel) can still import it.
-# app/requirements.txt installs it with the line "./" .
+# Vercel installs it through app/pyproject.toml.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

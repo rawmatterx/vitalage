@@ -1,0 +1,22 @@
+# Used by Vercel only. Render keeps installing from requirements.txt.
+# Keep the two package lists the same when you add or change a package.
+#
+# Vercel ships only this app/ folder, so the science code next to it
+# (the phenoage/ folder) is installed as a package from the repo root.
+[project]
+name = "vitalage-app"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "whitenoise>=6.7,<7",
+    "dj-database-url>=2.2,<3",
+    "gunicorn>=23,<24",
+    "psycopg[binary]>=3.2,<4",
+    "cryptography>=43,<47",
+    "reportlab>=4.4,<6",
+    "phenoage",
+]
+
+[tool.uv.sources]
+phenoage = { path = "../", editable = false }
