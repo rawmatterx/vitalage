@@ -846,6 +846,303 @@ msgid_plural "%(n)s DNA results"
 msgstr[0] "%(n)sটি ডিএনএ ফলাফল"
 msgstr[1] "%(n)sটি ডিএনএ ফলাফল"
 
+msgid "Questions and answers"
+msgstr "প্রশ্ন ও উত্তর"
+
+msgid "FAQ"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "About your result"
+msgstr "আপনার ফলাফল সম্পর্কে"
+
+msgid "What is internal age?"
+msgstr "অভ্যন্তরীণ বয়স কী?"
+
+msgid ""
+"Internal age is an estimate of how old your body looks from a routine blood "
+"test, compared with people of different ages. If it is lower than your "
+"calendar age, your blood looks younger than average for your age."
+msgstr ""
+"অভ্যন্তরীণ বয়স হল একটি সাধারণ রক্ত পরীক্ষা থেকে আপনার শরীর কত বয়সী দেখায় "
+"তার একটি অনুমান, বিভিন্ন বয়সের মানুষের সঙ্গে তুলনা করে। এটি আপনার "
+"ক্যালেন্ডার বয়সের চেয়ে কম হলে, আপনার রক্ত আপনার বয়সের গড়ের চেয়ে কম "
+"বয়সী দেখায়।"
+
+msgid "How is it worked out?"
+msgstr "এটি কীভাবে হিসাব করা হয়?"
+
+msgid ""
+"VitalAge uses PhenoAge, a published method (Levine and colleagues, 2018) "
+"built from 9 blood markers and age, using health data from US adults. Each "
+"marker adds or removes a little, and the Result screen shows which ones move"
+" your number most."
+msgstr ""
+"VitalAge ব্যবহার করে PhenoAge, একটি প্রকাশিত পদ্ধতি (Levine ও সহকর্মীরা, "
+"2018), যা 9টি রক্তের মার্কার ও বয়স দিয়ে তৈরি, মার্কিন প্রাপ্তবয়স্কদের "
+"স্বাস্থ্য-তথ্য থেকে। প্রতিটি মার্কার কিছুটা যোগ বা বিয়োগ করে, এবং ফলাফল "
+"পাতায় দেখা যায় কোনগুলি আপনার সংখ্যাকে সবচেয়ে বেশি সরায়।"
+
+msgid "Which blood tests do I need?"
+msgstr "কোন রক্ত পরীক্ষাগুলি লাগবে?"
+
+msgid ""
+"Albumin, creatinine, fasting glucose, CRP (best as hs-CRP), lymphocytes, "
+"MCV, RDW, ALP and total WBC count. Most of these come from a complete blood "
+"count, a liver function test and a kidney function test, plus fasting "
+"glucose and hs-CRP. You can leave up to 3 empty and get a range instead of "
+"one number."
+msgstr ""
+"অ্যালবুমিন, ক্রিয়েটিনিন, খালি পেটে গ্লুকোজ, CRP (hs-CRP হলে ভালো), "
+"লিম্ফোসাইট, MCV, RDW, ALP এবং মোট WBC সংখ্যা। এগুলির বেশিরভাগ আসে কমপ্লিট "
+"ব্লাড কাউন্ট, লিভার ফাংশন টেস্ট ও কিডনি ফাংশন টেস্ট থেকে, সঙ্গে খালি পেটে "
+"গ্লুকোজ ও hs-CRP। 3টি পর্যন্ত খালি রাখতে পারেন, তখন একটি সংখ্যার বদলে একটি "
+"পরিসর পাবেন।"
+
+msgid "Why should the test be fasting?"
+msgstr "পরীক্ষাটি খালি পেটে কেন করা উচিত?"
+
+msgid ""
+"Glucose rises after a meal. A non-fasting glucose makes internal age look "
+"older than it is, so a fasting test gives a fairer result."
+msgstr ""
+"খাবারের পরে গ্লুকোজ বাড়ে। খালি পেটে না করা গ্লুকোজ অভ্যন্তরীণ বয়সকে আসলের "
+"চেয়ে বেশি দেখায়, তাই খালি পেটের পরীক্ষা বেশি ন্যায্য ফলাফল দেয়।"
+
+msgid "Why can my result change a lot between tests?"
+msgstr "দুটি পরীক্ষার মধ্যে ফলাফল অনেকটা বদলাতে পারে কেন?"
+
+msgid ""
+"A cold, an infection or a hard workout can raise CRP and white cells for a "
+"few days. Different labs also measure a little differently. That is why pace"
+" of aging needs 3 full tests over at least a year."
+msgstr ""
+"সর্দি, সংক্রমণ বা কঠিন ব্যায়াম কয়েক দিনের জন্য CRP ও শ্বেতকণিকা বাড়াতে "
+"পারে। আলাদা ল্যাবও একটু আলাদাভাবে মাপে। সেই কারণে বার্ধক্যের গতির জন্য অন্তত"
+" এক বছর ধরে 3টি সম্পূর্ণ পরীক্ষা লাগে।"
+
+msgid "What are VitalAge and Fitness Age?"
+msgstr "VitalAge ও ফিটনেস বয়স কী?"
+
+msgid ""
+"Fitness Age comes from your fitness band: resting heart rate, steps, sleep "
+"and VO2max. VitalAge (beta) combines your blood internal age with Fitness "
+"Age when you add band data for the month of your blood test."
+msgstr ""
+"ফিটনেস বয়স আসে আপনার ফিটনেস ব্যান্ড থেকে: বিশ্রামের হৃৎস্পন্দন, পদক্ষেপ, "
+"ঘুম ও VO2max। রক্ত পরীক্ষার মাসের ব্যান্ড তথ্য যোগ করলে VitalAge (বিটা) "
+"আপনার রক্তের অভ্যন্তরীণ বয়স ও ফিটনেস বয়স মিলিয়ে দেখায়।"
+
+msgid "Is it accurate for Indian adults?"
+msgstr "এটি কি ভারতীয় প্রাপ্তবয়স্কদের জন্য সঠিক?"
+
+msgid ""
+"Not proven yet. The method was built on US data and has not been validated "
+"in Indian adults. VitalAge is collecting de-identified results, with "
+"permission, to check this."
+msgstr ""
+"এখনও প্রমাণিত নয়। পদ্ধতিটি মার্কিন তথ্যে তৈরি এবং ভারতীয় প্রাপ্তবয়স্কদের "
+"মধ্যে যাচাই করা হয়নি। এটি যাচাই করতে VitalAge অনুমতি নিয়ে পরিচয়হীন ফলাফল "
+"সংগ্রহ করছে।"
+
+msgid "Health and safety"
+msgstr "স্বাস্থ্য ও নিরাপত্তা"
+
+msgid "Does VitalAge replace my doctor?"
+msgstr "VitalAge কি আমার ডাক্তারের বিকল্প?"
+
+msgid ""
+"No. VitalAge is for information and motivation. It does not diagnose, treat "
+"or rule out any disease. Talk to your doctor about any value or symptom that"
+" worries you."
+msgstr ""
+"না। VitalAge তথ্য ও অনুপ্রেরণার জন্য। এটি কোনো রোগ নির্ণয়, চিকিৎসা বা বাদ "
+"দেয় না। যে কোনো মান বা উপসর্গ নিয়ে চিন্তা হলে আপনার ডাক্তারের সঙ্গে কথা "
+"বলুন।"
+
+msgid "A value is marked high or low. What should I do?"
+msgstr "কোনো মান বেশি বা কম দেখাচ্ছে। কী করব?"
+
+msgid ""
+"High or low only means outside the usual lab range. Show the report to your "
+"doctor, who can judge it with your history and other tests."
+msgstr ""
+"বেশি বা কম মানে শুধু ল্যাবের সাধারণ সীমার বাইরে। রিপোর্টটি আপনার ডাক্তারকে "
+"দেখান, যিনি আপনার ইতিহাস ও অন্যান্য পরীক্ষার সঙ্গে মিলিয়ে বিচার করতে "
+"পারবেন।"
+
+msgid "Read the medical disclaimer"
+msgstr "চিকিৎসা-সংক্রান্ত দাবিত্যাগ পড়ুন"
+
+msgid "Is my lab report uploaded?"
+msgstr "আমার ল্যাব রিপোর্ট কি আপলোড হয়?"
+
+msgid ""
+"No. Your lab PDF is read on your phone and never uploaded. Only the values "
+"you check and confirm are saved."
+msgstr ""
+"না। আপনার ল্যাব PDF আপনার ফোনেই পড়া হয় এবং কখনও আপলোড হয় না। শুধু আপনি যে"
+" মানগুলি দেখে নিশ্চিত করেন সেগুলি সেভ হয়।"
+
+msgid "Who can see my data?"
+msgstr "আমার তথ্য কে দেখতে পায়?"
+
+msgid ""
+"You can. Your email and date of birth are kept encrypted, apart from your "
+"health data. If you choose to help research, results are shared without your"
+" name, email or birth date."
+msgstr ""
+"আপনি পান। আপনার ইমেল ও জন্মতারিখ এনক্রিপ্ট করে, স্বাস্থ্য-তথ্য থেকে আলাদা "
+"রাখা হয়। গবেষণায় সাহায্য করতে চাইলে, ফলাফল আপনার নাম, ইমেল বা জন্মতারিখ "
+"ছাড়া দেওয়া হয়।"
+
+msgid "Can I delete everything?"
+msgstr "আমি কি সব মুছে ফেলতে পারি?"
+
+msgid ""
+"Yes. Go to Account to download your data or delete your account. Deleting "
+"removes every test, band month and DNA result, and your email address."
+msgstr ""
+"হ্যাঁ। তথ্য ডাউনলোড করতে বা অ্যাকাউন্ট মুছতে অ্যাকাউন্ট পাতায় যান। মুছলে "
+"প্রতিটি পরীক্ষা, ব্যান্ডের মাস ও ডিএনএ ফলাফল এবং আপনার ইমেল ঠিকানা মুছে "
+"যায়।"
+
+msgid "Cost"
+msgstr "খরচ"
+
+msgid "Is VitalAge free?"
+msgstr "VitalAge কি বিনামূল্যে?"
+
+msgid ""
+"Yes, VitalAge is free during the beta and takes no payments. Paid plans may "
+"come after the beta, and we will tell you before anything changes."
+msgstr ""
+"হ্যাঁ, বিটা চলাকালীন VitalAge বিনামূল্যে এবং কোনো টাকা নেওয়া হয় না। বিটার "
+"পরে পেইড প্ল্যান আসতে পারে, এবং কিছু বদলানোর আগে আমরা আপনাকে জানাব।"
+
+msgid "See plans after the beta"
+msgstr "বিটার পরের প্ল্যান দেখুন"
+
+msgid "Medical disclaimer"
+msgstr "চিকিৎসা-সংক্রান্ত দাবিত্যাগ"
+
+msgid ""
+"VitalAge is for general information and motivation only. It is not a medical"
+" device and does not diagnose, treat, cure or prevent any disease."
+msgstr ""
+"VitalAge শুধু সাধারণ তথ্য ও অনুপ্রেরণার জন্য। এটি কোনো চিকিৎসা যন্ত্র নয় "
+"এবং কোনো রোগ নির্ণয়, চিকিৎসা, নিরাময় বা প্রতিরোধ করে না।"
+
+msgid ""
+"Internal age, pace of aging, Fitness Age and VitalAge are estimates from "
+"published research methods. They were built on US data and are not yet "
+"validated in Indian adults."
+msgstr ""
+"অভ্যন্তরীণ বয়স, বার্ধক্যের গতি, ফিটনেস বয়স ও VitalAge প্রকাশিত গবেষণা "
+"পদ্ধতি থেকে করা অনুমান। এগুলি মার্কিন তথ্যে তৈরি এবং এখনও ভারতীয় "
+"প্রাপ্তবয়স্কদের মধ্যে যাচাই করা হয়নি।"
+
+msgid ""
+"Results can be wrong if a value or unit is entered wrongly, if the lab "
+"method differs, or if you were ill or not fasting when the blood was taken."
+msgstr ""
+"কোনো মান বা একক ভুল লেখা হলে, ল্যাবের পদ্ধতি আলাদা হলে, অথবা রক্ত নেওয়ার "
+"সময় আপনি অসুস্থ ছিলেন বা খালি পেটে ছিলেন না এমন হলে ফলাফল ভুল হতে পারে।"
+
+msgid ""
+"Do not start, stop or change any medicine, diet or treatment because of a "
+"VitalAge result. Talk to a qualified doctor first."
+msgstr ""
+"VitalAge-এর ফলাফলের কারণে কোনো ওষুধ, খাদ্যাভ্যাস বা চিকিৎসা শুরু, বন্ধ বা "
+"বদল করবেন না। আগে একজন যোগ্য ডাক্তারের সঙ্গে কথা বলুন।"
+
+msgid ""
+"High or low flags only mean a value is outside the usual lab range. They are"
+" not a diagnosis."
+msgstr ""
+"বেশি বা কম চিহ্ন মানে শুধু মানটি ল্যাবের সাধারণ সীমার বাইরে। এগুলি রোগ "
+"নির্ণয় নয়।"
+
+msgid "VitalAge is meant for adults aged 18 and over."
+msgstr "VitalAge 18 বছর বা তার বেশি বয়সী প্রাপ্তবয়স্কদের জন্য।"
+
+msgid "In an emergency, do not use VitalAge."
+msgstr "জরুরি অবস্থায় VitalAge ব্যবহার করবেন না।"
+
+msgid "Call 112 or go to the nearest hospital."
+msgstr "112 নম্বরে ফোন করুন বা নিকটতম হাসপাতালে যান।"
+
+msgid "Plans after the beta"
+msgstr "বিটার পরের প্ল্যান"
+
+msgid "Coming after the beta"
+msgstr "বিটার পরে আসছে"
+
+msgid "Free while in beta"
+msgstr "বিটা চলাকালীন বিনামূল্যে"
+
+msgid ""
+"Everything in VitalAge is free during the beta, and no payment is taken. "
+"Plans and prices will be announced before the beta ends, and nothing changes"
+" for you until you choose a plan."
+msgstr ""
+"বিটা চলাকালীন VitalAge-এর সবকিছু বিনামূল্যে, এবং কোনো টাকা নেওয়া হয় না। "
+"বিটা শেষ হওয়ার আগে প্ল্যান ও দাম ঘোষণা করা হবে, এবং আপনি কোনো প্ল্যান বেছে "
+"না নেওয়া পর্যন্ত আপনার জন্য কিছু বদলাবে না।"
+
+msgid "Basic"
+msgstr "বেসিক"
+
+msgid "Free"
+msgstr "বিনামূল্যে"
+
+msgid "Internal age from your blood reports"
+msgstr "আপনার রক্তের রিপোর্ট থেকে অভ্যন্তরীণ বয়স"
+
+msgid "Trends over time"
+msgstr "সময়ের সঙ্গে প্রবণতা"
+
+msgid "Download or delete your data any time"
+msgstr "যে কোনো সময় তথ্য ডাউনলোড বা মুছে ফেলুন"
+
+msgid "Plus"
+msgstr "প্লাস"
+
+msgid "Price to be announced"
+msgstr "দাম পরে জানানো হবে"
+
+msgid "Everything in Basic"
+msgstr "বেসিকের সবকিছু"
+
+msgid "AI explanation of each report (coming soon)"
+msgstr "প্রতিটি রিপোর্টের AI ব্যাখ্যা (শীঘ্রই আসছে)"
+
+msgid "Fitness Age and VitalAge from your band"
+msgstr "আপনার ব্যান্ড থেকে ফিটনেস বয়স ও VitalAge"
+
+msgid "Reminders for your next test"
+msgstr "পরের পরীক্ষার জন্য রিমাইন্ডার"
+
+msgid "Family"
+msgstr "ফ্যামিলি"
+
+msgid "Everything in Plus"
+msgstr "প্লাসের সবকিছু"
+
+msgid "Up to 4 people in one family"
+msgstr "একটি পরিবারের 4 জন পর্যন্ত"
+
+msgid "Available after the beta"
+msgstr "বিটার পরে পাওয়া যাবে"
+
+msgid "Plans and features may change before launch."
+msgstr "চালু হওয়ার আগে প্ল্যান ও সুবিধা বদলাতে পারে।"
+
+msgid "Plans"
+msgstr "প্ল্যান"
+
+msgid "Everything is free during the beta, and no payment is taken."
+msgstr "বিটা চলাকালীন সবকিছু বিনামূল্যে, এবং কোনো টাকা নেওয়া হয় না।"
+
 msgid ""
 "We could not send the email just now. Please try again in a few minutes."
 msgstr "এখন ইমেল পাঠানো গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
