@@ -2506,3 +2506,21 @@ msgstr ""
 "Google-এর Gemini AI দিয়ে প্রতিটি রিপোর্ট সহজ ভাষায় ব্যাখ্যা করে। এটি চালু "
 "থাকলে তবেই আপনার মানগুলি Google-এ পাঠানো হয়। বন্ধ করলে আগের ব্যাখ্যাগুলি "
 "মুছে যায়।"
+
+#: core/templates/core/plans.html
+msgid "₹199 a month"
+msgstr "মাসে ₹১৯৯"
+
+#: core/templates/core/plans.html
+msgid "The Family price will be shared before the beta ends."
+msgstr "পরিবার প্ল্যানের দাম বেটা শেষ হওয়ার আগে জানানো হবে।"
+
+#: core/templates/core/plans.html
+msgid ""
+"Everything in VitalAge is free during the beta, and no payment is taken. "
+"After the beta, Plus will be ₹199 a month. The Family price will be shared "
+"before the beta ends, and nothing changes for you until you choose a plan."
+msgstr ""
+"বেটা চলাকালীন VitalAge-এর সবকিছু বিনামূল্যে, কোনো টাকা নেওয়া হয় না। বেটার "
+"পরে প্লাস প্ল্যান মাসে ₹১৯৯ হবে। পরিবার প্ল্যানের দাম বেটা শেষ হওয়ার আগে "
+"জানানো হবে, আর আপনি প্ল্যান বেছে না নেওয়া পর্যন্ত কিছুই বদলাবে না।"
