@@ -486,11 +486,12 @@ class ResultsAndGuideTests(ParticipantTestCase):
 
 
 class BillingTests(ParticipantTestCase):
-    def test_billing_shows_free_beta_and_no_prices(self):
+    def test_billing_shows_free_beta_and_plus_price(self):
         response = self.client.get(reverse("billing"))
         self.assertContains(response, "Free beta")
-        self.assertContains(response, "Price to be announced")
-        self.assertNotContains(response, "₹")
+        self.assertContains(response, "₹199 a month")
+        self.assertContains(response, "₹499 a month")
+        self.assertContains(response, "Up to 6")
 
 
 class MarkerMathTests(TestCase):
@@ -504,3 +505,11 @@ class MarkerMathTests(TestCase):
     def test_value_outside_the_lab_range_is_marked(self):
         from core.markers import marker_row
         self.assertEqual(marker_row("glucose", 140, "mg/dL")["tone"], "out")
+
+
+class PlansPriceTests(TestCase):
+    def test_plans_page_shows_plus_at_199_a_month(self):
+        response = self.client.get(reverse("plans"))
+        self.assertContains(response, "₹199 a month", count=2)
+        self.assertContains(response, "₹499 a month", count=2)
+        self.assertContains(response, "Up to 6 people in one family")
