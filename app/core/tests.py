@@ -490,7 +490,8 @@ class BillingTests(ParticipantTestCase):
         response = self.client.get(reverse("billing"))
         self.assertContains(response, "Free beta")
         self.assertContains(response, "₹199 a month")
-        self.assertContains(response, "Price to be announced")     # Family
+        self.assertContains(response, "₹499 a month")
+        self.assertContains(response, "Up to 6")
 
 
 class MarkerMathTests(TestCase):
@@ -510,3 +511,5 @@ class PlansPriceTests(TestCase):
     def test_plans_page_shows_plus_at_199_a_month(self):
         response = self.client.get(reverse("plans"))
         self.assertContains(response, "₹199 a month", count=2)
+        self.assertContains(response, "₹499 a month", count=2)
+        self.assertContains(response, "Up to 6 people in one family")

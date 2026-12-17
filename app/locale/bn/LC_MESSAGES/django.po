@@ -2524,3 +2524,25 @@ msgstr ""
 "বেটা চলাকালীন VitalAge-এর সবকিছু বিনামূল্যে, কোনো টাকা নেওয়া হয় না। বেটার "
 "পরে প্লাস প্ল্যান মাসে ₹১৯৯ হবে। পরিবার প্ল্যানের দাম বেটা শেষ হওয়ার আগে "
 "জানানো হবে, আর আপনি প্ল্যান বেছে না নেওয়া পর্যন্ত কিছুই বদলাবে না।"
+
+#: core/templates/core/plans.html
+msgid "₹499 a month"
+msgstr "মাসে ₹৪৯৯"
+
+#: core/templates/core/plans.html
+msgid "Up to 6"
+msgstr "৬ জন পর্যন্ত"
+
+#: core/templates/core/plans.html
+msgid "Up to 6 people in one family"
+msgstr "একটি পরিবারে ৬ জন পর্যন্ত"
+
+#: core/templates/core/plans.html
+msgid ""
+"Everything in VitalAge is free during the beta, and no payment is taken. "
+"After the beta, Plus will be ₹199 a month and Family ₹499 a month. Nothing "
+"changes for you until you choose a plan."
+msgstr ""
+"বেটা চলাকালীন VitalAge-এর সবকিছু বিনামূল্যে, কোনো টাকা নেওয়া হয় না। বেটার "
+"পরে প্লাস মাসে ₹১৯৯ আর পরিবার মাসে ₹৪৯৯ হবে। আপনি প্ল্যান বেছে না নেওয়া "
+"পর্যন্ত কিছুই বদলাবে না।"
