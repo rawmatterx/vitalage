@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "identity",   # who people are and what they agreed to
     "research",   # health data, keyed by a random participant ID only
     "coordinator",   # dashboard and export for the study coordinator
+    "payments",      # Plus and Family plans, paid through Razorpay
 ]
 
 AUTH_USER_MODEL = "identity.Account"
@@ -155,6 +156,16 @@ if os.environ.get("EMAIL_HOST"):
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "VitalAge <no-reply@example.com>")
+
+# ---- Payments (Razorpay) ----
+# Off until these are set in Vercel (see app/README.md, "Payments").
+# A test key (rzp_test_...) moves no real money. A live key (rzp_live_...)
+# only works together with PAYMENTS_LIVE=1, so going live is always a
+# deliberate switch.
+RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
+RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
+RAZORPAY_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "")
+PAYMENTS_LIVE = os.environ.get("PAYMENTS_LIVE", "0") == "1"
 
 # Sign-in lasts 30 days on a phone, and ends when the browser is told to sign out.
 SESSION_COOKIE_AGE = 30 * 24 * 3600

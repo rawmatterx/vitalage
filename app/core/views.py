@@ -76,8 +76,9 @@ def science(request):
 
 
 def plans(request):
-    """Plans after the beta: information only, nothing can be bought."""
-    return render(request, "core/plans.html")
+    """The plans and prices. Buying happens on the Billing page, once payments are on."""
+    from payments import services
+    return render(request, "core/plans.html", {"payments_on": services.payments_on()})
 
 
 VIEWS = ("phone", "desktop")
@@ -104,8 +105,21 @@ def set_view(request):
 
 @participant_required
 def billing(request):
-    """Billing: the free beta plan now, plans after the beta. Nothing can be bought yet."""
-    return render(request, "core/billing.html")
+    """Billing: the person's plan, the plans for sale (once Razorpay keys are
+    set), and receipts. The free beta works the same whether or not anyone pays."""
+    from payments import services
+    from payments.plans import PLANS
+    from payments.models import Subscription
+    # A checkout that was just paid may not have reached us yet: ask Razorpay.
+    for sub in Subscription.objects.filter(account=request.user, status="authenticated")[:1]:
+        services.refresh(sub)
+    sub = services.current(request.user)
+    return render(request, "core/billing.html", {
+        "sub": sub, "plan_name": PLANS[sub.plan]["name"] if sub else "",
+        "payments_on": services.payments_on(), "test_mode": services.mode() == "test",
+        "family_on_sale": PLANS["family"]["on_sale"], "plus_on_sale": PLANS["plus"]["on_sale"],
+        "receipts": services.receipts(request.user),
+    })
 
 
 @participant_required

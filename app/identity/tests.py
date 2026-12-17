@@ -263,7 +263,8 @@ class TranslationTests(TestCase):
         po = polib.pofile(str(app / "locale/bn/LC_MESSAGES/django.po"))
         done = {e.msgid for e in po.translated_entries()}
         found = set()
-        for path in app.glob("identity/templates/**/*.html"):
+        for path in [*app.glob("identity/templates/**/*.html"),
+                     *app.glob("payments/templates/**/*.html")]:
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
         for path in [app / "core/templates/core" / name for name in
                      ("base.html", "home.html", "faq.html", "disclaimer.html", "plans.html",
@@ -272,7 +273,7 @@ class TranslationTests(TestCase):
             found |= set(re.findall(r'{% translate "([^"]+)"', path.read_text()))
             found |= {re.sub(r"{{ (\w+) }}", r"%(\1)s", m) for m in
                       re.findall(r'{% blocktranslate[^%]*%}(.+?){% (?:endblocktranslate|plural) %}', path.read_text())}
-        for path in [app / "identity/forms.py", app / "core/markers.py"]:
+        for path in [app / "identity/forms.py", app / "core/markers.py", app / "payments/views.py"]:
             found |= set(re.findall(r'_\("([^"]+)"\)', path.read_text()))
         self.assertEqual(found - done, set())
 

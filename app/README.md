@@ -121,6 +121,7 @@ python -m unittest                                # science package tests (uncha
 | `research/` | The research store. People appear only as a random code, with birth year, sex, smoking, blood tests, markers, results and monthly band medians. Dates are days since the anchor |
 | `locale/bn/LC_MESSAGES/django.po` | Bengali screen and email text (draft translation) |
 | `scripts/compile_translations.py` | Turns the `.po` file into the `.mo` file Django reads |
+| `payments/` | Plus and Family plans paid through Razorpay: checkout, cancel, webhook. Prices are in `payments/plans.py` |
 
 ## Put it online (Render, free plan)
 
@@ -162,6 +163,9 @@ before relying on them.
 | `ADVISOR_PROVIDER` | not set (guide off) | `vertex` or `gemini` to turn on the AI report guide (see below) |
 | `GEMINI_API_KEY` | not set | the Google key for the guide. **Only in the host's settings, never in the code** |
 | `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.5-flash`), explanations per person per day (default 10) |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | not set (payments off) | the Razorpay API key pair (see "Payments" below). **Secret only in the host's settings** |
+| `RAZORPAY_WEBHOOK_SECRET` | not set | the secret you type when adding the webhook in Razorpay |
+| `PAYMENTS_LIVE` | not set | `1` only when you are ready to take real money with a `rzp_live_` key |
 
 ## The AI report guide
 
@@ -183,6 +187,42 @@ with everyday steps and questions for the doctor. All of it is in
 - **Swapping the model:** `ADVISOR_PROVIDER=local` with `ADVISOR_LOCAL_URL`
   talks to any OpenAI-style server on your own machine, such as MedGemma
   running on Ollama or vLLM. `stub` gives a fixed test reply.
+
+## Payments (Razorpay)
+
+Plus (₹199 a month) can be bought on the Billing page once Razorpay keys are
+set. Family (₹499 a month) shows "Coming soon" until adding family members
+to one account is built; switch it on in `payments/plans.py`. Nothing in the
+app is locked for people who do not pay: the beta stays free.
+
+How it works: the person presses **Choose Plus**, the app makes a monthly
+subscription at Razorpay and opens Razorpay's Checkout, where they pay the
+first month by UPI (and set up UPI AutoPay) or by card. Razorpay then charges
+each month and tells the app through the webhook. Vitalage never sees card or
+UPI details. People cancel on the Billing page and keep the plan to the end
+of the month they paid for. Deleting an account cancels its plan at once.
+
+To switch it on:
+
+1. Make a Razorpay account. Test mode works before the business checks (KYC)
+   are done.
+2. In the Razorpay Dashboard, in **Test mode**: Account & Settings, then API
+   keys: generate a key. Turn on **Flash Checkout** under Checkout features
+   (Razorpay's docs say Subscriptions need it).
+3. Webhooks: add `https://YOUR-SITE/billing/webhook/razorpay/`, make up a
+   secret, and tick the `subscription.*` events.
+4. In Vercel, Settings, Environment Variables, add `RAZORPAY_KEY_ID`,
+   `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`, then redeploy.
+5. The database needs the payments tables: run `python app/manage.py migrate`
+   against it once (Vercel does not run migrations).
+
+Test with Razorpay's test cards (for example 4718 6091 0820 4366, any future
+date, any CVV) and, in the Dashboard, a subscription's **Charge this now**
+button to fake the next month's charge or a failed one.
+
+Going live: after KYC, make live keys and a live webhook (live mode has its
+own), put the `rzp_live_` keys in Vercel, and add `PAYMENTS_LIVE=1`. A live key
+without `PAYMENTS_LIVE=1` keeps payments off.
 
 ## Sending real emails
 

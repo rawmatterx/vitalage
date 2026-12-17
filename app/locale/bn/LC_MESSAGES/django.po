@@ -2546,3 +2546,79 @@ msgstr ""
 "বেটা চলাকালীন VitalAge-এর সবকিছু বিনামূল্যে, কোনো টাকা নেওয়া হয় না। বেটার "
 "পরে প্লাস মাসে ₹১৯৯ আর পরিবার মাসে ₹৪৯৯ হবে। আপনি প্ল্যান বেছে না নেওয়া "
 "পর্যন্ত কিছুই বদলাবে না।"
+
+#: payments (Razorpay checkout and billing)
+msgid "Pay for your plan"
+msgstr "আপনার প্ল্যানের টাকা দিন"
+
+msgid "Pay with UPI or card"
+msgstr "UPI বা কার্ডে টাকা দিন"
+
+msgid "Back to billing"
+msgstr "বিলিং-এ ফিরে যান"
+
+msgid "Choose a plan"
+msgstr "একটি প্ল্যান বেছে নিন"
+
+msgid "Choose Plus"
+msgstr "প্লাস বেছে নিন"
+
+msgid "Choose Family"
+msgstr "ফ্যামিলি বেছে নিন"
+
+msgid "Coming soon"
+msgstr "শীঘ্রই আসছে"
+
+msgid "Cancel renewal"
+msgstr "নবীকরণ বাতিল করুন"
+
+msgid "Test mode: no real money moves. Use Razorpay's test cards or test UPI IDs."
+msgstr "টেস্ট মোড: আসল টাকা কাটা হয় না। Razorpay-এর টেস্ট কার্ড বা টেস্ট UPI আইডি ব্যবহার করুন।"
+
+msgid "₹%(price)s a month"
+msgstr "মাসে ₹%(price)s"
+
+msgid "Renews on %(day)s."
+msgstr "%(day)s তারিখে নবীকরণ হবে।"
+
+msgid "Your plan will not renew. You keep it until %(day)s."
+msgstr "আপনার প্ল্যান আর নবীকরণ হবে না। %(day)s পর্যন্ত এটি চালু থাকবে।"
+
+msgid "Your plan will not renew. You keep it until the end of the month you paid for."
+msgstr "আপনার প্ল্যান আর নবীকরণ হবে না। যে মাসের টাকা দিয়েছেন, তার শেষ পর্যন্ত এটি চালু থাকবে।"
+
+msgid "Paid each month by UPI AutoPay or card, through Razorpay."
+msgstr "প্রতি মাসে Razorpay-এর মাধ্যমে UPI অটোপে বা কার্ডে টাকা কাটা হয়।"
+
+msgid "Your last payment did not go through. Razorpay will try again over the next few days. You keep your plan meanwhile."
+msgstr "আপনার শেষ পেমেন্টটি হয়নি। Razorpay পরের কয়েক দিনে আবার চেষ্টা করবে। ততদিন আপনার প্ল্যান চালু থাকবে।"
+
+msgid "Everything else stays free during the beta. Plans renew each month until you cancel, and you can cancel any time here."
+msgstr "বেটা চলাকালীন বাকি সবকিছু বিনামূল্যে থাকবে। বাতিল না করা পর্যন্ত প্ল্যান প্রতি মাসে নবীকরণ হয়, আর আপনি যেকোনো সময় এখান থেকে বাতিল করতে পারেন।"
+
+msgid "UPI AutoPay or card, kept by Razorpay. Vitalage never sees your card or UPI details."
+msgstr "UPI অটোপে বা কার্ড, Razorpay-এর কাছে রাখা। Vitalage কখনও আপনার কার্ড বা UPI-এর তথ্য দেখে না।"
+
+msgid "Razorpay also emails you a receipt for each payment."
+msgstr "প্রতিটি পেমেন্টের রসিদ Razorpay আপনাকে ইমেলেও পাঠায়।"
+
+msgid "You pay the first month now. After that, Razorpay takes the same amount each month by UPI AutoPay or your card, until you cancel. You can cancel any time on the Billing page."
+msgstr "প্রথম মাসের টাকা এখন দেবেন। তারপর বাতিল না করা পর্যন্ত Razorpay প্রতি মাসে UPI অটোপে বা আপনার কার্ড থেকে একই টাকা কাটবে। বিলিং পাতায় যেকোনো সময় বাতিল করতে পারেন।"
+
+msgid "Payments are handled by Razorpay. Vitalage never sees your card or UPI details."
+msgstr "পেমেন্ট Razorpay সামলায়। Vitalage কখনও আপনার কার্ড বা UPI-এর তথ্য দেখে না।"
+
+msgid "You already have a paid plan."
+msgstr "আপনার ইতিমধ্যে একটি পেইড প্ল্যান আছে।"
+
+msgid "Payments could not be started just now. Please try again in a few minutes."
+msgstr "এখন পেমেন্ট শুরু করা গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+msgid "We could not confirm that payment. If money left your account, it will show here within a few minutes, or Razorpay will refund it."
+msgstr "পেমেন্টটি নিশ্চিত করা গেল না। আপনার অ্যাকাউন্ট থেকে টাকা কাটা হয়ে থাকলে কয়েক মিনিটের মধ্যে এখানে দেখা যাবে, নয়তো Razorpay তা ফেরত দেবে।"
+
+msgid "Thank you. Your plan has started."
+msgstr "ধন্যবাদ। আপনার প্ল্যান শুরু হয়েছে।"
+
+msgid "Your plan could not be cancelled just now. Please try again in a few minutes."
+msgstr "এখন আপনার প্ল্যান বাতিল করা গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"

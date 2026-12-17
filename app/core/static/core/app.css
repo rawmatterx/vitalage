@@ -363,6 +363,8 @@ a.calc-link { text-decoration: none; color: inherit; display: flex; flex-directi
 .ptrow .yes { color: var(--younger); font-weight: 600; }
 .ptrow .no { color: var(--muted); }
 .plans-table > p { padding: 12px 16px; border-top: 1px solid var(--line); }
+.ptrow.plan-buy .btn { width: 100%; padding: 0 8px; font-size: 14px; }
+.receipts li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .col2 { display: grid; gap: 16px; }
 .view-desktop .col2 { grid-template-columns: 1fr 1fr; }
 @media (min-width: 768px) { .view-auto .col2 { grid-template-columns: 1fr 1fr; } .view-auto .ptrow { padding: 14px 24px; } }

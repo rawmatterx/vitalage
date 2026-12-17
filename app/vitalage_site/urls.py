@@ -6,6 +6,7 @@ from django.urls import include, path
 from core import views
 from coordinator import views as coordinator
 from identity import views as identity
+from payments import views as payments
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -16,6 +17,11 @@ urlpatterns = [
     path("disclaimer/", views.disclaimer, name="disclaimer"),
     path("plans/", views.plans, name="plans"),
     path("billing/", views.billing, name="billing"),
+    path("billing/subscribe/", payments.subscribe, name="subscribe"),
+    path("billing/checkout/<int:pk>/", payments.checkout, name="checkout"),
+    path("billing/confirm/", payments.confirm, name="payment_confirm"),
+    path("billing/cancel/", payments.cancel, name="cancel_plan"),
+    path("billing/webhook/razorpay/", payments.webhook, name="razorpay_webhook"),
     path("view/", views.set_view, name="set_view"),
     path("results/", views.results, name="results"),
     path("results/<str:key>/", views.marker_guide, name="marker_guide"),
