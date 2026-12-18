@@ -2,15 +2,31 @@
 {% block title %}{% translate "Billing" %} · Vitalage{% endblock %}
 {% block content %}
   <h1>{% translate "Billing" %}</h1>
+  {% if payments_on and test_mode %}<p class="warn" role="note">{% translate "Test mode: no real money moves. Use Razorpay's test cards or test UPI IDs." %}</p>{% endif %}
+
   <section class="card soft accent-soft">
     <p class="k">{% translate "Your plan" %}</p>
-    <h2>{% translate "Free beta" %}</h2>
-    <p>{% translate "Everything is free during the beta, and no payment is taken. Nothing changes until you choose a plan." %}</p>
+    {% if sub %}
+      <h2>{{ plan_name }}</h2>
+      {% if sub.status == "pending" %}
+        <p>{% translate "Your last payment did not go through. Razorpay will try again over the next few days. You keep your plan meanwhile." %}</p>
+      {% elif sub.status == "cancelled" or sub.cancel_at_cycle_end %}
+        <p>{% if sub.current_end %}{% blocktranslate with day=sub.current_end|date:"j M Y" %}Your plan will not renew. You keep it until {{ day }}.{% endblocktranslate %}{% else %}{% translate "Your plan will not renew. You keep it until the end of the month you paid for." %}{% endif %}</p>
+      {% else %}
+        <p>{% if sub.current_end %}{% blocktranslate with day=sub.current_end|date:"j M Y" %}Renews on {{ day }}.{% endblocktranslate %} {% endif %}{% translate "Paid each month by UPI AutoPay or card, through Razorpay." %}</p>
+        <form action="{% url 'cancel_plan' %}" method="post">{% csrf_token %}
+          <button class="btn secondary inline" type="submit">{% translate "Cancel renewal" %}</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <h2>{% translate "Free beta" %}</h2>
+      <p>{% translate "Everything is free during the beta, and no payment is taken. Nothing changes until you choose a plan." %}</p>
+    {% endif %}
   </section>
 
   <section class="card plans-table" aria-labelledby="h-plans">
     <div class="ptrow phead">
-      <div><h2 id="h-plans">{% translate "Plans after the beta" %}</h2></div>
+      <div><h2 id="h-plans">{% if payments_on %}{% translate "Plans" %}{% else %}{% translate "Plans after the beta" %}{% endif %}</h2></div>
       <div><strong>{% translate "Basic" %}</strong><span>{% translate "Free" %}</span></div>
       <div><strong class="accent">{% translate "Plus" %}</strong><span>{% translate "₹199 a month" %}</span></div>
       <div><strong>{% translate "Family" %}</strong><span>{% translate "₹499 a month" %}</span></div>
@@ -20,11 +36,28 @@
     <div class="ptrow"><div>{% translate "Activity data, Fitness Age and VitalAge" %}</div><div class="no">{% translate "Not included" %}</div><div class="yes">✓</div><div class="yes">✓</div></div>
     <div class="ptrow"><div>{% translate "AI explanation of each report" %}</div><div class="no">{% translate "Not included" %}</div><div class="yes">✓</div><div class="yes">✓</div></div>
     <div class="ptrow"><div>{% translate "People on one account" %}</div><div>1</div><div>1</div><div>{% translate "Up to 6" %}</div></div>
+    {% if payments_on and not sub %}
+    <div class="ptrow plan-buy"><div></div><div></div>
+      <div>{% if plus_on_sale %}<form action="{% url 'subscribe' %}" method="post">{% csrf_token %}<button class="btn inline" type="submit" name="plan" value="plus">{% translate "Choose Plus" %}</button></form>{% endif %}</div>
+      <div>{% if family_on_sale %}<form action="{% url 'subscribe' %}" method="post">{% csrf_token %}<button class="btn secondary inline" type="submit" name="plan" value="family">{% translate "Choose Family" %}</button></form>{% else %}<button class="btn secondary inline" type="button" disabled aria-disabled="true">{% translate "Coming soon" %}</button>{% endif %}</div>
+    </div>
+    <p class="small">{% translate "Everything else stays free during the beta. Plans renew each month until you cancel, and you can cancel any time here." %}</p>
+    {% endif %}
     <p class="small muted">{% translate "Plans and features may change before launch." %}</p>
   </section>
 
   <div class="col2">
-    <section class="card"><h2>{% translate "Payment method" %}</h2><p class="small">{% translate "None needed yet. You will add UPI or a card when you choose a paid plan." %}</p></section>
-    <section class="card"><h2>{% translate "Receipts" %}</h2><p class="small">{% translate "No payments yet. Each receipt will appear here, ready to download." %}</p></section>
+    <section class="card"><h2>{% translate "Payment method" %}</h2>
+      {% if sub %}<p class="small">{% translate "UPI AutoPay or card, kept by Razorpay. Vitalage never sees your card or UPI details." %}</p>
+      {% else %}<p class="small">{% translate "None needed yet. You will add UPI or a card when you choose a paid plan." %}</p>{% endif %}
+    </section>
+    <section class="card"><h2>{% translate "Receipts" %}</h2>
+      {% if receipts %}
+        <ul class="plain receipts">{% for p in receipts %}
+          <li><span>{{ p.paid_at|date:"j M Y" }}</span> <strong>₹{{ p.rupees }}</strong> <span class="muted small">{{ p.gateway_payment_id }}</span></li>
+        {% endfor %}</ul>
+        <p class="small muted">{% translate "Razorpay also emails you a receipt for each payment." %}</p>
+      {% else %}<p class="small">{% translate "No payments yet. Each receipt will appear here, ready to download." %}</p>{% endif %}
+    </section>
   </div>
 {% endblock %}

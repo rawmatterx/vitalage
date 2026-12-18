@@ -59,7 +59,7 @@
   {% endif %}
 
   <main id="main">
-    {% if messages %}{% for m in messages %}<p class="ok" role="status">{{ m }}</p>{% endfor %}{% endif %}
+    {% if messages %}{% for m in messages %}<p class="{% if m.level_tag == 'error' %}warn{% else %}ok{% endif %}" role="status">{{ m }}</p>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
     <footer class="sitefoot">
       <a href="{% url 'faq' %}">{% translate "FAQ" %}</a>

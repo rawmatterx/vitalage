@@ -35,6 +35,7 @@
     </ul>
   </section>
 
-  <button class="btn" type="button" disabled aria-disabled="true">{% translate "Available after the beta" %}</button>
+  {% if payments_on %}<a class="btn" href="{% url 'billing' %}">{% translate "Choose a plan" %}</a>
+  {% else %}<button class="btn" type="button" disabled aria-disabled="true">{% translate "Available after the beta" %}</button>{% endif %}
   <p class="footnote">{% translate "Plans and features may change before launch." %}</p>
 {% endblock %}

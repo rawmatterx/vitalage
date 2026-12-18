@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Pay for your plan" %} · Vitalage{% endblock %}
+{% block content %}
+  <h1>{% translate "Pay for your plan" %}</h1>
+  {% if test_mode %}<p class="warn" role="note">{% translate "Test mode: no real money moves. Use Razorpay's test cards or test UPI IDs." %}</p>{% endif %}
+  <section class="card">
+    <div class="card-head"><h2>{{ plan.name }}</h2><span class="badge">{% blocktranslate %}₹{{ price }} a month{% endblocktranslate %}</span></div>
+    <p class="small">{% translate "You pay the first month now. After that, Razorpay takes the same amount each month by UPI AutoPay or your card, until you cancel. You can cancel any time on the Billing page." %}</p>
+    <button class="btn" type="button" id="pay">{% translate "Pay with UPI or card" %}</button>
+    <a class="btn ghost" href="{% url 'billing' %}">{% translate "Back to billing" %}</a>
+    <p class="footnote">{% translate "Payments are handled by Razorpay. Vitalage never sees your card or UPI details." %}</p>
+  </section>
+  <form id="done" action="{% url 'payment_confirm' %}" method="post" hidden>{% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id">
+    <input type="hidden" name="razorpay_subscription_id">
+    <input type="hidden" name="razorpay_signature">
+  </form>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("done");
+      var options = {
+        key: "{{ key_id|escapejs }}",
+        subscription_id: "{{ sub.gateway_subscription_id|escapejs }}",
+        name: "Vitalage",
+        description: "{{ plan.name|escapejs }}",
+        prefill: {email: "{{ email|escapejs }}"},
+        theme: {color: "#2F3FB8"},
+        handler: function (r) {
+          form.razorpay_payment_id.value = r.razorpay_payment_id;
+          form.razorpay_subscription_id.value = r.razorpay_subscription_id;
+          form.razorpay_signature.value = r.razorpay_signature;
+          form.submit();
+        }
+      };
+      document.getElementById("pay").addEventListener("click", function () {
+        new Razorpay(options).open();
+      });
+    })();
+  </script>
+{% endblock %}
