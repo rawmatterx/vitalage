@@ -83,6 +83,15 @@ class BillingWithoutPaymentsTests(PaymentsTestCase):
         self.assertContains(response, "Free beta")
         self.assertNotContains(response, "Choose Plus")
 
+    def test_payment_tables_are_not_read_while_payments_are_off(self):
+        """So the live site keeps working before the payments migration has run."""
+        boom = mock.Mock(side_effect=AssertionError("payment tables read"))
+        with mock.patch("payments.services.current", boom), \
+                mock.patch("payments.services.receipts", boom), \
+                mock.patch("payments.services.cancel_all_now", boom):
+            self.assertEqual(self.client.get(reverse("billing")).status_code, 200)
+            privacy.delete_account(Account.objects.get(pk=self.account.pk))
+
     def test_subscribe_is_not_found(self):
         self.assertEqual(self.client.post(reverse("subscribe"), {"plan": "plus"}).status_code, 404)
         self.assertEqual(self.fake.calls, [])

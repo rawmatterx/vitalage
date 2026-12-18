@@ -214,7 +214,9 @@ To switch it on:
 4. In Vercel, Settings, Environment Variables, add `RAZORPAY_KEY_ID`,
    `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`, then redeploy.
 5. The database needs the payments tables: run `python app/manage.py migrate`
-   against it once (Vercel does not run migrations).
+   against it once (Vercel does not run migrations). Do this before step 4's
+   keys take effect: with payments off the app never reads these tables, so
+   merging the code first is safe.
 
 Test with Razorpay's test cards (for example 4718 6091 0820 4366, any future
 date, any CVV) and, in the Dashboard, a subscription's **Charge this now**

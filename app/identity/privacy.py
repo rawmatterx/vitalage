@@ -35,8 +35,10 @@ def withdraw(account):
 @transaction.atomic
 def delete_account(account):
     # Stop any paid plan first, so nobody is charged for a deleted account.
-    from payments.services import cancel_all_now
-    if cancel_all_now(account):
+    # (With payments off there is nothing to stop, and the payment tables may
+    # not exist yet, so they are not read.)
+    from payments.services import cancel_all_now, payments_on
+    if payments_on() and cancel_all_now(account):
         AuditLog.record(account, "plan_cancel_failed_on_delete")
     withdraw(account)
     Invite.objects.filter(email_hash=account.email_hash).delete()

@@ -110,15 +110,21 @@ def billing(request):
     from payments import services
     from payments.plans import PLANS
     from payments.models import Subscription
-    # A checkout that was just paid may not have reached us yet: ask Razorpay.
-    for sub in Subscription.objects.filter(account=request.user, status="authenticated")[:1]:
-        services.refresh(sub)
-    sub = services.current(request.user)
+    on = services.payments_on()
+    sub, receipts = None, []
+    # With payments off the payment tables are never read, so the page works
+    # even before the payments migration has run on the database.
+    if on:
+        # A checkout that was just paid may not have reached us yet: ask Razorpay.
+        for waiting in Subscription.objects.filter(account=request.user, status="authenticated")[:1]:
+            services.refresh(waiting)
+        sub = services.current(request.user)
+        receipts = services.receipts(request.user)
     return render(request, "core/billing.html", {
         "sub": sub, "plan_name": PLANS[sub.plan]["name"] if sub else "",
-        "payments_on": services.payments_on(), "test_mode": services.mode() == "test",
+        "payments_on": on, "test_mode": services.mode() == "test",
         "family_on_sale": PLANS["family"]["on_sale"], "plus_on_sale": PLANS["plus"]["on_sale"],
-        "receipts": services.receipts(request.user),
+        "receipts": receipts,
     })
 
 
