@@ -1,4 +1,6 @@
 """The AI report guide: a plain-language explanation of one blood report.
+(Nadi's chat box on every page is in core/chat.py and uses the same model,
+consent and settings.)
 
 How it fits together
 --------------------
@@ -37,6 +39,10 @@ Settings (environment variables, all optional; the guide is off by default)
                        (default 1000, about $25 with gemini-3.8-flash), so the
                        Google Cloud credit is not overrun; 0 stops new ones
     ADVISOR_TIMEOUT      seconds to wait for the model (default 45)
+    ADVISOR_CHAT_DAILY_LIMIT    chat answers per person per 24 hours (default 20)
+    ADVISOR_CHAT_MONTHLY_LIMIT  chat answers for the whole site per calendar month
+                       (default 1500, about $14 with gemini-3.8-flash at January
+                       prices); counted apart from report explanations; 0 stops the chat
 """
 
 import json
@@ -59,7 +65,9 @@ from .science import compute, label, review_rows
 log = logging.getLogger("vitalage.advisor")
 
 PURPOSE = "ai_advisor"
-WORDING_VERSION = "ai-1"   # bump when the consent wording below changes
+WORDING_VERSION = "ai-2"   # bump when the consent wording below changes
+# ai-1 (Dec 2026): report explanations only. ai-2 added the chat on every page.
+# Report explanations work with either; the chat needs ai-2.
 PROVIDERS = ("gemini", "vertex", "local", "stub")
 
 
@@ -123,6 +131,10 @@ def consent_points():
         "To do this, Vitalage sends Google your marker values and units, your age, sex, "
         "smoking status and your Vitalage results. We never send your name, email, "
         "birth date or the dates of your tests.",
+        "You can also ask %s general health questions in the chat on every page. What you "
+        "type there is sent to Google. Your report values are added to a question only when "
+        "you tick \"Use my latest report\". Vitalage does not keep your chat: it stays in "
+        "this browser tab until you close it or clear it." % n,
         "Google says it does not use this data to train its AI. It may keep it for a "
         "short time to run the service and check for misuse.",
         "Explanations are written by AI and can be wrong. They are for learning only, "
@@ -134,14 +146,31 @@ def consent_points():
 
 
 def has_consent(account):
+    """Agreed to any wording: enough for report explanations."""
     return ConsentRecord.has_active(account, PURPOSE)
 
 
+def agreed_to_current(account):
+    """Agreed to the current wording (WORDING_VERSION): needed for the chat."""
+    record = (ConsentRecord.objects.filter(account=account, purpose=PURPOSE, withdrawn_at__isnull=True)
+              .order_by("-granted_at").first())
+    if record is None:
+        return False
+    return AuditLog.objects.filter(actor=account, action="consent_granted",
+                                   target="%s %s" % (PURPOSE, WORDING_VERSION),
+                                   at__gte=record.granted_at).exists()
+
+
 def grant(account):
-    if has_consent(account):
+    """Record a yes to the current wording. Someone who agreed to an older
+    wording gets a new record, and the old one is closed."""
+    if agreed_to_current(account):
         return
+    now = timezone.now()
+    ConsentRecord.objects.filter(account=account, purpose=PURPOSE,
+                                 withdrawn_at__isnull=True).update(withdrawn_at=now)
     version = ConsentVersion.current(account.language) or ConsentVersion.current("en")
-    ConsentRecord.objects.create(account=account, consent_version=version, purpose=PURPOSE)
+    ConsentRecord.objects.create(account=account, consent_version=version, purpose=PURPOSE, granted_at=now)
     AuditLog.record(account, "consent_granted", "%s %s" % (PURPOSE, WORDING_VERSION))
 
 
@@ -344,12 +373,12 @@ def gemini_url():
     return "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
 
 
-def ask_gemini(system, user_json):
+def ask_gemini(system, user_json, schema=None, max_tokens=4096):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise AdvisorError("The guide is not set up yet.")
-    config = {"responseMimeType": "application/json", "responseSchema": REPLY_SCHEMA,
-              "maxOutputTokens": 4096}
+    config = {"responseMimeType": "application/json", "responseSchema": schema or REPLY_SCHEMA,
+              "maxOutputTokens": max_tokens}
     thinking = os.environ.get("ADVISOR_THINKING", "low").strip()
     if thinking:
         config["thinkingConfig"] = {"thinkingLevel": thinking}
@@ -368,14 +397,14 @@ def ask_gemini(system, user_json):
     return text, tokens
 
 
-def ask_local(system, user_json):
+def ask_local(system, user_json, schema=None, max_tokens=4096):
     """An OpenAI-style chat server on our own machine, e.g. MedGemma on Ollama or vLLM."""
     base = os.environ.get("ADVISOR_LOCAL_URL", "").strip().rstrip("/")
     if not base:
         raise AdvisorError("The guide is not set up yet.")
-    body = {"model": model_name(), "response_format": {"type": "json_object"},
+    body = {"model": model_name(), "response_format": {"type": "json_object"}, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system + "\nReply only with JSON with the keys: "
-                          + ", ".join(REPLY_SCHEMA["properties"])},
+                          + ", ".join((schema or REPLY_SCHEMA)["properties"])},
                          {"role": "user", "content": user_json}]}
     data = _post_json(base + "/v1/chat/completions", body, {})
     try:
@@ -386,7 +415,7 @@ def ask_local(system, user_json):
     return text, (usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0))
 
 
-def ask_stub(system, user_json):
+def ask_stub(system, user_json, schema=None, max_tokens=4096):
     """A fixed reply for previews and tests. Clearly marked as a test."""
     data = json.loads(user_json)
     flagged = [m["marker"] for m in data["markers"] if m["status"].endswith("usual range")
@@ -404,15 +433,17 @@ def ask_stub(system, user_json):
     return json.dumps(reply), (0, 0)
 
 
-def ask_model(system, user_json):
-    """The one place that knows which model is used. Returns (text, (tokens in, tokens out))."""
+def ask_model(system, user_json, schema=None, max_tokens=4096, stub=None):
+    """The one place that knows which model is used. Returns (text, (tokens in, tokens out)).
+    schema is the reply's JSON shape (default: the report explanation); stub is
+    the test reply to use when ADVISOR_PROVIDER=stub."""
     p = provider()
     if p in ("gemini", "vertex"):
-        return ask_gemini(system, user_json)
+        return ask_gemini(system, user_json, schema, max_tokens)
     if p == "local":
-        return ask_local(system, user_json)
+        return ask_local(system, user_json, schema, max_tokens)
     if p == "stub":
-        return ask_stub(system, user_json)
+        return (stub or ask_stub)(system, user_json, schema, max_tokens)
     raise AdvisorError("The guide is not set up yet.")
 
 

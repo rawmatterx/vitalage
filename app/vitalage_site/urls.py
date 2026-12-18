@@ -45,6 +45,7 @@ urlpatterns = [
     path("report/<int:pk>/explain/", views.advisor_explain, name="advisor_explain"),
     path("guide/", views.advisor_consent, name="advisor_consent"),
     path("guide/settings/", views.advisor_settings, name="advisor_settings"),
+    path("guide/chat/", views.advisor_chat, name="advisor_chat"),
     # Screens 8-11: history, fitness band, DNA test, my data and privacy
     path("history/", views.history, name="history"),
     path("band/", views.band, name="band"),

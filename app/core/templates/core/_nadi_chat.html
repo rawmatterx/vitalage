@@ -1,0 +1,65 @@
+{% load i18n static %}{# Nadi's "Ask" button and chat panel on every page (core/chat.py). Shows nothing unless Nadi is switched on. #}
+{% if nadi.state and nadi.state != "off" %}{% get_current_language as LANG %}
+<div class="nadi" id="nadi" data-state="{{ nadi.state }}" data-key="{{ nadi.key|default:'' }}"{% if nadi.state == "ready" %} data-endpoint="{% url 'advisor_chat' %}"{% endif %}>
+  <button class="nadi-fab" type="button" aria-expanded="false" aria-controls="nadi-panel">
+    <span class="advisor-mark" aria-hidden="true">✦</span><span>{% blocktranslate with name=nadi.name %}Ask {{ name }}{% endblocktranslate %}</span>
+  </button>
+  <section class="nadi-panel" id="nadi-panel" role="dialog" aria-labelledby="nadi-title" hidden>
+    <header class="nadi-head">
+      <span class="advisor-mark" aria-hidden="true">✦</span>
+      <div>
+        <h2 id="nadi-title">{{ nadi.name }}</h2>
+        <p class="k">{% translate "AI health guide" %}{% if nadi.test_mode %} · {% translate "test mode" %}{% endif %}</p>
+      </div>
+      <button class="nadi-close" type="button" aria-label="{% translate 'Close' %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    {% if nadi.state == "signed_out" %}
+    <div class="nadi-body">
+      <p class="small">{% blocktranslate with name=nadi.name %}{{ name }} answers health questions and explains your blood report in plain words. Sign in to ask.{% endblocktranslate %}</p>
+      <a class="btn" href="{% url 'signin' %}">{% translate "Sign in" %}</a>
+    </div>
+
+    {% elif nadi.state == "consent" %}
+    <div class="nadi-body">
+      {% if nadi.renew %}
+      <p class="small">{% blocktranslate with name=nadi.name %}{{ name }} can now answer your health questions here, on every page. To use the chat, please read what is sent to Google and agree again.{% endblocktranslate %}</p>
+      {% else %}
+      <p class="small">{% blocktranslate with name=nadi.name %}{{ name }} answers health questions and explains your blood report in plain words. To start, read what is sent to Google and turn {{ name }} on.{% endblocktranslate %}</p>
+      {% endif %}
+      <a class="btn" href="{% url 'advisor_consent' %}?next={{ request.get_full_path|urlencode }}">{% blocktranslate with name=nadi.name %}Turn on {{ name }}{% endblocktranslate %}</a>
+    </div>
+
+    {% else %}
+    <div class="nadi-log" aria-live="polite">
+      <div class="nadi-msg nadi-from">
+        <p>{% blocktranslate with name=nadi.name %}Hi, I'm {{ name }}. Ask me about your blood markers, your Vitalage results or everyday health. I explain and teach; I can't check symptoms or advise on medicines.{% endblocktranslate %}</p>
+      </div>
+      <div class="nadi-chips" data-starters>
+        <button type="button" class="nadi-chip">{% translate "What does my internal age mean?" %}</button>
+        <button type="button" class="nadi-chip">{% translate "What does CRP measure?" %}</button>
+        <button type="button" class="nadi-chip">{% translate "How much sleep do adults need?" %}</button>
+      </div>
+    </div>
+    <form class="nadi-form">{% csrf_token %}
+      <label class="nadi-report"><input type="checkbox" name="use_report"><span>{% translate "Use my latest report" %}</span></label>
+      <div class="nadi-input">
+        <textarea name="question" rows="2" maxlength="500" placeholder="{% translate 'Type a health question' %}" aria-label="{% translate 'Your question' %}"></textarea>
+        <button class="nadi-send" type="submit" aria-label="{% translate 'Send' %}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="nadi-foot">{% translate "AI can be wrong. For learning only, not medical advice. In an emergency, call 112." %} <button type="button" class="linkish nadi-clear">{% translate "Clear chat" %}</button></p>
+    </form>
+    <template id="nadi-strings"
+      data-thinking="{% blocktranslate with name=nadi.name %}{{ name }} is thinking…{% endblocktranslate %}"
+      data-failed="{% translate 'Could not reach the server. Check your connection and try again.' %}"
+      data-turn-on="{% blocktranslate with name=nadi.name %}Turn on {{ name }}{% endblocktranslate %}"
+      data-consent-url="{% url 'advisor_consent' %}?next={{ request.get_full_path|urlencode }}"></template>
+    {% endif %}
+  </section>
+</div>
+<script src="{% static 'core/nadi-chat.js' %}" defer></script>
+{% endif %}
