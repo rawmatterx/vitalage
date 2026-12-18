@@ -453,7 +453,7 @@ def explain(account, test):
     text, (tokens_in, tokens_out) = ask_model(instructions(account.language), payload)
     body = parse_reply(text)
     body["see_doctor_soon"], body["see_doctor_reason"] = doctor_check(test.report(), account.language)
-    note, _ = AdvisorNote.objects.get_or_create(blood_test=test, defaults={
+    note, _created = AdvisorNote.objects.get_or_create(blood_test=test, defaults={
         "provider": provider(), "model": model_name(), "language": account.language,
         "body": body, "tokens_in": tokens_in or 0, "tokens_out": tokens_out or 0})
     AuditLog.record(account, "advisor_note", "%s %s" % (provider(), model_name()))
