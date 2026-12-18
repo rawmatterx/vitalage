@@ -160,9 +160,9 @@ before relying on them.
 | `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | not set | the email service's SMTP login |
 | `DEFAULT_FROM_EMAIL` | not set | the sender, like `VitalAge <study@yourdomain.in>` |
 
-| `ADVISOR_PROVIDER` | not set (guide off) | `vertex` or `gemini` to turn on the AI report guide (see below) |
-| `GEMINI_API_KEY` | not set | the Google key for the guide. **Only in the host's settings, never in the code** |
-| `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.5-flash`), explanations per person per day (default 10) |
+| `ADVISOR_PROVIDER` | not set (guide off) | `vertex` to turn on the AI report guide with Gemini on Google Cloud (see below) |
+| `GEMINI_API_KEY` | not set | the Google Cloud API key for the guide. **Only in the host's settings, never in the code** |
+| `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT`, `ADVISOR_MONTHLY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.8-flash`), explanations per person per day (default 10), new explanations for the whole site per month (default 1000) |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | not set (payments off) | the Razorpay API key pair (see "Payments" below). **Secret only in the host's settings** |
 | `RAZORPAY_WEBHOOK_SECRET` | not set | the secret you type when adding the webhook in Razorpay |
 | `PAYMENTS_LIVE` | not set | `1` only when you are ready to take real money with a `rzp_live_` key |
@@ -182,8 +182,30 @@ with everyday steps and questions for the doctor. All of it is in
   date or test date.
 - **Made once per report** and kept, so re-opening a result costs nothing.
   New reports are explained as soon as they are saved.
-- **Cost guess** (Google's price list, Dec 2026): about $0.02 a report with
-  `gemini-3.5-flash`, about $0.003 with `gemini-3.1-flash-lite`.
+- **Paid from Google Cloud credit.** Use `ADVISOR_PROVIDER=vertex` (Gemini on
+  Google Cloud). Google Cloud credits pay for Google's own Gemini models
+  there; they do not pay for partner models such as Claude, or for the
+  separate AI Studio Gemini API (`gemini`). Check which services your credit
+  covers in the Google Cloud console under Billing, then Credits.
+- **Cost guess** (Google Cloud price list, Dec 2026, about 1,500 tokens in and
+  3,000 out per report): about $0.012 a report with `gemini-3.8-flash` until
+  Dec 31, 2026, then about $0.025 (its standard price); about $0.008 with
+  `gemini-3.5-flash-lite`. So $50 of credit is roughly 2,000 reports with
+  `gemini-3.8-flash`.
+- **Keeping within the credit:** `ADVISOR_MONTHLY_LIMIT` (default 1000) stops
+  new explanations for everyone once that many were made this month; old ones
+  still show. Also set a budget alert on the billing account, because Google
+  charges the card once the credit is used up.
+- **The AI never decides urgency.** "Please see a doctor soon" appears only
+  when a value passes the fixed limits in `SEE_DOCTOR_LIMITS`
+  (`core/advisor.py`), so the guide stays educational, as Google's terms for
+  Gemini on Google Cloud require (it may not be used "as a substitute for
+  professional medical advice"). The limits are for the doctor running
+  Vitalage to confirm.
+- **Turning it on (Google Cloud console):** on the project linked to the
+  billing account that holds the credit, enable the Vertex AI API, create an
+  API key for it, then in Vercel set `ADVISOR_PROVIDER=vertex` and
+  `GEMINI_API_KEY` to that key, and redeploy.
 - **Swapping the model:** `ADVISOR_PROVIDER=local` with `ADVISOR_LOCAL_URL`
   talks to any OpenAI-style server on your own machine, such as MedGemma
   running on Ollama or vLLM. `stub` gives a fixed test reply.

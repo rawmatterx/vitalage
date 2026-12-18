@@ -2622,3 +2622,8 @@ msgstr "ধন্যবাদ। আপনার প্ল্যান শুর
 
 msgid "Your plan could not be cancelled just now. Please try again in a few minutes."
 msgstr "এখন আপনার প্ল্যান বাতিল করা গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+#: core/advisor.py
+#, python-format
+msgid "%(markers)s is far outside the usual range. A doctor can check why and whether anything needs doing."
+msgstr "%(markers)s স্বাভাবিক সীমার অনেক বাইরে। কেন এমন হয়েছে এবং কিছু করার দরকার আছে কি না, একজন ডাক্তার তা দেখে নিতে পারেন।"
