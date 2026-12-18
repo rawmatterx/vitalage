@@ -12,7 +12,7 @@
 {% block head %}{% endblock %}
 </head>
 {% with customer=user.link view=request.COOKIES.va_view|default:"auto" here=request.resolver_match.url_name %}
-<body class="view-{% if view == 'phone' or view == 'desktop' %}{{ view }}{% else %}auto{% endif %}{% if customer and user.role == 'participant' %} has-nav{% endif %}">
+<body class="view-{% if view == 'phone' or view == 'desktop' %}{{ view }}{% else %}auto{% endif %}{% if customer and user.role == 'participant' %} has-nav{% endif %}{% if nadi.state and nadi.state != 'off' %} has-nadi{% endif %}">
 <div class="app">
   {% if customer and user.role == "participant" %}
   <nav class="sidenav" aria-label="{% translate 'Main' %}">
@@ -89,6 +89,7 @@
   </nav>
   {% endif %}
 </div>
+{% include "core/_nadi_chat.html" %}
 </body>
 {% endwith %}
 </html>

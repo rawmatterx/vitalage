@@ -7,23 +7,27 @@ the Review screen; the lab file itself never reaches the server.
 """
 
 import io
+import json
 from datetime import timedelta
 
 from django.contrib import messages
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils import translation
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from identity.decorators import participant_required
-from identity.models import AuditLog
+from identity.models import AuditLog, ConsentRecord, PersonLink
 from phenoage import phenoage
 from phenoage.band import parse_rows
 from phenoage.internal import internal_age
 from phenoage.vitalage import VERSION
 from research.models import BloodTest, DnaTest
 
-from . import advisor, calculator_page, charts, markers, records
+from . import advisor, calculator_page, charts, chat, markers, records
 from .forms import BandForm, DnaForm, ReportForm
 from .pdf import summary_pdf
 from .science import compute, review_rows
@@ -268,6 +272,11 @@ def advisor_consent(request):
     if not advisor.enabled():
         raise Http404
     report = request.POST.get("report") or request.GET.get("report") or ""
+    # Where to go back to after agreeing from the chat box on another page.
+    next_page = request.POST.get("next") or request.GET.get("next") or ""
+    if not url_has_allowed_host_and_scheme(next_page, allowed_hosts={request.get_host()},
+                                           require_https=request.is_secure()):
+        next_page = ""
     test = None
     if report.isdigit():
         try:
@@ -282,7 +291,7 @@ def advisor_consent(request):
             advisor.grant(request.user)
             if test is None:
                 messages.success(request, "%s is on." % advisor.name())
-                return redirect("my_data")
+                return redirect(next_page or "my_data")
             try:
                 advisor.explain(request.user, test)
             except advisor.AdvisorError as exc:
@@ -290,7 +299,8 @@ def advisor_consent(request):
             return redirect("result", pk=test.pk)
     return render(request, "core/advisor_consent.html", {
         "advisor_name": advisor.name(), "points": advisor.consent_points(),
-        "test": test, "error": error, "already_on": advisor.has_consent(request.user),
+        "test": test, "error": error, "already_on": advisor.agreed_to_current(request.user),
+        "renew": advisor.has_consent(request.user), "next": next_page,
     })
 
 
@@ -444,3 +454,34 @@ def calculators(request):
 def health(request):
     """A tiny check the hosting service calls to see the app is alive."""
     return JsonResponse({"status": "ok"})
+
+
+@require_POST
+def advisor_chat(request):
+    """One question to Nadi's chat box (core/chat.py). JSON in, JSON out."""
+    if not advisor.enabled():
+        raise Http404
+    language = translation.get_language() or "en"
+    language = "bn" if language.startswith("bn") else "en"
+    with translation.override(language):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": _("Please sign in to ask %(name)s.") % {"name": advisor.name()},
+                                 "signin": True}, status=403)
+        if (not ConsentRecord.has_access(request.user)
+                or not PersonLink.objects.filter(account=request.user).exists()):
+            return JsonResponse({"error": _("Please finish setting up your account first.")}, status=403)
+        if not chat.ready(request.user):
+            return JsonResponse({"error": _("Turn on %(name)s first.") % {"name": advisor.name()},
+                                 "needs_consent": True}, status=403)
+        try:
+            data = json.loads(request.body or b"{}")
+        except ValueError:
+            data = None
+        if not isinstance(data, dict):
+            return JsonResponse({"error": _("Type a question first.")}, status=400)
+        try:
+            reply = chat.answer(request.user, data.get("question"), data.get("history"),
+                                bool(data.get("use_report")), data.get("page", ""), language)
+        except advisor.AdvisorError as exc:
+            return JsonResponse({"error": str(exc)}, status=400)
+    return JsonResponse(reply)

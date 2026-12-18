@@ -98,7 +98,7 @@ class ConsentTests(GuideTestCase):
         response = self.turn_on(test)
         self.assertRedirects(response, reverse("result", args=[test.pk]))
         self.assertTrue(ConsentRecord.has_active(self.account, "ai_advisor"))
-        self.assertTrue(AuditLog.objects.filter(action="consent_granted", target="ai_advisor ai-1").exists())
+        self.assertTrue(AuditLog.objects.filter(action="consent_granted", target="ai_advisor ai-2").exists())
         response = self.client.get(reverse("result", args=[test.pk]))
         self.assertContains(response, "Test reply")
         self.assertContains(response, "not a diagnosis")

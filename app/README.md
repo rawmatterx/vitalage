@@ -163,6 +163,7 @@ before relying on them.
 | `ADVISOR_PROVIDER` | not set (guide off) | `vertex` to turn on the AI report guide with Gemini on Google Cloud (see below) |
 | `GEMINI_API_KEY` | not set | the Google Cloud API key for the guide. **Only in the host's settings, never in the code** |
 | `ADVISOR_NAME`, `GEMINI_MODEL`, `ADVISOR_DAILY_LIMIT`, `ADVISOR_MONTHLY_LIMIT` | not set | optional: the guide's name (default Nadi), model (default `gemini-3.8-flash`), explanations per person per day (default 10), new explanations for the whole site per month (default 1000) |
+| `ADVISOR_CHAT_DAILY_LIMIT`, `ADVISOR_CHAT_MONTHLY_LIMIT` | not set | optional: Nadi chat answers per person per 24 hours (default 20), and for the whole site per month (default 1500; 0 stops the chat) |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | not set (payments off) | the Razorpay API key pair (see "Payments" below). **Secret only in the host's settings** |
 | `RAZORPAY_WEBHOOK_SECRET` | not set | the secret you type when adding the webhook in Razorpay |
 | `PAYMENTS_LIVE` | not set | `1` only when you are ready to take real money with a `rzp_live_` key |
@@ -206,6 +207,17 @@ with everyday steps and questions for the doctor. All of it is in
   billing account that holds the credit, enable the Vertex AI API, create an
   API key for it, then in Vercel set `ADVISOR_PROVIDER=vertex` and
   `GEMINI_API_KEY` to that key, and redeploy.
+- **Ask Nadi on every page (`core/chat.py`):** members who turned Nadi on
+  get an "Ask Nadi" button on every page that opens a chat for general health
+  questions, markers, results and how to use the app. It never diagnoses,
+  checks symptoms or advises on medicines. Two fixed rules sit outside the AI:
+  a question about ending one's life gets a fixed Tele-MANAS (14416) and 112
+  message and is not sent to Google; a question naming an emergency sign
+  (chest pain, can't breathe...) gets a fixed "call 112" note. The latest
+  report is added only when the person ticks "Use my latest report".
+  Vitalage keeps no chat text: it lives in the browser tab. Signed-out
+  visitors only see an invitation to sign in. About $0.009 an answer at
+  January prices, so the default 1,500 a month is about $14.
 - **Swapping the model:** `ADVISOR_PROVIDER=local` with `ADVISOR_LOCAL_URL`
   talks to any OpenAI-style server on your own machine, such as MedGemma
   running on Ollama or vLLM. `stub` gives a fixed test reply.

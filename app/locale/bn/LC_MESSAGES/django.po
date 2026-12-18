@@ -2572,8 +2572,11 @@ msgstr "শীঘ্রই আসছে"
 msgid "Cancel renewal"
 msgstr "নবীকরণ বাতিল করুন"
 
-msgid "Test mode: no real money moves. Use Razorpay's test cards or test UPI IDs."
-msgstr "টেস্ট মোড: আসল টাকা কাটা হয় না। Razorpay-এর টেস্ট কার্ড বা টেস্ট UPI আইডি ব্যবহার করুন।"
+msgid ""
+"Test mode: no real money moves. Use Razorpay's test cards or test UPI IDs."
+msgstr ""
+"টেস্ট মোড: আসল টাকা কাটা হয় না। Razorpay-এর টেস্ট কার্ড বা টেস্ট UPI আইডি "
+"ব্যবহার করুন।"
 
 msgid "₹%(price)s a month"
 msgstr "মাসে ₹%(price)s"
@@ -2584,46 +2587,234 @@ msgstr "%(day)s তারিখে নবীকরণ হবে।"
 msgid "Your plan will not renew. You keep it until %(day)s."
 msgstr "আপনার প্ল্যান আর নবীকরণ হবে না। %(day)s পর্যন্ত এটি চালু থাকবে।"
 
-msgid "Your plan will not renew. You keep it until the end of the month you paid for."
-msgstr "আপনার প্ল্যান আর নবীকরণ হবে না। যে মাসের টাকা দিয়েছেন, তার শেষ পর্যন্ত এটি চালু থাকবে।"
+msgid ""
+"Your plan will not renew. You keep it until the end of the month you paid "
+"for."
+msgstr ""
+"আপনার প্ল্যান আর নবীকরণ হবে না। যে মাসের টাকা দিয়েছেন, তার শেষ পর্যন্ত এটি "
+"চালু থাকবে।"
 
 msgid "Paid each month by UPI AutoPay or card, through Razorpay."
 msgstr "প্রতি মাসে Razorpay-এর মাধ্যমে UPI অটোপে বা কার্ডে টাকা কাটা হয়।"
 
-msgid "Your last payment did not go through. Razorpay will try again over the next few days. You keep your plan meanwhile."
-msgstr "আপনার শেষ পেমেন্টটি হয়নি। Razorpay পরের কয়েক দিনে আবার চেষ্টা করবে। ততদিন আপনার প্ল্যান চালু থাকবে।"
+msgid ""
+"Your last payment did not go through. Razorpay will try again over the next "
+"few days. You keep your plan meanwhile."
+msgstr ""
+"আপনার শেষ পেমেন্টটি হয়নি। Razorpay পরের কয়েক দিনে আবার চেষ্টা করবে। ততদিন "
+"আপনার প্ল্যান চালু থাকবে।"
 
-msgid "Everything else stays free during the beta. Plans renew each month until you cancel, and you can cancel any time here."
-msgstr "বেটা চলাকালীন বাকি সবকিছু বিনামূল্যে থাকবে। বাতিল না করা পর্যন্ত প্ল্যান প্রতি মাসে নবীকরণ হয়, আর আপনি যেকোনো সময় এখান থেকে বাতিল করতে পারেন।"
+msgid ""
+"Everything else stays free during the beta. Plans renew each month until you"
+" cancel, and you can cancel any time here."
+msgstr ""
+"বেটা চলাকালীন বাকি সবকিছু বিনামূল্যে থাকবে। বাতিল না করা পর্যন্ত প্ল্যান "
+"প্রতি মাসে নবীকরণ হয়, আর আপনি যেকোনো সময় এখান থেকে বাতিল করতে পারেন।"
 
-msgid "UPI AutoPay or card, kept by Razorpay. Vitalage never sees your card or UPI details."
-msgstr "UPI অটোপে বা কার্ড, Razorpay-এর কাছে রাখা। Vitalage কখনও আপনার কার্ড বা UPI-এর তথ্য দেখে না।"
+msgid ""
+"UPI AutoPay or card, kept by Razorpay. Vitalage never sees your card or UPI "
+"details."
+msgstr ""
+"UPI অটোপে বা কার্ড, Razorpay-এর কাছে রাখা। Vitalage কখনও আপনার কার্ড বা UPI-"
+"এর তথ্য দেখে না।"
 
 msgid "Razorpay also emails you a receipt for each payment."
 msgstr "প্রতিটি পেমেন্টের রসিদ Razorpay আপনাকে ইমেলেও পাঠায়।"
 
-msgid "You pay the first month now. After that, Razorpay takes the same amount each month by UPI AutoPay or your card, until you cancel. You can cancel any time on the Billing page."
-msgstr "প্রথম মাসের টাকা এখন দেবেন। তারপর বাতিল না করা পর্যন্ত Razorpay প্রতি মাসে UPI অটোপে বা আপনার কার্ড থেকে একই টাকা কাটবে। বিলিং পাতায় যেকোনো সময় বাতিল করতে পারেন।"
+msgid ""
+"You pay the first month now. After that, Razorpay takes the same amount each"
+" month by UPI AutoPay or your card, until you cancel. You can cancel any "
+"time on the Billing page."
+msgstr ""
+"প্রথম মাসের টাকা এখন দেবেন। তারপর বাতিল না করা পর্যন্ত Razorpay প্রতি মাসে "
+"UPI অটোপে বা আপনার কার্ড থেকে একই টাকা কাটবে। বিলিং পাতায় যেকোনো সময় বাতিল"
+" করতে পারেন।"
 
-msgid "Payments are handled by Razorpay. Vitalage never sees your card or UPI details."
-msgstr "পেমেন্ট Razorpay সামলায়। Vitalage কখনও আপনার কার্ড বা UPI-এর তথ্য দেখে না।"
+msgid ""
+"Payments are handled by Razorpay. Vitalage never sees your card or UPI "
+"details."
+msgstr ""
+"পেমেন্ট Razorpay সামলায়। Vitalage কখনও আপনার কার্ড বা UPI-এর তথ্য দেখে না।"
 
 msgid "You already have a paid plan."
 msgstr "আপনার ইতিমধ্যে একটি পেইড প্ল্যান আছে।"
 
-msgid "Payments could not be started just now. Please try again in a few minutes."
+msgid ""
+"Payments could not be started just now. Please try again in a few minutes."
 msgstr "এখন পেমেন্ট শুরু করা গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
 
-msgid "We could not confirm that payment. If money left your account, it will show here within a few minutes, or Razorpay will refund it."
-msgstr "পেমেন্টটি নিশ্চিত করা গেল না। আপনার অ্যাকাউন্ট থেকে টাকা কাটা হয়ে থাকলে কয়েক মিনিটের মধ্যে এখানে দেখা যাবে, নয়তো Razorpay তা ফেরত দেবে।"
+msgid ""
+"We could not confirm that payment. If money left your account, it will show "
+"here within a few minutes, or Razorpay will refund it."
+msgstr ""
+"পেমেন্টটি নিশ্চিত করা গেল না। আপনার অ্যাকাউন্ট থেকে টাকা কাটা হয়ে থাকলে "
+"কয়েক মিনিটের মধ্যে এখানে দেখা যাবে, নয়তো Razorpay তা ফেরত দেবে।"
 
 msgid "Thank you. Your plan has started."
 msgstr "ধন্যবাদ। আপনার প্ল্যান শুরু হয়েছে।"
 
-msgid "Your plan could not be cancelled just now. Please try again in a few minutes."
+msgid ""
+"Your plan could not be cancelled just now. Please try again in a few "
+"minutes."
 msgstr "এখন আপনার প্ল্যান বাতিল করা গেল না। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
 
 #: core/advisor.py
 #, python-format
-msgid "%(markers)s is far outside the usual range. A doctor can check why and whether anything needs doing."
-msgstr "%(markers)s স্বাভাবিক সীমার অনেক বাইরে। কেন এমন হয়েছে এবং কিছু করার দরকার আছে কি না, একজন ডাক্তার তা দেখে নিতে পারেন।"
+msgid ""
+"%(markers)s is far outside the usual range. A doctor can check why and "
+"whether anything needs doing."
+msgstr ""
+"%(markers)s স্বাভাবিক সীমার অনেক বাইরে। কেন এমন হয়েছে এবং কিছু করার দরকার "
+"আছে কি না, একজন ডাক্তার তা দেখে নিতে পারেন।"
+
+#, python-format
+msgid "Ask %(name)s"
+msgstr "%(name)s-কে জিজ্ঞাসা করুন"
+
+msgid "AI health guide"
+msgstr "এআই স্বাস্থ্য গাইড"
+
+msgid "test mode"
+msgstr "পরীক্ষা মোড"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#, python-format
+msgid ""
+"%(name)s answers health questions and explains your blood report in plain "
+"words. Sign in to ask."
+msgstr ""
+"%(name)s স্বাস্থ্য বিষয়ক প্রশ্নের উত্তর দেয় এবং আপনার রক্ত পরীক্ষার "
+"রিপোর্ট সহজ ভাষায় বুঝিয়ে দেয়। প্রশ্ন করতে সাইন ইন করুন।"
+
+#, python-format
+msgid ""
+"%(name)s can now answer your health questions here, on every page. To use "
+"the chat, please read what is sent to Google and agree again."
+msgstr ""
+"%(name)s এখন প্রতিটি পাতায় এখানেই আপনার স্বাস্থ্য বিষয়ক প্রশ্নের উত্তর "
+"দিতে পারে। চ্যাট ব্যবহার করতে, Google-এ কী পাঠানো হয় তা পড়ে আবার সম্মতি "
+"দিন।"
+
+#, python-format
+msgid ""
+"%(name)s answers health questions and explains your blood report in plain "
+"words. To start, read what is sent to Google and turn %(name)s on."
+msgstr ""
+"%(name)s স্বাস্থ্য বিষয়ক প্রশ্নের উত্তর দেয় এবং আপনার রক্ত পরীক্ষার "
+"রিপোর্ট সহজ ভাষায় বুঝিয়ে দেয়। শুরু করতে, Google-এ কী পাঠানো হয় তা পড়ুন "
+"এবং %(name)s চালু করুন।"
+
+#, python-format
+msgid "Turn on %(name)s"
+msgstr "%(name)s চালু করুন"
+
+#, python-format
+msgid ""
+"Hi, I'm %(name)s. Ask me about your blood markers, your Vitalage results or "
+"everyday health. I explain and teach; I can't check symptoms or advise on "
+"medicines."
+msgstr ""
+"নমস্কার, আমি %(name)s। আপনার রক্তের মার্কার, Vitalage-এর ফলাফল বা দৈনন্দিন "
+"স্বাস্থ্য নিয়ে আমাকে জিজ্ঞাসা করুন। আমি বুঝিয়ে বলি ও শেখাই; উপসর্গ পরীক্ষা"
+" করতে বা ওষুধ নিয়ে পরামর্শ দিতে পারি না।"
+
+msgid "What does my internal age mean?"
+msgstr "আমার অভ্যন্তরীণ বয়স মানে কী?"
+
+msgid "What does CRP measure?"
+msgstr "CRP কী মাপে?"
+
+msgid "How much sleep do adults need?"
+msgstr "প্রাপ্তবয়স্কদের কতটা ঘুম দরকার?"
+
+msgid "Use my latest report"
+msgstr "আমার সর্বশেষ রিপোর্ট ব্যবহার করুন"
+
+msgid "Type a health question"
+msgstr "একটি স্বাস্থ্য প্রশ্ন লিখুন"
+
+msgid "Your question"
+msgstr "আপনার প্রশ্ন"
+
+msgid "Send"
+msgstr "পাঠান"
+
+msgid ""
+"AI can be wrong. For learning only, not medical advice. In an emergency, "
+"call 112."
+msgstr ""
+"এআই ভুল করতে পারে। শুধু জানার জন্য, চিকিৎসা পরামর্শ নয়। জরুরি অবস্থায় "
+"112-এ ফোন করুন।"
+
+msgid "Clear chat"
+msgstr "চ্যাট মুছুন"
+
+#, python-format
+msgid "%(name)s is thinking…"
+msgstr "%(name)s ভাবছে…"
+
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "সার্ভারে পৌঁছানো গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+
+msgid ""
+"I'm really sorry you're going through this. Please don't face it alone. Call"
+" Tele-MANAS on 14416 (free, any time, in many Indian languages) or talk to "
+"someone you trust today. If you might act on these thoughts now, call 112."
+msgstr ""
+"আপনি এমন কষ্টের মধ্য দিয়ে যাচ্ছেন শুনে সত্যিই খারাপ লাগছে। দয়া করে একা এর "
+"মুখোমুখি হবেন না। টেলি-মানস (Tele-MANAS)-এ 14416 নম্বরে ফোন করুন "
+"(বিনামূল্যে, যেকোনো সময়, অনেক ভারতীয় ভাষায়) অথবা আজই আপনার বিশ্বস্ত কারও "
+"সঙ্গে কথা বলুন। যদি এখনই এই চিন্তা অনুযায়ী কিছু করে ফেলার আশঙ্কা থাকে, "
+"112-এ ফোন করুন।"
+
+#, python-format
+msgid ""
+"If this is happening now, or feels severe or sudden, call 112 or go to the "
+"nearest emergency department. %(name)s cannot check symptoms."
+msgstr ""
+"এটা যদি এখনই ঘটে থাকে, বা তীব্র বা হঠাৎ মনে হয়, 112-এ ফোন করুন অথবা নিকটতম "
+"জরুরি বিভাগে যান। %(name)s উপসর্গ পরীক্ষা করতে পারে না।"
+
+#, python-format
+msgid "%(name)s is not switched on yet."
+msgstr "%(name)s এখনও চালু করা হয়নি।"
+
+#, python-format
+msgid "Turn on %(name)s first."
+msgstr "আগে %(name)s চালু করুন।"
+
+msgid "Type a question first."
+msgstr "আগে একটি প্রশ্ন লিখুন।"
+
+msgid "Please keep your question under 500 characters."
+msgstr "প্রশ্নটি 500 অক্ষরের মধ্যে রাখুন।"
+
+#, python-format
+msgid ""
+"You have asked %(name)s the most questions allowed for today. Please try "
+"again tomorrow."
+msgstr ""
+"আজকের জন্য %(name)s-কে যত প্রশ্ন করা যায়, তা হয়ে গেছে। কাল আবার চেষ্টা "
+"করুন।"
+
+#, python-format
+msgid ""
+"%(name)s has answered all of this month's questions. Please try again next "
+"month."
+msgstr ""
+"এই মাসের সব প্রশ্নের উত্তর %(name)s দিয়ে ফেলেছে। পরের মাসে আবার চেষ্টা "
+"করুন।"
+
+#, python-format
+msgid "%(name)s could not answer just now. Please try again in a minute."
+msgstr ""
+"%(name)s এই মুহূর্তে উত্তর দিতে পারল না। এক মিনিট পরে আবার চেষ্টা করুন।"
+
+#, python-format
+msgid "Please sign in to ask %(name)s."
+msgstr "%(name)s-কে প্রশ্ন করতে সাইন ইন করুন।"
+
+msgid "Please finish setting up your account first."
+msgstr "আগে আপনার অ্যাকাউন্ট সেট আপ শেষ করুন।"
