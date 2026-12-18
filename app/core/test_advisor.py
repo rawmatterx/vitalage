@@ -24,8 +24,7 @@ def gemini_reply(note=None, thought=True):
                     "markers": [{"marker": "CRP", "explanation": "A sign of inflammation."}],
                     "going_well": ["Albumin is healthy."], "to_watch": ["Glucose is a bit high."],
                     "everyday_steps": ["Walk 30 minutes a day."],
-                    "ask_your_doctor": ["Should I check HbA1c?"],
-                    "see_doctor_soon": False, "see_doctor_reason": ""}
+                    "ask_your_doctor": ["Should I check HbA1c?"]}
     parts = ([{"text": "thinking...", "thought": True}] if thought else []) + [{"text": json.dumps(note)}]
     return json.dumps({"candidates": [{"content": {"parts": parts}}],
                        "usageMetadata": {"promptTokenCount": 900, "candidatesTokenCount": 400,
@@ -171,6 +170,67 @@ class ExplainTests(GuideTestCase):
         self.assertEqual(glucose["status"], "above usual range")
         self.assertIn("internal_age", data["vitalage_result"])
 
+    def test_normal_report_has_no_doctor_alert(self):
+        self.client.post(reverse("advisor_explain", args=[self.test.pk]))
+        note = AdvisorNote.objects.get().body
+        self.assertFalse(note["see_doctor_soon"])
+        self.assertNotContains(self.client.get(reverse("result", args=[self.test.pk])),
+                               "Please see a doctor soon")
+
+    def test_doctor_alert_comes_from_fixed_limits_not_the_model(self):
+        high = form_data(test_date="2026-11-10", v_glucose=320, v_wbc=23000)
+        self.client.post(reverse("save_report"), high)
+        test = BloodTest.objects.order_by("-pk").first()
+        # The model asks for no alert; the limits still give one.
+        reply = {"headline": "Hi", "see_doctor_soon": False}
+        with mock.patch("core.advisor.ask_model", return_value=(json.dumps(reply), (1, 1))):
+            self.client.post(reverse("advisor_explain", args=[test.pk]))
+        note = AdvisorNote.objects.get(blood_test=test).body
+        self.assertTrue(note["see_doctor_soon"])
+        self.assertIn("Glucose (fasting), WBC (total count)", note["see_doctor_reason"])
+        self.assertContains(self.client.get(reverse("result", args=[test.pk])), "Please see a doctor soon")
+
+    def test_model_cannot_raise_an_alert(self):
+        reply = {"headline": "Hi", "see_doctor_soon": True, "see_doctor_reason": "Panic"}
+        with mock.patch("core.advisor.ask_model", return_value=(json.dumps(reply), (1, 1))):
+            self.client.post(reverse("advisor_explain", args=[self.test.pk]))
+        note = AdvisorNote.objects.get().body
+        self.assertFalse(note["see_doctor_soon"])
+        self.assertEqual(note["see_doctor_reason"], "")
+
+    def test_doctor_alert_in_bengali(self):
+        self.account.language = "bn"
+        self.account.save()
+        self.assertIn("স্বাভাবিক সীমার অনেক বাইরে",
+                      advisor.doctor_check({"glucose": (40, "mg/dL")}, "bn")[1])
+
+    def test_doctor_limits_cover_every_marker_and_use_both_units(self):
+        from phenoage.core import MARKERS
+        self.assertEqual(set(advisor.SEE_DOCTOR_LIMITS), set(MARKERS))
+        self.assertEqual(advisor.far_outside({"glucose": (13.0, "mmol/L")}), [])
+        self.assertEqual(advisor.far_outside({"glucose": (260, "mg/dL")}), ["Glucose (fasting)"])
+        self.assertEqual(advisor.far_outside({"creatinine": (2.4, "mg/dL")}), ["Creatinine"])
+        self.assertEqual(advisor.far_outside({"crp": (60, "mg/L")}), ["CRP (hs-CRP)"])
+
+    def test_monthly_limit(self):
+        with mock.patch.dict("os.environ", {"ADVISOR_MONTHLY_LIMIT": "0"}):
+            response = self.client.post(reverse("advisor_explain", args=[self.test.pk]), follow=True)
+        self.assertContains(response, "this month&#x27;s explanations")
+        self.assertFalse(AdvisorNote.objects.exists())
+
+    def test_monthly_limit_counts_everyone(self):
+        self.client.post(reverse("advisor_explain", args=[self.test.pk]))
+        self.assertEqual(advisor.used_this_month(), 1)
+        other = make_participant("other@example.com")
+        self.client.force_login(other)
+        self.client.post(reverse("save_report"), form_data())
+        advisor.grant(other)
+        test = BloodTest.objects.order_by("-pk").first()
+        with mock.patch.dict("os.environ", {"ADVISOR_MONTHLY_LIMIT": "1"}):
+            response = self.client.post(reverse("advisor_explain", args=[test.pk]), follow=True)
+        self.assertContains(response, "this month&#x27;s explanations")
+        self.assertEqual(AdvisorNote.objects.count(), 1)
+
     def test_daily_limit(self):
         with mock.patch.dict("os.environ", {"ADVISOR_DAILY_LIMIT": "0"}):
             response = self.client.post(reverse("advisor_explain", args=[self.test.pk]), follow=True)
@@ -197,7 +257,7 @@ class ParseReplyTests(TestCase):
                                                "see_doctor_soon": "yes"}))
         self.assertEqual(note["going_well"], ["a"])
         self.assertNotIn("evil", note)
-        self.assertFalse(note["see_doctor_soon"])   # only a real true counts
+        self.assertFalse(note["see_doctor_soon"])   # the model never decides this
 
     def test_bad_json_is_an_error(self):
         with self.assertRaises(advisor.AdvisorError):
@@ -220,7 +280,7 @@ class GeminiTests(TestCase):
         request, text, tokens = self.call({"ADVISOR_PROVIDER": "gemini", "GEMINI_API_KEY": "k",
                                            "GEMINI_MODEL": ""})
         self.assertEqual(request.full_url, "https://generativelanguage.googleapis.com/v1beta/models/"
-                                           "gemini-3.5-flash:generateContent")
+                                           "gemini-3.8-flash:generateContent")
         self.assertEqual(request.get_header("X-goog-api-key"), "k")
         body = json.loads(request.data)
         self.assertEqual(body["generationConfig"]["responseMimeType"], "application/json")
@@ -228,6 +288,15 @@ class GeminiTests(TestCase):
         self.assertEqual(advisor.parse_reply(text)["headline"], "Mostly good news.")
         self.assertNotIn("thinking...", text)
         self.assertEqual(tokens, (900, 700))
+
+    def test_vertex_default_model(self):
+        request, _, _ = self.call({"ADVISOR_PROVIDER": "vertex", "GEMINI_API_KEY": "k",
+                                   "GOOGLE_CLOUD_LOCATION": "", "GEMINI_MODEL": ""})
+        self.assertEqual(request.full_url, "https://aiplatform.googleapis.com/v1/publishers/google/"
+                                           "models/gemini-3.8-flash:generateContent")
+        body = json.loads(request.data)
+        self.assertNotIn("see_doctor_soon", body["generationConfig"]["responseSchema"]["properties"])
+        self.assertNotIn("see_doctor_soon", body["systemInstruction"]["parts"][0]["text"])
 
     def test_vertex(self):
         request, _, _ = self.call({"ADVISOR_PROVIDER": "vertex", "GEMINI_API_KEY": "k",
